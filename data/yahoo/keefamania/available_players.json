@@ -865,25 +865,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.33998",
-   "name": "Wan'Dale Robinson",
-   "team": "Ten",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "IR",
-   "status_full": "Injured Reserve",
-   "injury_note": "Ankle",
-   "bye_week": 9,
-   "percent_owned": 30,
-   "percent_owned_change": -4,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.26662",
    "name": "Geno Smith",
    "team": "NYJ",
@@ -914,6 +895,25 @@
    "bye_week": 11,
    "percent_owned": 29,
    "percent_owned_change": 2,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.33998",
+   "name": "Wan'Dale Robinson",
+   "team": "Ten",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Ankle",
+   "bye_week": 9,
+   "percent_owned": 29,
+   "percent_owned_change": -5,
    "availability": "free agent",
    "waiver_date": ""
   },
