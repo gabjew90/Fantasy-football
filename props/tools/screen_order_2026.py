@@ -1,4 +1,5 @@
-# expires: 2026-11-10
+# Moved here from experiments/ on 2026-11-29 (DECISIONS #254), unchanged apart from its paths: the rerun #244 asks for
+# (week 8 or later, same script, same rule) has not been run yet, so the script outlives the experiments folder.
 """Which order should the screen use? A pre-registered measurement (DECISIONS #244, the user's terms,
 2026-10-11). Run once; the decision rule below was written before any of it ran.
 
@@ -42,7 +43,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from props.calc import __main__ as M  # noqa: E402
 from props.calc import card, lines, odds, player, screen as S, settings  # noqa: E402
@@ -268,7 +269,7 @@ def report(rows, sel, counts, kept) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, default=ROOT / "experiments" / "out" / "screen_order_2026.md")
+    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "screen_order_2026.md")
     a = ap.parse_args(argv)
     fixed = settings.load()["fixed"]
     b, warn = M._bundle(SEASON, fixed)

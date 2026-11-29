@@ -1,5 +1,17 @@
 # Repo rules
 
+## What the repo is for (the user's call, 2026-11-29, DECISIONS #254)
+- **In-season fantasy decisions for both leagues**: `nfl fantasy ...` from chat
+  (`fantasy/`, the Yahoo and consensus layer in `manager/`, `core/`). On request;
+  nothing for fantasy runs on a schedule.
+- **Prop legs stay**: the calculator (`props/calc/`), the Sleeper line capture and
+  the bet journal with its weekly grading. The next props work is logging every
+  bet and the calculator's test against real lines (`props/tools/screen_order_2026.py`,
+  the rerun DECISIONS #244 still owes), not new features.
+- **The draft kit is parked until August**, with its validation loop intact.
+- The WR + TE and backup RB boards are not in this repo yet: their code is on
+  their published source page.
+
 ## League configuration (multi-league since 2026-08-29)
 - `config.yaml` holds GLOBALS only (projection knobs, engine sims, paths,
   in-season manager settings). Every league fact — league_id, draft_id,
@@ -42,7 +54,9 @@
   root cause (code / process / weak rule) and group by cause before proposing fixes.
 - The in-season auto-manager's cron stack is retired (2026-10-08, DECISIONS
   #212): fantasy decisions go through `fantasy/` (`nfl fantasy ...`), and
-  `props.yml` is the only scheduled workflow.
+  `props.yml` is the only scheduled workflow. The draft kit's waiver, lineup and
+  early-games briefs went the same way (2026-11-29, DECISIONS #254):
+  `draftkit/context.py` (was `briefs.py`) keeps the league loader `fantasy/` uses.
 - Draft-engine changes ship behind the validation loop in
   docs/plans/2026-08-29-draft-engine-v2-plan.md — CLV, historical sim,
   input accuracy. Props-engine changes ship through pre-registered rounds
@@ -70,7 +84,10 @@ so the PR review must.
   A methodology overhaul starts with a short design note naming the hypothesis
   and the metric. Knobs live in yaml, so a re-tune is a config diff plus a report.
 - **No parallel engines.** One-off studies go in `experiments/` (outputs
-  gitignored) and are promoted or deleted within 30 days.
+  gitignored) and are promoted or deleted within 30 days. The folder is empty
+  since 2026-11-29 (DECISIONS #254). A study that passes its date fails the
+  suite, but the suite runs only on pull requests, so act on the date: seven
+  studies sat expired for three weeks unseen.
 - **The calculator is the primary NFL prop tool; the engine is dormant** (DECISIONS #234,
   replacing #232's recorded exception). `props/calc/`, the parlay-leg calculator
   (docs/plans/2026-10-10-parlay-leg-calculator.md), answers prop legs and Power Play
@@ -95,7 +112,8 @@ so the PR review must.
 - `date_checked` on an override means the FACT was verified against a dated
   source on that date. Not edited, ported, or rescaled. Rows are `candidate`
   (inert) until re-verified fresh.
-- The validation harness — CLV retro, replay, three-lens scoreboard,
+- The validation harness — CLV retro, replay, three-lens scoreboard
+  (`python -m draftkit seasonrefresh` prints it),
   byte-identical checks on informational modules, the DATA MISSING degrade
   pattern — is never cut for simplicity. It is the reason defects get caught
   cheaply, and twice it has been the harness itself that was wrong.

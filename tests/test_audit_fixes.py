@@ -149,7 +149,7 @@ def test_the_nested_case_is_unchanged():
 # ------------------------------- 2. the matchup adjustment survives the rebase
 
 def test_the_opponent_adjustment_is_not_cancelled_by_the_consensus_rebase():
-    """draftkit/briefs.py built the fallback season base as `wk * 16`, and wk
+    """draftkit/context.py (then briefs.py) built the fallback season base as `wk * 16`, and wk
     already carried the matchup multiplier. apply() then divided the
     consensus mean by that base and multiplied weekly back, so the algebra
     collapsed to weekly = mean/16 and two players with identical season
@@ -163,7 +163,7 @@ def test_the_opponent_adjustment_is_not_cancelled_by_the_consensus_rebase():
     con = {"soft": {"mean": mean, "n": 3, "spread": 1.0, "per_source": {}},
            "hard": {"mean": mean, "n": 3, "spread": 1.0, "per_source": {}}}
     ctx = {"roster_players": {1: [
-        # ros_season is the UNADJUSTED base_pts * 16 for both, as briefs now
+        # ros_season is the UNADJUSTED base_pts * 16 for both, as build_context now
         # builds it; only `weekly` carries the multiplier
         _row("soft", base_weekly * 16, base_weekly * soft),
         _row("hard", base_weekly * 16, base_weekly * hard),

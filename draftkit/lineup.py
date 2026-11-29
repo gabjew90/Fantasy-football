@@ -1,4 +1,4 @@
-"""Lineup + early-games briefs (season spec Task 6).
+"""The lineup optimizer (season spec Task 6; the briefs that first used it went with DECISIONS #254).
 
 Start/sit against the actual weekly opponent: optimal lineup diffs only,
 inactive-risk flags ordered by kickoff (week 1 of 2026 has a Wednesday
@@ -147,50 +147,3 @@ def lineup_changes(roster: list[dict], current_ids: list[str],
         changes.append(f"start {a['name']} over {b['name']} ({note})")
     total = sum(p.get("weekly") or 0.0 for p in optimal)
     return changes, total
-
-
-def render_lineup_brief(model: dict) -> str:
-    m = model
-    lines = [f"# Lineup Brief — week {m['week']}", ""]
-    for w in m.get("warnings", []):
-        lines.append(f"🔴 **{w}**")
-    if m.get("warnings"):
-        lines.append("")
-    if m.get("stale"):
-        lines += [f"⚠ STALE DATA: {', '.join(m['stale'])}", ""]
-    if m.get("preseason_note"):
-        lines += [f"⚠ {m['preseason_note']}", ""]
-    lines += [
-        f"**vs {m['opp_name']}: you {m['my_total']:.1f} — {m['opp_total']:.1f} them** · {m['lean']}",
-        "",
-        "## Changes",
-    ]
-    lines += [f"- {c}" for c in m.get("changes", [])] or []
-    if not m.get("changes"):
-        lines.append("- current lineup is already optimal")
-    # show WHEN the opponent-defense adjustment moved a number, so a flipped
-    # start/sit is explainable (post-v2 item 2)
-    adj = [x for x in (m.get("matchups") or []) if abs(x["mult"] - 1.0) >= 0.02]
-    if adj:
-        lines += ["", "## Matchup adjustments (opponent defense)"]
-        for x in sorted(adj, key=lambda y: -abs(y["mult"] - 1.0))[:6]:
-            lines.append(f"- {x['name']} vs {x['opp']}: {(x['mult'] - 1.0) * 100:+.0f}% "
-                         f"({x['before']:.1f} → {x['after']:.1f} pts)")
-    flags = sorted(m.get("flags", []), key=lambda f: f.get("kick") or "9999")
-    if flags:
-        lines += ["", "## Inactive risk (by kickoff — earliest locks first)"]
-        for f in flags:
-            lines.append(f"- {f['kick']}: **{f['name']}** is {f['status']}"
-                         + (f" — if inactive, start {f['backup']}" if f.get("backup") else ""))
-    if m.get("early_mine"):
-        lines += ["", "## Your starters who lock EARLY this week",
-                  *[f"- **{n}**" for n in m["early_mine"]]]
-    if m.get("early_teams"):
-        lines += ["", f"Early-game teams this week (lock before Sunday): {', '.join(m['early_teams'])}"]
-    return "\n".join(lines) + "\n"
-
-
-def render_early_check(model: dict) -> str:
-    m = dict(model)
-    md = render_lineup_brief(m)
-    return md.replace("# Lineup Brief", "# Early-Games Check (players in these games lock early)")

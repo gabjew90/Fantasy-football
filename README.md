@@ -19,6 +19,18 @@ evidence live in `DECISIONS.md`; this README is the map, not the record.
 >    season proj ÷ 16 with a visible banner. The matchup adjustment activates from
 >    week 3 data (cap in config.yaml `inseason:`).
 
+## What this repo is for (the user's call, 2026-11-29, DECISIONS #254)
+- **In-season fantasy decisions for both leagues**: `nfl fantasy ...` from chat
+  (`fantasy/`, the Yahoo and consensus layer in `manager/`, `core/`). On request;
+  nothing for fantasy runs on a schedule.
+- **Prop legs stay**: the calculator (`props/calc/`), the Sleeper line capture and
+  the bet journal with its weekly grading. The next props work is logging every
+  bet and the calculator's test against real lines (`props/tools/screen_order_2026.py`,
+  the rerun DECISIONS #244 still owes), not new features.
+- **The draft kit is parked until August**, with its validation loop intact.
+- The WR + TE and backup RB boards are not in this repo yet: their code is on
+  their published source page.
+
 ## Quickstart
 
 ```bash
@@ -135,7 +147,7 @@ python -m draftkit simulate --slot 6   # full-draft dry run through the real tra
 
 - Sleeper leagues launch draft day with `scripts/DRAFT DAY.bat`; Yahoo leagues follow `docs/draft-day-runbook.md` (bridge server + in-page driver).
 - `git config core.hooksPath .githooks` is required once per clone: the pre-commit hook is the guard that keeps `state/*.json` commits and code commits apart.
-- `scripts/SEASON BRIEFS.bat` and `scripts/ADP DIFF.bat` are run by Windows scheduled tasks on the laptop, not by the repo. SEASON BRIEFS (`python -m draftkit` briefs) overlaps the `nfl fantasy` commands and is a candidate for retirement — that decision is owed to the user; neither task has been touched. `scripts/YAHOO SYNC.bat` (also a scheduled task) keeps the committed Yahoo copy the fantasy commands read on a host without Yahoo credentials; `scripts/VEGAS REFRESH.bat` was deleted with the cron stack (DECISIONS #212), so its scheduled task, if still registered, has nothing to run.
+- `scripts/ADP DIFF.bat` and `scripts/YAHOO SYNC.bat` are meant for Windows scheduled tasks on the laptop, not for the repo. On 2026-11-29 the laptop had one such task registered, `draftkit yahoo sync`, and it was disabled. YAHOO SYNC keeps the committed Yahoo copy the fantasy commands read on a host without Yahoo credentials. `scripts/SEASON BRIEFS.bat` and the `python -m draftkit` brief commands (`waiverbrief`, `lineupbrief`, `earlycheck`) were deleted on 2026-11-29 (DECISIONS #254): they were a second path to what `nfl fantasy lineup / waiver` answer. `python -m draftkit seasonrefresh` stays: it records each week's points and prints the three-lens scoreboard. `scripts/VEGAS REFRESH.bat` was deleted with the cron stack (DECISIONS #212).
 
 Repo layout: `nfl.py` (the one CLI chat runs: `nfl.py fantasy ...` and
 `nfl.py props ...`), `CHAT.md` (the chat contract), `core/` (the one data
@@ -148,7 +160,8 @@ build), `draftkit/` (pipeline + tracker modules), `manager/` (the Yahoo
 and consensus layer under `fantasy/`, state in `state/`), `scripts/` (the Yahoo
 draft rig — bridge server, in-page driver, pre-rank driver — and the
 validation harness: replays, backtest, gates), `experiments/` (one-off
-studies, outputs gitignored, promoted or deleted within 30 days),
+studies, outputs gitignored, promoted or deleted within 30 days; empty since
+2026-11-29, DECISIONS #254),
 `leagues/*.yaml` (league facts), `config.yaml` (globals only), `tests/`,
 `data/raw` (API caches, gitignored), `data/processed` (intermediates,
 gitignored), `tiers*.csv` + `board*.md` (deliverables, committed),

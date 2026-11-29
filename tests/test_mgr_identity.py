@@ -1,6 +1,6 @@
 """Identity resolution: the manager must never manage a stranger's roster.
 
-Before this, draftkit/briefs.py matched me.username against Sleeper DISPLAY
+Before this, draftkit/context.py (then briefs.py) matched me.username against Sleeper DISPLAY
 names and fell back to rosters[0] when nothing matched. A renamed manager or a
 typo produced a confident brief about someone else's team.
 """

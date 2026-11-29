@@ -9413,3 +9413,58 @@ one set of games.
 - **Not validated yet.** Whether GitHub dispatches promptly enough is measured on week 9: the count of
   games with a quote inside the last hour should be close to all of them. If the relay falls short,
   this entry is where to start.
+
+## 2026-11-29 (254) -- what the repo is for; the draft-kit briefs and the expired experiments go (the user's call)
+
+- **The question.** Asked what the repo still needs, the user answered: keep props, get rid of the brief
+  script and the experiments, update the context. The repo's jobs are now written at the top of CLAUDE.md
+  and README.md: in-season fantasy decisions through `nfl fantasy ...`; prop legs through the calculator,
+  the line capture and the journal; the draft kit parked until August.
+- **Measured first.** Python by area on main: props/engine 1.1 MB, tests 0.8 MB, props/tests 0.5 MB,
+  draftkit 0.5 MB, scripts 0.4 MB, props/calc 0.3 MB, fantasy 0.3 MB. The journal held 10 Power Play entries
+  ($50 staked, none won; 22 of 41 graded legs hit, 54%, against about 56% needed for a 4-pick at 10x and
+  55% for a 5-pick at 20x), the last logged 2026-10-27. At 54% a leg, ten losses in ten happens about half
+  the time, so the record does not yet say whether the reads are good. That is why props stay and why the
+  next props work is the record, not features.
+- **The briefs.** `python -m draftkit waiverbrief / lineupbrief / earlycheck` and `scripts/SEASON BRIEFS.bat`
+  wrote reports/waiver_brief.md, lineup_brief.md and early_check.md: a second path to what
+  `nfl fantasy lineup / waiver` answer, with no schedule since #109 and no Windows task pointing at the
+  .bat (checked 2026-11-29: the laptop's only task is `draftkit yahoo sync`, disabled). Deleted: the three
+  commands, the .bat, the `/brief` page of the draft-day web server, `draftkit/waivers.py` and
+  `draftkit/playoffs.py` (only the briefs imported them) with their tests, `render_lineup_brief` and
+  `render_early_check`, the playoff-odds helpers in briefs.py, and the five `inseason:` knobs only the
+  playoff-odds line read (`score_sigma`, `sims`, `regime_safe`, `regime_comfortable`, `regime_bubble`).
+  The three report paths stay in .gitignore: the laptop still holds an old reports/lineup_brief.md.
+- **What had to stay, found by tracing imports before cutting.** briefs.py was also the league loader:
+  `build_context`, `SleeperSource`, `reserve_statuses` and `INSEASON_PLAYERS_MAX_AGE` are imported by
+  `manager/context.py`, `manager/yahoo_context.py` and `draftkit/defense.py`, so every fantasy command runs
+  through them. The file is renamed `draftkit/context.py` and keeps exactly that. `draftkit/lineup.py`
+  (the optimizer), `weekly.py` and `seasondata.py` are shared with `fantasy/` and stay.
+- **The three-lens scoreboard is not cut.** The waiver brief was its only printout. `record_actuals`
+  stays, `context.scoreboard(ctx)` renders it, and `python -m draftkit seasonrefresh` now prints it after
+  recording the week's points. No new command.
+- **The experiments.** All seven were past their `# expires:` dates (2026-11-08 to 11-11), so
+  `tests/test_core_guardrails.py::test_every_experiment_carries_an_unexpired_date` fails on any run from
+  2026-11-09 (confirmed on main's tip, 2026-11-29). Deleted: `game_script_carries.py` (its finding is in reports/round44_carry_exits.md
+  and reports/scoreboard.md; the engine's comment at props/engine/scripts/model.py:668 still names the
+  path, and the engine is not edited), `oline_tiers_2026.py`, `receiving_back_2x2_2026.py`,
+  `role_creation_2x2_2026.py`, `run_game_2x2_2026.py` and `run_game_weekly_2026.py` (the October
+  running-back studies; the last commit holding them is this PR's parent). **Promoted, not deleted:**
+  `screen_order_2026.py` moves to `props/tools/`, unchanged apart from its paths (repo root two levels
+  up, output to reports/screen_order_2026.md). It is the pre-registered test of the calculator's screen
+  against real lines, and the rerun #244 asks for (week 8 or later, same script, same rule) has not been
+  run. Keeping props means keeping the one test that judges them.
+- **Why nobody saw it.** The expiry test did its job, but nothing ran it: tests.yml runs on pull
+  requests and on pushes to other branches, not on main, and no pull request was opened after
+  2026-11-06. So the dates passed with the suite never run. Root cause: process, not code. CLAUDE.md
+  now says to act on the date; a weekly run of the suite on main would have caught it and is not
+  added here (not asked).
+- **Not touched.** The props engine (dormant, still capturing lines; it retires when the calculator
+  captures its own, #234). The draft kit's draft and validation code. The scheduled tasks on the laptop
+  (the Tuesday pregame planner still runs; two disabled 2026-11-01 one-offs remain): those are the
+  user's to change. The branch `experiments/script-entries` in its own worktree is separate work.
+- **Code review (high), 3 findings.** Fixed: the ignore lines for the brief reports stay (an old local
+  copy would have surfaced as untracked); the scoreboard prints without wrapping. Left, with the reason:
+  `seasonrefresh` on a Yahoo league asks Sleeper for it and records nothing (it did before this change,
+  and nothing runs it for Keefamania).
+- **Release.** `draftkit/` and `config.yaml` are in the chat release, so the lock moves to nfl-v1.89.

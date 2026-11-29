@@ -224,7 +224,7 @@ def cmd_adpdiff(cfg: Config, args) -> None:
 
 
 def cmd_seasonrefresh(cfg: Config, args) -> None:
-    from .briefs import build_context, record_actuals
+    from .context import build_context, record_actuals, scoreboard
 
     ctx = build_context(cfg)
     n = record_actuals(ctx)
@@ -234,28 +234,8 @@ def cmd_seasonrefresh(cfg: Config, args) -> None:
     console.print(f"rosters: {len(ctx['rosters'])} | byes this week: "
                   f"{', '.join(sorted(ctx['byes'])) or 'none'} | actuals recorded: {n}"
                   + (f" | stale: {ctx['stale']}" if ctx['stale'] else ""))
-
-
-def cmd_waiverbrief(cfg: Config, args) -> None:
-    from .briefs import waiver_brief
-
-    out = waiver_brief(cfg)
-    console.print(f"waiver brief -> {out}")
-    console.print(out.read_text(encoding="utf-8").split("## Claims")[0])
-
-
-def cmd_lineupbrief(cfg: Config, args) -> None:
-    from .briefs import lineup_brief
-
-    out = lineup_brief(cfg)
-    console.print(f"lineup brief -> {out}")
-
-
-def cmd_earlycheck(cfg: Config, args) -> None:
-    from .briefs import early_check
-
-    out = early_check(cfg)
-    console.print(f"early-games check -> {out}")
+    # the three-lens scoreboard's only printout since the waiver brief went (DECISIONS #254)
+    console.print(scoreboard(ctx), markup=False, highlight=False, soft_wrap=True)   # a table: no wrapping at the terminal's width
 
 
 def cmd_log(cfg: Config, args) -> None:
@@ -369,9 +349,6 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("rivals")
     sub.add_parser("adpdiff")
     sub.add_parser("seasonrefresh")
-    sub.add_parser("waiverbrief")
-    sub.add_parser("lineupbrief")
-    sub.add_parser("earlycheck")
     p = sub.add_parser("log")
     p.add_argument("--draft-id", default=None, help="draft to review (default: real draft)")
     p = sub.add_parser("web")
@@ -402,9 +379,6 @@ def main(argv: list[str] | None = None) -> None:
         "rivals": cmd_rivals,
         "adpdiff": cmd_adpdiff,
         "seasonrefresh": cmd_seasonrefresh,
-        "waiverbrief": cmd_waiverbrief,
-        "lineupbrief": cmd_lineupbrief,
-        "earlycheck": cmd_earlycheck,
         "log": cmd_log,
         "web": cmd_web,
         "simulate": cmd_simulate,
