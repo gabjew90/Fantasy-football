@@ -83,3 +83,10 @@ def test_the_bet_journal_is_state_like_the_record():
     assert offending(["props/journal/2026.jsonl", "props/record/scorecard.md"]) == ([], [])
     state, code = offending(["props/journal/2026.jsonl", "props/journal.py"])
     assert state == ["props/journal/2026.jsonl"] and code == ["props/journal.py"]
+
+
+def test_the_yahoo_export_is_state_too():
+    """data/yahoo/ is written and pushed by scripts/yahoo_export.py (DECISIONS #255): alone it passes, with code it does not."""
+    assert offending(["data/yahoo/keefamania/meta.json", "data/yahoo/keefamania/roster.json"]) == ([], [])
+    state, code = offending(["data/yahoo/keefamania/meta.json", "scripts/yahoo_export.py"])
+    assert state == ["data/yahoo/keefamania/meta.json"] and code == ["scripts/yahoo_export.py"]

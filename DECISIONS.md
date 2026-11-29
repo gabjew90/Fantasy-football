@@ -9468,3 +9468,51 @@ one set of games.
   `seasonrefresh` on a Yahoo league asks Sleeper for it and records nothing (it did before this change,
   and nothing runs it for Keefamania).
 - **Release.** `draftkit/` and `config.yaml` are in the chat release, so the lock moves to nfl-v1.89.
+
+## 2026-11-29 (255) -- a scheduled Keefamania export from the Yahoo API (the user's request)
+
+- **The request.** A readable snapshot of Keefamania on main, refreshed on a schedule from this laptop's
+  Yahoo access: my roster with slots and injury status, this week's matchup and opponent, the available
+  players, and the league's week, one JSON file per item under data/yahoo/keefamania/ with a meta.json
+  carrying the pull time in UTC; 7 PM and 9 PM Hong Kong time daily; commit only those files and push to
+  main; never print or commit a credential; a failed pull pushes nothing and says so in meta.json.
+- **What it is.** `scripts/yahoo_export.py` reads through `manager.yahoo_api` (the one Yahoo client) and
+  writes `league.json`, `roster.json`, `matchup.json` (both teams' points and projections, and the
+  opponent's roster; team names only, no manager nicknames, because the repo is public), `available_players.json` and `meta.json`. `scripts/YAHOO EXPORT.bat` runs it.
+- **Why not `yahoo-sync`.** The sync stores Yahoo's raw payloads under state/<league>/yahoo/ for the
+  fantasy commands on a host without credentials, keyed by API path, and has no free agents. The export
+  is for a reader with no Yahoo access and no parser. Two jobs, two formats; the sync is unchanged.
+- **Available players are the 100 most rostered of the whole pool.** Probed live first: Yahoo's players
+  collection ignores a sort on percent rostered, and its `sort=AR` order is not by it either (Bryce
+  Young at 69% sat beside players at 9%). So every page of `status=A` is read until an empty one (about
+  45 calls of 25, about half a second each) and sorted here. Free agents and waivers are one list with an
+  `availability` field and the waiver date. A guard stops at 80 pages and the file then says the list
+  may be short.
+- **Publishing without touching a checkout.** The commit is built on the freshly fetched origin/main
+  with a private index file (`read-tree`, `update-index --cacheinfo`, `commit-tree`) and pushed without
+  force; if main moved (the props capture pushes every few minutes near a game) it is rebuilt on the new
+  tip, three tries. The checkout's branch, index and working tree are never read or written, so
+  uncommitted work cannot ride along and a dirty tree cannot block the job; a test proves both on a
+  clone with staged and unstaged work. The pre-commit hook does not run for a commit built this way, so
+  its rule is kept by construction (the commit can only hold paths under data/yahoo/<league>/) and
+  `data/yahoo/` joins the hygiene script's state prefixes for every ordinary commit.
+- **Where it runs.** A worktree kept for the job, `Desktop\ff-yahoo-export`, because the main checkout
+  is behind main by the user's choice and holds uncommitted work. The job borrows that checkout's venv
+  and its credentials (`--creds-root`); a refreshed token is saved back to the same file. The Windows
+  task `draftkit yahoo export` has two daily triggers written in UTC (11:00Z, 13:00Z), so Pacific
+  daylight time cannot move them against Hong Kong. The laptop must be on or asleep; a missed start
+  runs when it wakes.
+- **Failure.** Any error in the pull writes meta.json with `ok: false`, the time and the error's kind
+  and HTTP status (never Yahoo's response text, which is where a token could appear), leaves the other
+  files as the last good pull wrote them, and commits and pushes nothing. With no credentials on the
+  machine the export refuses rather than answer from the synced copy, as `yahoo_api.get` would.
+- **Code review (high), 10 findings, all fixed before the first run.** The one that mattered most: clearing the
+  private index with a plain `git rm --cached` is refused once main holds an earlier run's files, so every
+  run after the first would have pulled and then failed to push; it is forced now and a test publishes
+  twice from the folder inside the checkout. Also: a failed push is named by kind and git's own words are
+  never logged (they can echo the remote URL); the HTTP status is read from its place in the message, not
+  as the first number (the league key starts with 470); only an empty page ends the player list; manager
+  nicknames are left out; a dropped connection is retried twice; the week never passes the league's last.
+- **Not validated yet.** One live run by hand on 2026-11-29. Whether Task Scheduler starts it on time
+  with the laptop asleep is seen on the first scheduled run; the log is data/logs/yahoo_export.log in
+  the main checkout.

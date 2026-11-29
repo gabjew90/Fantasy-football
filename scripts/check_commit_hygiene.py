@@ -25,7 +25,8 @@ import sys
 # game is near, and the same hazard applies -- `record_run.py` in `local` mode
 # writes into the checkout, so a hand-run while editing code sweeps rows into
 # a code commit and makes the diff unreviewable.
-STATE_PREFIXES = ("state/", "props/record/", "props/journal/")
+# `data/yahoo/` joined on 2026-11-29: the Keefamania export (scripts/yahoo_export.py) is pushed by its own job.
+STATE_PREFIXES = ("state/", "props/record/", "props/journal/", "data/yahoo/")
 CODE_PREFIXES = ("draftkit/", "manager/", "scripts/", "tests/", "props/")
 
 

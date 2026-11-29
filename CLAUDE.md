@@ -57,6 +57,11 @@
   `props.yml` is the only scheduled workflow. The draft kit's waiver, lineup and
   early-games briefs went the same way (2026-11-29, DECISIONS #254):
   `draftkit/context.py` (was `briefs.py`) keeps the league loader `fantasy/` uses.
+- **The Keefamania export runs on this laptop, not in Actions** (DECISIONS #255): the Windows task
+  `draftkit yahoo export` runs `scripts/YAHOO EXPORT.bat` from `Desktop\ff-yahoo-export` at 11:00 and
+  13:00 UTC (7 PM and 9 PM Hong Kong) and pushes only `data/yahoo/keefamania/` to main. That folder is
+  a worktree kept for the job: do not develop in it. It borrows the main checkout's venv, `.env` and
+  Yahoo token. `data/yahoo/` is machine-written, like `state/`: never commit it with code.
 - Draft-engine changes ship behind the validation loop in
   docs/plans/2026-08-29-draft-engine-v2-plan.md — CLV, historical sim,
   input accuracy. Props-engine changes ship through pre-registered rounds
