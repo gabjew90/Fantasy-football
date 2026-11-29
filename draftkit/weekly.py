@@ -9,7 +9,7 @@ placeholders are live); the edge layers MODIFY the number with hard caps:
   early season (weeks/(weeks+shrink)); capped ±matchup_cap. Halve the cap in
   config if the week 1-3 regression shows Sleeper's baseline is already
   matchup-aware (double-count guard from the external review).
-- adj: a multiplicative adjustment slot; the only caller (briefs.py) passes
+- adj: a multiplicative adjustment slot; the only caller (context.py) passes
   0.0. The usage-trend factor that once filled it was removed 2026-09-02
   (never wired to data).
 - availability: hard gate. Out/IR/PUP/Suspended = 0. Questionable plays.

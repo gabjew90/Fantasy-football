@@ -1,6 +1,6 @@
 """Yahoo as a league source for build_context: seven reads, Sleeper's shapes.
 
-draftkit.briefs.build_context asks its `source` for the league, the rosters,
+draftkit.context.build_context asks its `source` for the league, the rosters,
 the users, my identity, the platform's injury designations, the week's
 matchups and the week's transactions. Everything else it does is NFL-wide.
 This class answers those seven from the Yahoo Fantasy API (access
@@ -119,7 +119,7 @@ class YahooSource:
     @property
     def players(self) -> dict:
         if self._players is None:
-            from draftkit.briefs import INSEASON_PLAYERS_MAX_AGE
+            from draftkit.context import INSEASON_PLAYERS_MAX_AGE
             self._players = self.client.players(max_age=INSEASON_PLAYERS_MAX_AGE)
         return self._players
 

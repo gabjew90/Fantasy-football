@@ -1,6 +1,6 @@
 """The league's STARTING LINEUP shape, from data rather than a literal.
 
-`draftkit/briefs.py` carried `SLOTS = {QB 1, RB 2, WR 2, TE 1, K 1, DEF 1}` and
+`draftkit/context.py` (then briefs.py) carried `SLOTS = {QB 1, RB 2, WR 2, TE 1, K 1, DEF 1}` and
 `FLEX = 2` as module constants, and the manager imported them. Those are
 Omnibeta's facts, so every lineup the manager optimised for any other league
 filled ten starters into a nine-starter roster: start/sit, the swap list, the

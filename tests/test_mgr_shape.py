@@ -1,6 +1,6 @@
 """League shape from data, not literals.
 
-draftkit/briefs.py carried Omnibeta's starting lineup as module constants
+draftkit/context.py (then briefs.py) carried Omnibeta's starting lineup as module constants
 (SLOTS + FLEX = 2) and the manager imported them, so a 10-team one-flex league
 had its lineup optimised into ten starters. tests/test_multileague.py's guard
 greps names and ids only, so shape literals slipped through.
@@ -161,10 +161,10 @@ def test_every_production_call_site_passes_flex_slots_by_name():
     """
     import inspect
 
-    from draftkit import briefs, lineup, playoffs
+    from draftkit import context as dk_context, lineup
     # (the manager call sites -- lineup_opt, scout, trade_radar, waiver_brief --
     # were retired with the cron stack and the radar, DECISIONS #212)
-    for mod in (briefs, playoffs, lineup):
+    for mod in (dk_context, lineup):   # (playoffs went with the briefs, DECISIONS #254)
         src = inspect.getsource(mod)
         assert 'ctx["slots"], ctx["flex_slots"]' not in src, (
             f"{mod.__name__}: flex_slots is sitting in the `flex` positional")

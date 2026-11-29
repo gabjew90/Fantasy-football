@@ -240,11 +240,8 @@ paths:
 inseason:
   matchup_cap: 0.10
   matchup_shrink_weeks: 5
-  score_sigma: 28.0
-  sims: 4000
-  regime_safe: 0.85
-  regime_comfortable: 0.60
-  regime_bubble: 0.25
+  # score_sigma, sims and the three regime_* cuts were read only by the playoff-odds line of the
+  # waiver brief; they went with it (DECISIONS #254).
   # Rest-of-season values shrink as the calendar does. `ros` held a SEASON
   # total at every week, so in week 14 a free agent was valued for eleven
   # games he could no longer play.

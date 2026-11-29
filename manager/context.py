@@ -11,7 +11,7 @@ import logging
 from pathlib import Path
 
 from draftkit import seasondata
-from draftkit.briefs import build_context
+from draftkit.context import build_context
 from draftkit.config import Config
 
 log = logging.getLogger("manager")
@@ -51,7 +51,7 @@ def state_dir() -> Path:
 def league_context(write_state: bool = True) -> dict:
     cfg = Config.load(league=_LEAGUE)
     # The league-side reads come from whichever platform hosts the league
-    # (draftkit.briefs.SleeperSource is the seam). Yahoo was refused here
+    # (draftkit.context.SleeperSource is the seam). Yahoo was refused here
     # until 2026-09-16, when its API access was provisioned; an unknown
     # platform is still a loud error rather than a Sleeper call with a
     # foreign league id.

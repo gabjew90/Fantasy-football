@@ -247,9 +247,9 @@ def test_the_scoring_only_gate_checks_only_scoring():
 
 def test_a_read_only_context_does_not_append_transactions(monkeypatch):
     import inspect
-    from draftkit import briefs
-    assert "write_state" in inspect.signature(briefs.build_context).parameters
-    src = inspect.getsource(briefs.build_context)
+    from draftkit import context as dk_context
+    assert "write_state" in inspect.signature(dk_context.build_context).parameters
+    src = inspect.getsource(dk_context.build_context)
     assert "if write_state:" in src and "append_transactions" in src.split("if write_state:")[1][:200]
 
 

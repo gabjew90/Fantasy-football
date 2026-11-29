@@ -183,7 +183,7 @@ def test_a_yaml_scoring_disagreement_is_reported_and_the_api_wins():
 def test_reserve_statuses_include_ir_itself():
     """The old rule was the two flags OR ("Out",), which left IR out and
     reported an IR-designated stash as an invalid roster."""
-    from draftkit.briefs import reserve_statuses
+    from draftkit.context import reserve_statuses
     assert reserve_statuses({}) == ("IR", "PUP", "COV", "NA")
     assert reserve_statuses({"reserve_allow_out": 1, "reserve_allow_doubtful": 1}) == ("IR", "PUP", "COV", "NA", "Out", "Doubtful")
     assert reserve_statuses({"reserve_allow": ["IR", "PUP", "NFI", "COV"]}) == ("IR", "PUP", "NFI", "COV")

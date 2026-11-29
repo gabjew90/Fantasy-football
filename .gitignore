@@ -59,6 +59,8 @@ reports/adp_movers.md
 reports/survival_calibration.md
 reports/survival_fit.md
 reports/survival_fit.json
+# old local copies of the briefs retired on 2026-11-29 (DECISIONS #254): still ignored, so one left on a
+# laptop cannot be swept into a commit
 reports/waiver_brief.md
 reports/lineup_brief.md
 reports/early_check.md

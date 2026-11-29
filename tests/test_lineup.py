@@ -1,8 +1,6 @@
-"""Lineup + early-games briefs (season spec Task 6)."""
+"""The lineup optimizer the fantasy commands share (the briefs that first used it went with DECISIONS #254)."""
 
-import pytest
-
-from draftkit.lineup import lineup_changes, render_lineup_brief
+from draftkit.lineup import lineup_changes
 
 # Omnibeta's dedicated slots, named as the fixture they are. Production
 # resolves this from the league (draftkit/shape.py); a test may pin it.
@@ -30,21 +28,6 @@ def test_lineup_changes_only_diffs():
     worse = ["q1", "r1", "r2", "w1", "w2", "t1", "w3", "w3", "k1", "d1"]
     changes2, total2 = lineup_changes(ROSTER, worse, OMNIBETA_SLOTS, flex=2)
     assert any("RB C" in c for c in changes2)
-
-
-def test_brief_orders_inactive_flags_by_kickoff():
-    model = {
-        "week": 1, "opp_name": "rybryethguy", "my_total": 118.2, "opp_total": 104.9,
-        "changes": [], "lean": "favorite — prefer floor in close calls",
-        "flags": [
-            {"name": "Late Guy", "status": "Questionable", "kick": "2026-09-13 16:25", "backup": "Bench Y"},
-            {"name": "Early Guy", "status": "Questionable", "kick": "2026-09-10 20:15", "backup": "Bench X"},
-        ],
-        "warnings": ["FLEX slot is EMPTY"], "stale": [], "early_teams": [],
-    }
-    md = render_lineup_brief(model)
-    assert md.index("Early Guy") < md.index("Late Guy")  # kickoff order
-    assert "FLEX slot is EMPTY" in md and "118.2" in md
 
 
 def test_swap_pairing_is_position_aware():

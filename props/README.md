@@ -51,7 +51,7 @@ props/
     compare/<season>/wk<NN>.jsonl      the DraftKings/FanDuel snapshots
     model_weight.json                  the label gate's fitted weight and next review
     scorecard.md, scorecard.csv
-  tools/             one-off harness tools (round selectors, scoreboard, paired CRPS, LOSO)
+  tools/             one-off harness tools (round selectors, scoreboard, paired CRPS, LOSO, the calculator's screen-order test)
   tests/             boundary, hygiene and record tests (run before every capture)
   tests_ci/          the offline end-to-end report render (pull requests only)
 ```
