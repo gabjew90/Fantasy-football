@@ -9,8 +9,12 @@
   bet and the calculator's test against real lines (`props/tools/screen_order_2026.py`,
   the rerun DECISIONS #244 still owes), not new features.
 - **The draft kit is parked until August**, with its validation loop intact.
-- The WR + TE and backup RB boards are not in this repo yet: their code is on
-  their published source page.
+- **The WR + TE and backup RB boards live in `boards/`** (DECISIONS #256): `src/` is
+  byte for byte the files on their published source page, `backtest/` their two
+  one-time checks. A change is made here, reviewed, then published to the source page
+  so the two stay identical. Their data and built pages are never committed: this repo
+  is public and the route numbers are permitted for a private board only
+  (`boards/README.md`).
 
 ## League configuration (multi-league since 2026-08-29)
 - `config.yaml` holds GLOBALS only (projection knobs, engine sims, paths,
@@ -79,7 +83,9 @@ so the PR review must.
   Players are joined by ID through `core.ids`, never by name alone. Fantasy
   points come from `core.scoring` and the league yaml. A new module that
   fetches or scores on its own fails CI; the allowlists of old offenders may
-  only shrink.
+  only shrink. `boards/` is the one stated exception (DECISIONS #256): it fetches and
+  scores on its own so the same files run from its source page, and it stays a leaf,
+  imported by nothing (`tests/test_boards_layout.py`).
 - **Every model and projection source is registered** in `core/registry.py`
   with a status (live / provisional / shadow / deprecated) and its evidence.
   No evidence, no `live`. `provisional` says why and what would validate it.

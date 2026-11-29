@@ -1,0 +1,88 @@
+{
+ "seasons": "2016–2025",
+ "cutoff": 11,
+ "weeks": [
+  15,
+  16,
+  17
+ ],
+ "draws": 2000,
+ "seed": 1,
+ "schedule": {
+  "RB": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.511,
+   "lo": 0.103,
+   "hi": 0.97,
+   "holds": true,
+   "gap": 0.129,
+   "gap_lo": 0.025,
+   "gap_hi": 0.236,
+   "spearman": 0.123
+  },
+  "TE": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.291,
+   "lo": -0.016,
+   "hi": 0.612,
+   "holds": false,
+   "gap": 0.103,
+   "gap_lo": -0.044,
+   "gap_hi": 0.217,
+   "spearman": 0.075
+  },
+  "WR": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.218,
+   "lo": 0.077,
+   "hi": 0.353,
+   "holds": true,
+   "gap": 0.016,
+   "gap_lo": -0.039,
+   "gap_hi": 0.067,
+   "spearman": 0.048
+  }
+ },
+ "defense": {
+  "RB": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.374,
+   "lo": 0.143,
+   "hi": 0.579,
+   "holds": true,
+   "gap": 0.154,
+   "gap_lo": 0.048,
+   "gap_hi": 0.238,
+   "spearman": 0.245
+  },
+  "TE": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.172,
+   "lo": -0.004,
+   "hi": 0.329,
+   "holds": false,
+   "gap": 0.077,
+   "gap_lo": -0.047,
+   "gap_hi": 0.189,
+   "spearman": 0.085
+  },
+  "WR": {
+   "n": 320,
+   "seasons": 10,
+   "slope": 0.373,
+   "lo": 0.204,
+   "hi": 0.536,
+   "holds": true,
+   "gap": 0.125,
+   "gap_lo": 0.056,
+   "gap_hi": 0.2,
+   "spearman": 0.221
+  }
+ },
+ "missing": {}
+}
