@@ -1,0 +1,245 @@
+{
+ "week": 12,
+ "team_key": "470.l.49649.t.3",
+ "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
+ "players": [
+  {
+   "player_key": "470.p.30123",
+   "name": "Patrick Mahomes",
+   "team": "KC",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "QB",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.42796",
+   "name": "Emmett Johnson",
+   "team": "KC",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "RB",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.40962",
+   "name": "Blake Corum",
+   "team": "LAR",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "RB",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.41808",
+   "name": "Matthew Golden",
+   "team": "GB",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "WR",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.33963",
+   "name": "Drake London",
+   "team": "Atl",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "WR",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.41877",
+   "name": "Harold Fannin Jr.",
+   "team": "Cle",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "TE",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.41922",
+   "name": "Cam Skattebo",
+   "team": "NYG",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "slot": "W/R/T",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.40084",
+   "name": "Rashee Rice",
+   "team": "KC",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.42697",
+   "name": "Caleb Douglas",
+   "team": "Mia",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 6,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.33413",
+   "name": "Travis Etienne Jr.",
+   "team": "NO",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.33996",
+   "name": "Kenneth Walker III",
+   "team": "KC",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Groin",
+   "bye_week": 5,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.31945",
+   "name": "Justice Hill",
+   "team": "Bal",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.42813",
+   "name": "Josh Cameron",
+   "team": "Jax",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.33537",
+   "name": "Evan McPherson",
+   "team": "Cin",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 6,
+   "slot": "K",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.100003",
+   "name": "Bears",
+   "team": "Chi",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "slot": "DEF",
+   "starting": true
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "week": 12,
+ "found": true,
+ "week_start": "2026-11-24",
+ "week_end": "2026-11-30",
+ "status": "midevent",
+ "is_playoffs": false,
+ "is_consolation": false,
+ "me": {
+  "team_key": "470.l.49649.t.3",
+  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
+  "points": 58.66,
+  "projected_points": 112.54,
+  "win_probability": 0.23
+ },
+ "opponent": {
+  "team_key": "470.l.49649.t.1",
+  "name": "QuAck Attack (Simon)",
+  "points": 40.0,
+  "projected_points": 111.65,
+  "win_probability": 0.77,
+  "players": [
+   {
+    "player_key": "470.p.32671",
+    "name": "Joe Burrow",
+    "team": "Cin",
+    "position": "QB",
+    "eligible_positions": [
+     "QB"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 6,
+    "slot": "QB",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.32711",
+    "name": "Jonathan Taylor",
+    "team": "Ind",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 13,
+    "slot": "RB",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.29279",
+    "name": "Derrick Henry",
+    "team": "Bal",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 13,
+    "slot": "RB",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.30994",
+    "name": "DJ Moore",
+    "team": "Buf",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
+    "slot": "WR",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.33398",
+    "name": "DeVonta Smith",
+    "team": "Phi",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Back",
+    "bye_week": 10,
+    "slot": "WR",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.41799",
+    "name": "Tyler Warren",
+    "team": "Ind",
+    "position": "TE",
+    "eligible_positions": [
+     "TE",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 13,
+    "slot": "TE",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.31960",
+    "name": "Tony Pollard",
+    "team": "Ten",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 9,
+    "slot": "W/R/T",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.33394",
+    "name": "Jaylen Waddle",
+    "team": "Den",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 10,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.40114",
+    "name": "Tre Tucker",
+    "team": "LV",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 13,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.33100",
+    "name": "Rico Dowdle",
+    "team": "Pit",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 9,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.31012",
+    "name": "Mike Gesicki",
+    "team": "Cin",
+    "position": "TE",
+    "eligible_positions": [
+     "TE",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 6,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.31856",
+    "name": "Josh Jacobs",
+    "team": "GB",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T",
+     "IR"
+    ],
+    "status": "O",
+    "status_full": "Out",
+    "injury_note": "Finger",
+    "bye_week": 11,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41097",
+    "name": "Devaughn Vele",
+    "team": "NO",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 8,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41845",
+    "name": "RJ Harvey",
+    "team": "Den",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T",
+     "IR"
+    ],
+    "status": "IR",
+    "status_full": "Injured Reserve",
+    "injury_note": "Knee",
+    "bye_week": 10,
+    "slot": "IR",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41093",
+    "name": "Will Reichard",
+    "team": "Min",
+    "position": "K",
+    "eligible_positions": [
+     "K"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 6,
+    "slot": "K",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.100026",
+    "name": "Seahawks",
+    "team": "Sea",
+    "position": "DEF",
+    "eligible_positions": [
+     "DEF"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 11,
+    "slot": "DEF",
+    "starting": true
+   }
+  ]
+ }
+}
