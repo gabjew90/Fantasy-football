@@ -282,8 +282,8 @@
    "eligible_positions": [
     "QB"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
+   "status": "D",
+   "status_full": "Doubtful",
    "injury_note": "Undisclosed",
    "bye_week": 11,
    "percent_owned": 51,
@@ -1326,6 +1326,23 @@
    "waiver_date": "2026-12-02"
   },
   {
+   "player_key": "470.p.43370",
+   "name": "Drew Stevens",
+   "team": "Was",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 20,
+   "percent_owned_change": 11,
+   "availability": "waivers",
+   "waiver_date": "2026-12-02"
+  },
+  {
    "player_key": "470.p.7200",
    "name": "Aaron Rodgers",
    "team": "Pit",
@@ -1357,23 +1374,6 @@
    "bye_week": 14,
    "percent_owned": 19,
    "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2026-12-02"
-  },
-  {
-   "player_key": "470.p.43370",
-   "name": "Drew Stevens",
-   "team": "Was",
-   "position": "K",
-   "eligible_positions": [
-    "K"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 19,
-   "percent_owned_change": 10,
    "availability": "waivers",
    "waiver_date": "2026-12-02"
   },
