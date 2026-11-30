@@ -107,9 +107,9 @@
     "RB",
     "W/R/T"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Calf",
    "bye_week": 8,
    "slot": "W/R/T",
    "starting": true

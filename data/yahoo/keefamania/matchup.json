@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 58.66,
-  "projected_points": 112.49,
-  "win_probability": 0.23
+  "points": 96.16,
+  "projected_points": 112.72,
+  "win_probability": 0.0
  },
  "opponent": {
   "team_key": "470.l.49649.t.1",
   "name": "QuAck Attack (Simon)",
-  "points": 40.0,
-  "projected_points": 111.72,
-  "win_probability": 0.77,
+  "points": 128.64,
+  "projected_points": 111.03,
+  "win_probability": 1.0,
   "players": [
    {
     "player_key": "470.p.32671",
@@ -28,9 +28,9 @@
     "eligible_positions": [
      "QB"
     ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Ankle",
     "bye_week": 6,
     "slot": "QB",
     "starting": true
