@@ -28,8 +28,10 @@ evidence live in `DECISIONS.md`; this README is the map, not the record.
   bet and the calculator's test against real lines (`props/tools/screen_order_2026.py`,
   the rerun DECISIONS #244 still owes), not new features.
 - **The draft kit is parked until August**, with its validation loop intact.
-- The WR + TE and backup RB boards are not in this repo yet: their code is on
-  their published source page.
+- **The WR + TE and backup RB boards live in `boards/`** (DECISIONS #256): `src/` is
+  byte for byte the files on their published source page, `backtest/` their two
+  one-time checks. Their data and built pages are never committed: this repo is public
+  and the route numbers are permitted for a private board only (`boards/README.md`).
 
 ## Quickstart
 

@@ -1,0 +1,1380 @@
+<title>WR + TE Target Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: scouting-sheet board. The week's read and the target finder on top, then weekly cards, team view, the whole-position chart and the method.
+   Color: blue / orange mean more / less than usual and nothing else (--s1 / --s2, and the --p1..--p4 steps from well under to well over); focus rings are ink.
+   Shares are gray, a team whose quarterback changed is --s5, the selection is ink. */
+:root {
+  --bg: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --p1: #e2602c; --p2: #eba873; --p3: #93b4dc; --p4: #2f6fd0;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #9a9893; --s5: #8a5cc7;
+  --bar: #7b8088; --s6: #a0722a; --q-hot: rgba(11,11,11,0.045); --sel: #0b0b0b; --good: #006300; --warn-ink: #8a5a00;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --p1: #e06a35; --p2: #d99a62; --p3: #7d9cc2; --p4: #4c8fe8;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc; --bar: #8b8f96; --s6: #b98a3e; --q-hot: rgba(255,255,255,0.06);
+  --sel: #f0efec; --good: #0ca30c; --warn-ink: #e0a73a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --p1: #e06a35; --p2: #d99a62; --p3: #7d9cc2; --p4: #4c8fe8;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc; --bar: #8b8f96; --s6: #b98a3e; --q-hot: rgba(255,255,255,0.06);
+  --sel: #f0efec; --good: #0ca30c; --warn-ink: #e0a73a; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.02; text-transform: uppercase; }
+h2 { font-size: 22px; text-transform: uppercase; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.lede { max-width: 72ch; color: var(--ink-2); margin: 6px 0 0; }
+.lede b { color: var(--ink); }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px; min-width: 0; }
+.panel header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 8px; }
+.panel .q { font-size: 13px; color: var(--ink-2); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 860px) { .row2 { grid-template-columns: 1fr; } }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink-2); font-family: var(--body); font-size: 11px; }
+.axis line, .axis path { stroke: var(--axis); }
+.gridline { stroke: var(--grid); }
+.divider { stroke: var(--ink-2); stroke-dasharray: 4 3; stroke-width: 1.2; }
+.qlabel { font-family: var(--display); font-size: 15px; font-weight: 700; text-transform: uppercase; fill: var(--ink); }
+.qrate { font-size: 11.5px; fill: var(--ink-2); }
+.dot { cursor: pointer; }
+.lbl { font-size: 11px; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.lbl.dim { fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.panel header label { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#ymetric { max-width: 100%; min-width: 0; }
+select { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; max-width: 260px; }
+.tip b { font-size: 13.5px; }
+.tip.sheet { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); top: auto;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: none; font-size: 14px; padding: 12px 14px; }
+.tip .k { color: var(--ink-2); }
+.side-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 760px) { .side-lists { grid-template-columns: 1fr; } }
+.side-lists h2 { font-size: 19px; }
+ul.plain { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+ul.plain li { font-size: 14px; }
+ul.plain .k { color: var(--ink-2); font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface); }
+th:focus-visible, .dot:focus-visible, tr:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--q-hot); }
+tbody tr.sel { background: color-mix(in srgb, var(--sel) 14%, transparent); }
+.pill { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; border: 1px solid var(--axis); }
+.flag { font-size: 12px; color: var(--warn-ink); font-weight: 600; }
+.card table td, .card table th { white-space: normal; }
+.card td.win { font-weight: 700; color: var(--good); }
+.card td.fail { color: var(--muted); }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 22px; font-size: 13.5px; color: var(--ink-2); margin: 4px 0 12px; }
+.howto b { color: var(--ink); }
+.sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; margin-top: 10px; }
+.wk { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px 2px; cursor: pointer; background: var(--surface); }   /* a column, so every chart in a row sits on the same line */
+.wk.on { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+.wk .h { font-size: 13px; color: var(--ink); }
+.wk .h span { color: var(--ink-2); font-size: 12px; }
+.legend .ln { width: 16px; height: 0; border-top: 2px solid var(--ink); display: inline-block; }
+.wk .f { font-size: 11.5px; color: var(--ink-2); }
+.rupd { white-space: nowrap; }
+.wk .mo { font-size: 11.5px; line-height: 1.3; color: var(--ink-2); padding-bottom: 5px; }
+.wk svg { display: block; width: 100%; height: auto; margin-top: auto; }
+@media (max-width: 420px) { .sm { grid-template-columns: 1fr 1fr; gap: 8px; } }
+button.more { font: inherit; font-size: 13px; margin-top: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+h3.sub { font-size: 15px; margin: 18px 0 2px; }
+#absences li { cursor: pointer; padding: 4px 0; border-bottom: 1px solid var(--axis); }
+#absences li.on { background: color-mix(in srgb, var(--sel) 6%, transparent); }
+.note { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+.note p { margin: 6px 0; }
+.legend .ln.dash { border-top: 2px dashed var(--s5); }
+.legend .ln.rt { border-top-color: var(--s5); }
+.legend .ln.sdash { border-top: 2px dashed var(--ink-2); }
+.l3m { color: var(--ink-2); font-weight: 700; margin-left: 1px; }
+.l3old { color: var(--muted); }
+.gloss { display: grid; grid-template-columns: minmax(8em, 12em) minmax(0, 1fr); gap: 6px 16px; margin: 10px 0; }
+.gloss dt { font-weight: 700; color: var(--ink); }
+.gloss dd { margin: 0; }
+@media (max-width: 560px) { .gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; } .gloss dd { margin-bottom: 8px; } }
+.sr { display: inline-block; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; vertical-align: bottom; }   /* screen-reader text; inline, so a wide table cannot push the page sideways */
+.wk .st { font-size: 11.5px; color: var(--warn-ink); font-weight: 600; }
+.t-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 6px 0; }
+[hidden] { display: none !important; }   /* a display rule (grid, block) must not override the hidden attribute */
+#tbl.narrow { width: auto; min-width: min(100%, 680px); }   /* four columns don't need the full page width */
+/* status pill by the name: Out / IR / Q / D / Now TEAM */
+.pill { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 16px; vertical-align: 1px;
+  color: var(--warn-ink); background: color-mix(in srgb, var(--warn-ink) 14%, transparent); }
+.pill:empty { display: none; }
+/* Vs usual: a bar centered on zero, the number, and his points of the usual */
+.vu { display: grid; grid-template-columns: 64px 3.2em; align-items: center; gap: 2px 8px; justify-content: end; }
+.vu .bar0 { position: relative; height: 8px; border-radius: 2px; background: linear-gradient(var(--ink-2), var(--ink-2)) center / 1px 100% no-repeat, color-mix(in srgb, var(--ink) 6%, transparent); }   /* the track and its zero line */
+#tbl.narrow .vu { grid-template-columns: clamp(64px, 20vw - 40px, 240px) 3.2em; }   /* four columns: the bar gets the room, so its length can be read */
+.vu .bar0 i { position: absolute; top: 1px; height: 6px; border-radius: 2px; }
+.vu b { text-align: right; font-weight: 700; }
+.vu small { grid-column: 1 / -1; text-align: right; color: var(--ink-2); font-size: 11.5px; line-height: 1.1; }
+td.thin .vu b, td.thin .vu small { color: var(--muted); font-weight: 400; }
+.wp { white-space: nowrap; }
+#tbl td .sub { display: block; font-size: 11.5px; color: var(--ink-2); }
+.nm-s { display: none; }
+@media (max-width: 640px) { .nm-l { display: none; } .nm-s { display: inline; } }   /* a phone shows the teammate as D. Smith */
+.wp .ar { color: var(--ink-2); margin: 0 3px; }
+#tbl thead tr.grp th { position: static; cursor: default; font-size: 10.5px; color: var(--muted); padding-bottom: 0; border-bottom: 0; text-align: center; }
+#tbl thead tr.grp th.g { border-bottom: 2px solid var(--axis); }
+/* who gets the targets */
+#absences li { display: grid; gap: 4px; }
+.ab-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; }
+.ab-h .tm { font-weight: 700; font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; }
+.ab-h .k { font-size: 12.5px; }
+.wkb { display: inline-flex; gap: 2px; margin-left: 2px; }
+.wkb i { width: 8px; height: 8px; border-radius: 2px; border: 1px solid var(--axis); }
+.wkb i.miss { background: var(--warn-ink); border-color: var(--warn-ink); }
+.wkb i.ltd { background: color-mix(in srgb, var(--warn-ink) 40%, transparent); border-color: var(--warn-ink); }
+.wkb i.bye { border-style: dotted; opacity: 0.5; }
+.ab-g { display: grid; grid-template-columns: minmax(0, 13em) 130px auto; align-items: center; gap: 2px 10px; font-size: 13px; padding-left: 2px; }
+.ab-g .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-g .v { color: var(--ink-2); white-space: nowrap; }
+.ab-g .v b { color: var(--ink); }
+@media (max-width: 520px) { .ab-g { grid-template-columns: minmax(0, 1fr) 96px auto; } }
+#absences #abs-nomiss { font-size: 13px; color: var(--ink-2); cursor: default; display: block; }   /* one running line, not the grid the other items use */
+#abs-nomiss span[data-sep="1"]::after { content: ", "; }
+#absences #abs-also { font-size: 13px; color: var(--ink-2); cursor: default; display: block; }
+#abs-also span[data-sep="1"]::after { content: ", "; }
+/* player cards */
+.wk .f { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.wk .lv { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; }
+.wk .lv i { width: 12px; height: 0; border-top: 2px solid var(--s5); }
+.wk .lv i.s, .wk-latest .lv i.s { border-top: 1.5px dashed var(--ink-2); }
+.wk .lv i.d, .wk-latest .lv i.d { border-top: 1.5px dashed var(--s5); }
+.wk-latest { display: flex; gap: 10px; font-size: 12px; }
+.wk-latest .lv { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.wk-latest .lv i { width: 12px; height: 0; border-top: 2px solid var(--s5); }
+button.add { font: inherit; font-size: 13px; line-height: 1; width: 22px; height: 22px; margin-left: 6px; padding: 0; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; vertical-align: middle; }
+button.add::before { content: "+"; }
+button.add[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button.add[aria-pressed="true"]::before { content: "✓"; }
+button.add:disabled { opacity: 0.35; cursor: default; }
+.gap-neg { font-weight: 700; }
+td.thin { color: var(--muted); font-weight: 400; }
+.spark { display: block; width: 72px; height: 20px; overflow: visible; }
+#cmp { margin: 8px 0 14px; padding: 10px 12px; border: 1px solid var(--axis); border-radius: 8px; }
+#cmp h3 { margin: 0 0 6px; font-size: 15px; }
+.cmpwrap, .gridwrap { overflow-x: auto; }
+#cmp table td, #cmp table th { white-space: normal; vertical-align: top; }
+#cmp th { position: static; cursor: default; text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--ink); min-width: 170px; }
+#cmp th:first-child, #cmp td:first-child { min-width: 118px; color: var(--ink-2); }
+#cmp tbody tr { cursor: default; }
+#cmp tbody tr:hover { background: none; }
+#stack table { font-size: 13px; }
+#stack th { cursor: default; position: static; }
+#stack td.c { text-align: center; min-width: 38px; padding: 4px 2px; border: 1px solid var(--surface); }
+#stack td.c small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-2); }
+#stack td.c b { font-weight: 600; }
+#stack td.c.ltd { color: var(--muted); font-style: italic; }
+#stack td.c.none { color: var(--muted); }
+#stack th.c { text-align: center; padding: 4px 2px; }
+#stack th.c.bye { color: var(--muted); font-weight: 400; }
+#stack td:first-child, #stack th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+#stack tbody tr.pick { cursor: pointer; }
+#stack tr.on td:first-child { font-weight: 700; }
+@media (max-width: 640px) { #stack td:first-child { white-space: normal; min-width: 96px; max-width: 112px; font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.irtoggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+/* weekly cards: the key for a week with no bar */
+.gk { width: 12px; height: 5px; border-radius: 2px; display: inline-block; box-sizing: border-box; }
+.gk.out { background: var(--warn-ink); }
+.gk.bye { border: 1px dotted var(--muted); }
+.gk.left { border: 1px solid var(--warn-ink); }
+/* this week's read: the top of three finder views */
+.ans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 28px; margin-top: 14px; }
+.wrap.head > div { min-width: 0; }   /* the strip's one-line rows must not set the page's width */
+.ans > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 6px; }
+.ans h2 { font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+.ans .q { font-size: 13px; color: var(--ink-2); margin: 0; }
+.ans ol { list-style: none; margin: 4px 0; padding: 0; }
+.ans li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 2px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+.ans button { font: inherit; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; text-align: left; }
+.ans li button { font-weight: 600; min-width: 0; }
+.ans button:hover, .ans button.lnk { text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.ans button.lnk { font-size: 13px; color: var(--ink-2); }
+.ans button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ans .nm { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ans .nm .pill { margin-left: 0; }
+.ans .k { color: var(--ink-2); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* a phone: the columns side by side in one row that scrolls sideways, so the strip costs one column's height and the first section stays near the top */
+@media (max-width: 640px) {
+  .ans { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 2px; }
+  .ans::-webkit-scrollbar { display: none; }
+  .ans > div { flex: 0 0 84%; scroll-snap-align: start; }
+}
+.topctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.topctl label { display: inline-flex; gap: 6px; align-items: center; }
+.wrap.head { padding-block: 28px 12px; }
+.wrap.head + .bar + .wrap { padding-block: 16px 56px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--bg); border-bottom: 1px solid var(--ring); }
+.bar-in { max-width: 1240px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.jump { display: flex; gap: 2px; }
+.jump a { padding: 4px 8px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.jump a:hover { color: var(--ink); }
+.jump a[aria-current="true"] { background: var(--q-hot); color: var(--ink); }
+.ctl { display: flex; align-items: center; gap: 8px; margin-left: auto; min-width: 0; }
+#find { font: inherit; font-size: 14px; padding: 4px 8px; width: 190px; min-width: 0; flex: 1 1 110px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.findmsg { flex-basis: 100%; font-size: 12.5px; color: var(--warn-ink); text-align: right; }
+.findmsg:empty { display: none; }
+section.panel { scroll-margin-top: calc(var(--barh, 56px) + 10px); }
+.views { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.views button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.views button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.vnote { margin: 4px 0 8px; font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+.vnote:empty { display: none; }
+.read { margin: 2px 0 6px; font-size: 14px; color: var(--ink-2); }
+details.how { margin: 0 0 10px; }
+details.how summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+details.how[open] summary { margin-bottom: 8px; }
+.pp { position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 340px;
+  max-height: calc(100vh - var(--barh, 56px) - 32px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 13.5px; }
+.pp-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.pp-h b { font-size: 16px; }
+.pp .k { color: var(--ink-2); }
+.pp-x { font: inherit; font-size: 18px; line-height: 1; width: 32px; height: 32px; flex: none; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.pp-read { margin: 4px 0 8px; font-weight: 600; }
+.pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.pp-stats div span { display: block; font-size: 11.5px; color: var(--ink-2); }
+.pp-stats div b { font-size: 15px; }
+.pp svg { max-height: 150px; }
+.pp p { margin: 6px 0; }
+.pp details summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pp-acts button.more { margin-top: 4px; }
+.t-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+#tbl th:first-child, #tbl td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+#tbl tr:hover td:first-child { background: color-mix(in srgb, var(--ink) 5%, var(--surface)); }
+#tbl tr.sel td:first-child { background: color-mix(in srgb, var(--sel) 14%, var(--surface)); }
+@media (max-width: 640px) {
+  .ctl { margin-left: 0; width: 100%; }
+  #find { width: auto; font-size: 16px; }
+  .ctl select { flex: none; }
+  .pp { left: 8px; right: 8px; width: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-height: 48vh; }
+  .findmsg { text-align: left; }
+}
+/* the schedule ahead: an opponent chip, tinted by how much its defense allows to the position */
+.opp { display: inline-block; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--grid); }
+/* the chip's number: read out and in the hover text everywhere, printed only inside a .nums block */
+.opp small { display: inline-block; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; vertical-align: bottom; }
+.nums .opp small { display: inline; width: auto; height: auto; margin: 0 0 0 3px; overflow: visible; clip-path: none; font-size: 11px; color: var(--ink-2); vertical-align: baseline; }
+.po { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+/* Soft / Neutral / Hard for a team's playoff weeks; .un = a position where the check found no reliable link */
+.tier { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11.5px; font-weight: 700; line-height: 18px; white-space: nowrap; color: var(--ink); cursor: help; }
+.tier.soft { background: color-mix(in srgb, var(--s1) 42%, transparent); }
+.tier.hard { background: color-mix(in srgb, var(--s2) 42%, transparent); }
+.tier.neutral { font-weight: 400; color: var(--ink-2); background: color-mix(in srgb, var(--muted) 16%, transparent); }
+.tier.un { font-weight: 400; color: var(--ink-2); line-height: 16px; border: 1px dashed var(--muted); }
+/* the check's word beside the heading */
+.vtag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-family: var(--body); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: 0; text-transform: none; vertical-align: 2px; white-space: nowrap; color: var(--ink); border: 1px solid var(--ink-2); cursor: help; }
+.vtag.small { color: var(--ink-2); border-color: var(--muted); }
+.vtag.unproven, .vtag.wrong, .vtag.none { color: var(--ink-2); border: 1px dashed var(--muted); }
+.po-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 28px; margin-top: 8px; max-width: 760px; }
+.po-ends > div { min-width: 0; }
+.po-ends h4 { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.po-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.po-list li { break-inside: avoid; display: grid; grid-template-columns: 1.8em 2.6em minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid var(--grid); }
+.po-list li.on { background: color-mix(in srgb, var(--sel) 12%, transparent); }
+.po-list .rk { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.po-list .tm { font-weight: 700; }
+.po-list .gs { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.po-list .av { display: none; text-align: right; font-variant-numeric: tabular-nums; }
+.nums .po-list .av { display: block; }
+#po-mid summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 10px 0 4px; }
+#po-mid-list { columns: 3 240px; column-gap: 28px; }
+#popos-l, #po-nums-l { white-space: nowrap; margin-left: 8px; }
+</style>
+<div class="wrap head">
+  <div>
+    <div class="eyebrow" id="asof"></div>
+    <h1 id="board-h">Wide Receiver Target Board</h1>
+    <p class="lede">Who should score more from here? Below is the top of three finder views; the finder ranks everyone by <b>Vs usual</b>. Receivers and tight ends with <span id="minT"></span>+ targets.</p>
+    <div class="ans" id="ans"></div>
+    <div class="topctl">
+      <label class="irtoggle"><input type="checkbox" id="showir" checked> Show players on injured reserve</label>
+    </div>
+  </div>
+</div>
+<nav class="bar" aria-label="Board sections and filters"><div class="bar-in">
+  <div class="jump">
+    <a href="#sec-find">Finder</a><a href="#sec-weekly">Weekly</a><a href="#sec-teams">Teams</a><a href="#sec-chart">Chart</a><a href="#sec-method">Method</a>
+  </div>
+  <div class="ctl">
+    <input type="search" id="find" list="find-list" placeholder="Find player" aria-label="Find a player" autocomplete="off"><datalist id="find-list"></datalist>
+    <select id="pos" aria-label="Position"><option value="ALL">Receivers + tight ends</option><option value="WR">Receivers</option><option value="TE">Tight ends</option></select>
+    <select id="qteam" aria-label="Team"><option value="">All teams</option></select>
+  </div>
+  <div class="findmsg" id="findmsg" role="status"></div>
+</div></nav>
+<aside class="pp" id="pp" aria-label="Selected player" hidden></aside>
+<div class="wrap">
+  <section class="panel" id="sec-find" aria-labelledby="t-h">
+    <header><h2 id="t-h">Target finder</h2><button class="more" id="t-cols" type="button"></button></header>
+    <p class="read" id="t-read"></p>
+    <details class="how"><summary>How to read this</summary><div class="q" id="t-how"></div></details>
+    <div class="views" id="views" role="group" aria-label="Quick views"></div>
+    <p class="vnote" id="vnote"></p>
+    <div id="cmp" hidden></div>
+    <div class="t-filter"><span class="q" id="t-q"></span><label class="irtoggle"><input type="checkbox" id="t-start"> <span id="t-start-l"></span></label></div>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <div class="t-foot"><button class="more" id="t-all" type="button"></button></div>
+    <p class="note" id="t-l3"></p>
+    <p class="note"><span id="t-status"></span><span data-src="sumer"> · Routes: <a class="rlink" href="https://sumersports.com/players/wide-receiver/" target="_blank" rel="noopener">SumerSports</a></span></p>
+  </section>
+
+  <section class="panel" id="sec-weekly" aria-labelledby="tr-h">
+    <header><h2 id="tr-h">Snaps and targets by week</h2>
+      <label class="q">Show <select id="trshow">
+        <option value="g0"></option>
+        <option value="g1"></option>
+        <option value="g2"></option>
+        <option value="g3"></option>
+        <option value="under">Few targets, snaps just jumped</option>
+        <option value="all">All players</option>
+      </select></label></header>
+    <p class="read"><span id="rw-read"></span> Show picks how his role is changing.</p>
+    <details class="how"><summary>How to read this</summary><div class="q" id="trq"></div></details>
+    <div class="legend"><span><i class="sq" style="background:var(--bar)"></i>Target share (number below = targets; hover for %)</span><span><i class="sq" style="background:var(--bar);opacity:.4"></i>Faded = a top target earner was out</span><span><i class="gk out"></i>Out</span><span><i class="gk bye"></i>Bye</span><span><i class="gk left"></i>Left early</span><span><i class="ln" id="leg-a-i"></i><span id="leg-a-t"></span></span><span id="rw-leg"><i class="ln dash" id="rw-leg-i"></i><span id="rw-leg-t"></span></span></div>
+    <div id="trend" class="sm"></div>
+    <div class="legend"><span id="trn"></span></div>
+    <p class="note" id="wk-credit"></p>
+  </section>
+
+  <section class="panel" id="sec-teams" aria-labelledby="st-h">
+    <header><h2 id="st-h">Who gets the targets</h2></header>
+    <h3 class="sub" id="abs-h">Top targets out now, due back or just back</h3>
+    <div class="q" id="abs-q"></div>
+    <ul class="plain" id="absences"></ul>
+    <h3 class="sub">Targets by week</h3>
+    <span class="q" id="stack-team"></span>
+    <div id="stack" class="gridwrap"></div>
+    <div class="legend" id="stack-legend"></div>
+    <h3 class="sub">How much each team throws</h3>
+    <div class="q">Each dot is a team. <b>Across: dropbacks a game.</b> <b>Up: how much more it throws than the situation calls for</b> (pass rate over expected, in points). The same share of targets is worth more toward the right. A purple dot is a team whose current quarterback has not started every game, placed by the games he started: hover it, or pick the team, to see the arrow from its season number. Lines = the average team.</div>
+    <div id="env"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--s4)"></i>Same quarterback every game</span><span><i class="sw" style="background:var(--s5)"></i>The current quarterback has not started every game (hover or pick the team for its arrow: season → his starts; dashed = one start)</span><span><i class="sw" style="background:var(--surface);border:2px solid var(--ink-2);box-sizing:border-box"></i>Hollow = that quarterback is out now</span></div>
+    <div class="tablewrap"><table id="envtbl"><thead></thead><tbody></tbody></table></div>
+    <p class="note">A game's quarterback is the passer with the most dropbacks in it. "Current" is the one from the team's latest game, so a starter who returns this week isn't shown yet, and a backup who finished one game can show as current. One start is marked * and drawn dashed: treat it as provisional. A hollow dot means that quarterback is out now, so the next one has no starts to show. From nflverse play-by-play. This describes the offense; it has not been tested as a predictor.</p>
+    <div id="po-sec">
+      <h3 class="sub">The schedule ahead <span class="vtag" id="po-v"></span></h3>
+      <div class="q"><span id="po-q"></span> <label id="popos-l">Position <select id="popos"><option value="WR">Receivers</option><option value="TE">Tight ends</option></select></label> <label id="po-nums-l"><input type="checkbox" id="po-nums"> Show numbers</label></div>
+      <div class="po-ends" id="po-ends"></div>
+      <details id="po-mid"><summary id="po-mid-s"></summary><ol class="po-list" id="po-mid-list"></ol></details>
+      <div class="legend" id="po-leg"></div>
+      <p class="note" id="po-note" hidden></p>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-chart" aria-labelledby="q-h">
+    <header><h2 id="q-h">The whole position</h2>
+      <label class="q" id="qpos-l">Position <select id="qpos"><option value="WR">Receivers</option><option value="TE">Tight ends</option></select></label>
+      <span class="q">Across: WOPR (targets + air yards)</span>
+      <label class="q">Up <select id="ymetric">
+        <option value="yprr">Yards per route run, estimated (this season)</option>
+        <option value="fpoe_career_nt">Pts over expected per target, no TDs (career)</option>
+      </select></label></header>
+    <p class="read" id="qread"></p>
+    <details class="how"><summary>How to read this</summary><div class="howto">
+      <div><b>Across: does he get the ball?</b> <span id="xexp"></span></div>
+      <div><b>Up: <span id="yq"></span></b> <span id="yexp"></span></div>
+      <div><b>Dot size: is he on the field for the passing plays?</b> <span id="sexp"></span> <b>Color: is he scoring more or less than his targets should?</b> Half-PPR points per target above or below what an average pass catcher would score on the same targets, touchdowns included. Blue is above, orange is below. An orange dot top right has the role and the rate but has scored less than expected so far, which on few targets can be a touchdown or two.</div>
+      <div><b>How to read the corners:</b> top right has a big role and produces on it; bottom right has a big role but produces less on it (volume carries his scoring); top left produces on a small role: a small dot is a part-timer who could earn more snaps, a big dot already plays full time and just isn't getting the targets; bottom left is neither.</div>
+    </div></details>
+    <div id="quad"></div>
+    <div class="legend" id="qlegend"></div>
+    <p class="note"><span id="ynote"></span><span data-src="sumer"> Routes: <a class="rlink" href="https://sumersports.com/players/wide-receiver/" target="_blank" rel="noopener">SumerSports</a> (updated <span class="rupd"></span>), used with permission.</span></p>
+  </section>
+
+  <section class="panel note" id="sec-method" aria-labelledby="n-h">
+    <h2 id="n-h">Method</h2>
+    <details class="how"><summary>Definitions</summary><dl class="gloss">
+      <dt>Target share</dt><dd>His targets ÷ his team's targets, in games he played. Games he left early don't count.</dd>
+      <dt>Left early</dt><dd>Under half his usual snap share and listed Out, Doubtful, Questionable or IR for the next game. Shown on the cards, left out of his shares.</dd>
+      <dt>WOPR</dt><dd>1.5 × target share + 0.7 × air-yards share (his air yards ÷ his team's on all pass attempts).</dd>
+      <dt>WOPR, last 3</dt><dd>WOPR over his last three full games, shown from 4 full games. * = a top-three target earner was out or limited in one of them. Gray = not his team's latest games, or his latest game is left out because he played under half his usual snaps and Sleeper lists him hurt now. Describes recent use; not tested. The Rising view lists players whose last-3 WOPR is at least <span id="m-rise"></span> above their 3+ earlier full games, with the three games within five weeks, not Out or on IR.</dd>
+      <dt>Teammate back</dt><dd id="m-back"></dd>
+      <dt>Usual, Vs usual</dt><dd>Usual = the points per game his WOPR and yards per route usually score (one straight-line fit per position this season). Vs usual = his points per game minus that. <span id="m-test"></span> Gray = under <span id="m-small"></span> targets.</dd>
+      <dt data-src="sumer">Yards per route, Route %</dt><dd data-src="sumer">SumerSports routes: his yards ÷ routes (blank under <span class="rr" data-rr="min"></span> routes) and routes ÷ his team's dropbacks. A tight end who stays in to block gets no route.</dd>
+      <dt data-src="estimate">Yards per route, Route % (estimated)</dt><dd data-src="estimate">No route counts right now, so routes are estimated: snap share × team dropbacks ÷ a position factor (WR <span class="rr" data-rr="WR"></span>, TE <span class="rr" data-rr="TE"></span>). Blank under <span class="rr" data-rr="min"></span> estimated routes. One player's estimate can miss by 20–35%.</dd>
+      <dt>Route % by week</dt><dd><span id="m-route"></span></dd>
+      <dt>Points over expected</dt><dd>Half-PPR receiving points per target above or below nflverse's expected-points model for the same targets. The chart's vertical axis leaves out touchdowns; the dot color and the finder's TD column include them. Career needs 50+ targets.</dd>
+      <dt>Points per game</dt><dd>nflverse half-PPR, rushing and touchdowns included, in his full games. Sets the Buy-lows view.</dd>
+      <dt>Tgt/route</dt><dd>His targets ÷ routes run this season (SumerSports routes, every game he played; blank under <span class="rr" data-rr="min"></span> routes). It shows whether he gets the ball when he is out there; Route % shows how often he is out there. Without route counts the column is targets per offensive snap.</dd>
+      <dt>Tgt/G last 2</dt><dd>Targets per game in his last two full games, however long ago.</dd>
+      <dt>Status</dt><dd><span id="m-status"></span>. A hurt player stays on the board.</dd>
+      <dt>Dropbacks a game, pass rate over expected</dt><dd>Team numbers under "How much each team throws". Dropbacks = pass plays called (attempts, sacks, scrambles). Pass rate over expected = how many points more often the team throws than nflverse's model expects for the same down, distance, score and time. Both are shown for the whole season and for the games the current quarterback started. Descriptive, untested.</dd>
+      <dt>Schedule ahead</dt><dd id="m-sched"></dd>
+      <dt>Chart lines</dt><dd>Vertical at <span id="xline"></span>; horizontal at <span id="yline"></span>. Left off: under <span id="minT2"></span> targets or <span class="rr" data-rr="min_pct"></span> of team dropbacks.</dd>
+    </dl></details>
+    <p>Sources: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse</a><span data-src="sumer">, routes from <a href="https://sumersports.com/" target="_blank" rel="noopener">SumerSports</a></span><span id="m-src-hr">, weekly routes from <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a></span>, status from <a href="https://sleeper.com/" target="_blank" rel="noopener">Sleeper</a>. Route data is used with permission on this private, non-commercial board; please don't republish it. Code reviewed and covered by known-answer tests.</p>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const DATA = __DATA__;
+const ALL = DATA.players;
+const BK = DATA.back_rules;   // a main target earner back or due back: p.back lists them, the listed (flagged) ones first
+ALL.forEach(p => { const m = p.back_over != null ? p.back[0] : null; p.back_with = m ? m.wopr_with : null; p.back_mate = m ? m.name : null; });
+/* ---------------- the schedule ahead ---------------- */
+// DATA.sched[team] = {games: [{week, opp, home, playoff}], WR|TE|RB: {over: [one per game], avg, rank, tier}} (wr.sched_ahead)
+const SCH = DATA.sched || {}, SR = DATA.sched_rules || {weeks: [], min_games: 0, tier_share: 0}, pc0 = v => d3.format("+.0%")(Math.round(v * 100) / 100 || 0);   // whole percents; a value that rounds to nothing prints +0%, never -0%
+const SCHED_WORD = {WR: "receivers", TE: "tight ends", RB: "running backs"}, capWord = w => w[0].toUpperCase() + w.slice(1);
+const PO_W = [...new Set(Object.values(SCH).flatMap(t => t.games.filter(g => g.playoff).map(g => g.week)))].sort((a, b) => a - b);   // the playoff weeks still ahead
+const PO_T = PO_W.length > 1 ? `Wk ${PO_W[0]}–${PO_W.at(-1)}` : PO_W.length ? `Wk ${PO_W[0]}` : "Playoff weeks", HAS_SCHED = PO_W.length > 0;
+const SCHED_FULL = 0.25;   // the tint is at full strength from 25% over or under
+const TIER_SHARE = d3.format(".0%")(SR.tier_share || 0);   // the share of ranked teams at each end (wr.SCHED tier_share)
+// the one-time check's word for a position (wr.sched_verdict): [the tag, what the check found]. Color is drawn only where it held.
+const SCT = DATA.sched_test || {}, verdict = pos => (SCT[pos] || {}).verdict || null, proven = pos => verdict(pos) === "holds" || verdict(pos) === "small";
+const VERDICT = {holds: ["holds up", "softer schedules went with more scoring in weeks 15–17, and the softest third of schedules outscored the hardest third"],
+  small: ["small effect", "softer schedules went with more scoring in weeks 15–17, but the softest third of schedules did not clearly outscore the hardest third"],
+  unproven: ["unproven", "no reliable link between this number and scoring in weeks 15–17, so it is drawn without color: a tiebreaker at most"],
+  wrong: ["ran the wrong way", "softer schedules went with less scoring in weeks 15–17, so it is drawn without color"]};
+const verdictTag = pos => (VERDICT[verdict(pos)] || ["not checked"])[0];
+const verdictWhy = pos => VERDICT[verdict(pos)] ? `Checked once on ${SCT.seasons}: ${VERDICT[verdict(pos)][1]}.` : "Not checked against past seasons, so it is drawn without color: a description of the schedule, not a forecast.";
+const tint = (v, pos) => v == null || !proven(pos) ? "" : `background:color-mix(in srgb, var(${v >= 0 ? "--s1" : "--s2"}) ${Math.round(Math.min(Math.abs(v) / SCHED_FULL, 1) * 42)}%, transparent)`;
+const oppTitle = (g, v, pos) => `Week ${g.week} ${g.home ? "vs" : "at"} ${g.opp}: ` + (v == null ? `no number yet (under ${SR.min_games} games)` : `${SCHED_WORD[pos]} have scored ${pc0(v)} against their usual when facing this defense`);
+// an opponent chip, tinted by its defense's number; the number is in the hover text and is printed only inside a .nums block
+const oppChip = (g, v, pos) => `<span class="opp" style="${tint(v, pos)}" title="${oppTitle(g, v, pos)}">${g.home ? "" : "@"}${g.opp}${v == null ? "" : `<small> ${pc0(v)}</small>`}</span>`;
+const schedFor = (team, pos) => (SCH[team] || {})[pos] || null;
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const schedRanked = pos => Object.values(SCH).filter(t => t[pos] && t[pos].rank != null).length;
+const TIER = {soft: "Soft", neutral: "Neutral", hard: "Hard"};
+// Soft / Neutral / Hard for a team's playoff weeks (wr.sched_ahead: the softest and the hardest TIER_SHARE of ranked teams); gray where the check did not hold
+function tierTag(s, pos) {
+  if (!s || !TIER[s.tier]) return "";
+  return `<span class="tier ${proven(pos) ? s.tier : "un"}" title="${ord(s.rank)} softest of ${schedRanked(pos)} for ${SCHED_WORD[pos]}: these opponents average ${pc0(s.avg)} against the usual. ${verdictWhy(pos)}">${TIER[s.tier]}</span>`;
+}
+// a team's games ahead as chips. which: "po" = the playoff weeks, "pre" = the games before them, "all"; wk: label each with its week
+function schedChips(team, pos, which, wk) {
+  const s = schedFor(team, pos); if (!s) return "";
+  return SCH[team].games.map((g, i) => which === "all" || (which === "po") === !!g.playoff ? (wk ? `<span class="k">W${g.week}</span> ` : "") + oppChip(g, s.over[i], pos) : "").filter(Boolean).join(" ");
+}
+function poCell(team, pos) {   // a table cell: the playoff-week opponents and their tier
+  const c = schedChips(team, pos, "po"); return c ? `<span class="po">${c}</span>${tierTag(schedFor(team, pos), pos)}` : "";
+}
+function schedLine(team, pos) {   // one line for a player's summary: the playoff-week opponents, their tier and the rank (1 = softest)
+  const c = schedChips(team, pos, "po"), s = schedFor(team, pos); if (!c) return "";
+  return `<span class="k">${PO_T}:</span> ${c}` + (TIER[s.tier] ? ` · ${tierTag(s, pos)} <span class="k" title="1 = the softest of ${schedRanked(pos)} teams">(${ord(s.rank)} of ${schedRanked(pos)}${proven(pos) ? "" : `, ${verdictTag(pos)}`})</span>` : "");
+}
+function schedTest(pos) {   // the fixed result of the one-time check on past seasons (wr.SCHED_TEST); the verdict and each range come from their own numbers
+  const T = DATA.sched_test, r = T && T[pos], w = SCHED_WORD[pos];
+  if (!r) return "Not checked against past seasons: a description of the schedule, not a forecast.";
+  const tenth = v => d3.format("+.1%")(Math.round(v * 100) / 1000 || 0);   // what a +10% schedule number went with
+  const found = r.lo > 0 ? `it held for ${w}` : r.hi < 0 ? `it ran the wrong way for ${w}` : `no reliable link for ${w}`;
+  return `Checked once on ${T.seasons}, with numbers through week ${T.cutoff}: ${found} ("${verdictTag(pos)}"). Each +10% of schedule number went with ${tenth(r.slope)} in weeks 15–17 against a team's own earlier scoring (95% range ${tenth(r.lo)} to ${tenth(r.hi)}). ` +
+    `The softest third of schedules minus the hardest third: ${pc0(r.gap)} (95% range ${pc0(r.gap_lo)} to ${pc0(r.gap_hi)}).` + (r.lo > 0 ? "" : " A tiebreaker at most.");
+}
+const SCHED_ABOUT = `A defense's number at a position: the half-PPR points that position scored against it ÷ what the same offenses averaged at that position in their other games, minus 1 (whole position groups, from ${SR.min_games} games; +10% = a tenth more than usual). A team's ${PO_T} schedule = the average of those opponents' numbers. Soft = the softest ${TIER_SHARE} of teams by that average, Hard = the hardest ${TIER_SHARE}, Neutral = the rest. An opponent's color is its own number: blue = allows more than usual, orange = less, full strength from ${SCHED_FULL * 100}%. The tag by the heading reads the check on past seasons: "holds up" = softer schedules scored more and the softest third outscored the hardest third; "small effect" = they scored more, but the thirds did not clearly differ; "unproven" = no reliable link, so that position is drawn without color. It doesn't know who is hurt on either side.`;
+function drawSchedList(pos, onTeam) {   // the softest and the hardest playoff-week schedules, the teams between them folded
+  const el = id => document.getElementById(id); if (!el("po-sec")) return;
+  const T = Object.entries(SCH).map(([team, t]) => ({team, games: t.games, s: t[pos]})).filter(t => t.s && t.games.some(g => g.playoff))
+    .sort((a, b) => (a.s.rank ?? 99) - (b.s.rank ?? 99) || d3.ascending(a.team, b.team));
+  ["po-ends", "po-mid", "po-leg", "po-nums-l", "po-v"].forEach(id => el(id).hidden = !T.length);
+  if (!T.length) {   // say so rather than drop the section
+    el("po-q").textContent = SR.weeks.length && DATA.through_week >= SR.weeks.at(-1) ? "The playoff weeks have been played." : "No schedule data in this build.";
+    el("po-ends").innerHTML = el("po-mid-list").innerHTML = ""; el("po-note").hidden = true; return; }
+  const row = t => `<li class="${onTeam === t.team ? "on" : ""}"><span class="rk">${t.s.rank ?? ""}</span><span class="tm">${t.team}</span><span class="gs">${schedChips(t.team, pos, "po")}</span><b class="av">${t.s.avg == null ? "" : pc0(t.s.avg)}</b></li>`;
+  const soft = T.filter(t => t.s.tier === "soft"), hard = T.filter(t => t.s.tier === "hard").reverse(), mid = T.filter(t => t.s.tier === "neutral"), none = T.filter(t => !TIER[t.s.tier]);   // the hardest first in its own list; none = no number, so no rank
+  const ends = soft.length + hard.length > 0;
+  el("po-v").textContent = `${capWord(SCHED_WORD[pos])}: ${verdictTag(pos)}`; el("po-v").title = verdictWhy(pos); el("po-v").className = `vtag ${verdict(pos) || "none"}`;
+  el("po-q").textContent = ends ? `${PO_T} opponents for ${SCHED_WORD[pos]}: the ${soft.length} softest and ${hard.length} hardest schedules of ${schedRanked(pos)}.` : mid.length ? `${PO_T} opponents for ${SCHED_WORD[pos]}, softest first.` : `${PO_T} opponents for ${SCHED_WORD[pos]}: no numbers yet.`;
+  el("po-ends").hidden = !ends;
+  el("po-ends").innerHTML = ends ? [["Softest", soft], ["Hardest", hard]].map(([h, L]) => `<div><h4>${h} ${L.length}</h4><ol class="po-list">${L.map(row).join("")}</ol></div>`).join("") : "";
+  el("po-mid-s").textContent = ends ? `The ${mid.length} in between` : `All ${mid.length} teams`;
+  el("po-mid-list").innerHTML = mid.map(row).join("");
+  const det = el("po-mid"), inMid = mid.some(t => t.team === onTeam);
+  det.hidden = !mid.length;
+  if (!ends) det.open = true;                                                             // nothing at the ends: the list is the section
+  else if (inMid && !det.open) { det.open = true; det.dataset.auto = "1"; }               // the picked team is in the fold: open it
+  else if (!inMid && det.dataset.auto) { det.open = false; delete det.dataset.auto; }     // and close it again if this opened it
+  const sq = c => `<i class="sq" style="background:color-mix(in srgb, var(${c}) 42%, transparent)"></i>`;
+  el("po-leg").innerHTML = proven(pos) ? `<span>${sq("--s1")}Opponent allows more than usual (softer)</span><span>${sq("--s2")}Allows less (harder)</span><span>Stronger color = further from usual</span>`
+    : `<span>${capWord(SCHED_WORD[pos])}: ${verdictWhy(pos)}</span>`;
+  const miss = (DATA.sched_missing || []).length;
+  const notes = [none.length ? `Not ranked: ${none.map(t => t.team).join(", ")}. An opponent's defense has no number yet (under ${SR.min_games} games).` : "",
+    miss ? `${miss} team-game${miss === 1 ? " had no weekly stats yet and is" : "s had no weekly stats yet and are"} left out.` : ""].filter(Boolean);
+  el("po-note").hidden = !notes.length;
+  el("po-note").textContent = notes.join(" ");
+}
+{  // "Show numbers": each opponent's number and the average, in the lists
+  const box = document.getElementById("po-nums"), sync = () => document.getElementById("po-sec").classList.toggle("nums", box.checked);
+  if (box) { box.addEventListener("change", sync); addEventListener("pageshow", sync); sync(); }   // a reload can bring the box back ticked without a change event
+  const sum = document.getElementById("po-mid-s");
+  if (sum) sum.addEventListener("click", () => { delete document.getElementById("po-mid").dataset.auto; });   // once the reader toggles the fold, it is his
+}
+ALL.forEach(p => { const s = schedFor(p.team, p.pos); p.po_soft = s && s.rank != null ? schedRanked(p.pos) - s.rank : null; });   // higher = softer, by rank within his position
+const isIR = p => !!p.ir;
+let P = ALL, showIR = true;             // P = ALL narrowed by the position filter and the "Show players on injured reserve" box
+const posSel = document.getElementById("pos"), inPos = p => posSel.value === "ALL" || p.pos === posSel.value;
+const qpos = document.getElementById("qpos"), chartPos = () => posSel.value === "ALL" ? qpos.value : posSel.value;   // the chart is one position
+const POS_WORD = {WR: "receivers", TE: "tight ends"}, posList = () => posSel.value === "ALL" ? ["WR", "TE"] : [posSel.value];
+let selected = null;
+const fmt2 = d3.format("+.2f"), pct = d3.format(".0%");
+document.getElementById("asof").textContent = `${DATA.season} · through Week ${DATA.through_week} · half-PPR`;
+document.getElementById("minT").textContent = DATA.min_targets;
+const statusWhen = DATA.status_at ? new Date(DATA.status_at * 1000).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
+const STATUS_SRC = DATA.status_source === "sleeper" ? `Sleeper's public player list, checked ${statusWhen}` : "the weekly NFL roster, because Sleeper's list could not be reached, so it can be a week or more old and misses recent injuries";
+document.getElementById("t-status").textContent = `Stats through Week ${DATA.through_week} · Status: ${DATA.status_source === "sleeper" ? `Sleeper, ${statusWhen}` : "weekly roster (Sleeper unreachable, can be a week old)"}`;
+document.getElementById("m-status").textContent = STATUS_SRC;
+const nameTag = p => p.ir ? " (IR)" : p.out ? " (Out)" : "";
+document.getElementById("minT2").textContent = DATA.min_targets;
+const tip = document.getElementById("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  if (innerWidth < 640 || ev.pointerType === "touch") {   // phone: dock as a panel along the bottom edge
+    tip.classList.add("sheet"); tip.style.left = ""; tip.style.top = ""; return;
+  }
+  tip.classList.remove("sheet");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  x = Math.max(8, Math.min(x, innerWidth - w - 8)); y = Math.max(8, Math.min(y, innerHeight - h - 8));
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+// on touch screens there is no mouse-leave: tap anywhere else to close the panel
+document.addEventListener("pointerdown", e => { if (!e.target.closest("g.sl, .wk, #absences li, .tip")) hideTip(); });
+// a tap does not always fire a hover event on phones: open the same info box on tap/click
+document.addEventListener("click", e => {
+  const g = e.target.closest("g.sl"); if (!g) return;
+  const f = d3.select(g).on("mousemove"); if (f) f.call(g, e, d3.select(g).datum());
+});
+let lastPointer = "mouse";
+addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; }, true);
+// on touch, ignore the synthetic "mouse left" that follows a tap; tapping elsewhere closes the box
+function hideTip(e) { if (e && e.type === "mouseleave" && lastPointer === "touch") return; tip.hidden = true; }
+function shortName(n) { const parts = n.split(" ").filter(w => !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w)); return parts[0][0] + ". " + parts.slice(1).join(" "); }
+// the vertical line: 25% share is about the average lead receiver, WOPR 0.50 a strong number two; in the TE-only view, the average of each team's lead tight end (wr.lead_ref)
+const TW = DATA.ref.TE.wopr.toFixed(2);
+const XM = {
+  wopr: {label: "WOPR →", f: d3.format(".2f"), base: "Weighted opportunity: 1.5 × target share + 0.7 × share of team air yards. It rewards players who get targets and get them downfield. ",
+    wr: {div: 0.50, exp: `0.50 (the vertical line) is a strong number-two receiver or better; the average lead receiver is about ${DATA.ref.WR.wopr.toFixed(2)}.`, line: "WOPR 0.50, a strong number-two receiver or better"},
+    te: {div: DATA.ref.TE.wopr, exp: `${TW} (the vertical line) is the average lead tight end.`, line: `WOPR ${TW}, the average lead tight end`}},
+};
+const RR = DATA.route_rules, SUMER = DATA.route_source === "sumer", EST = SUMER ? "" : "estimated ", ESTS = SUMER ? "" : " (est.)";
+const RW = DATA.route_weekly_source === "heatradar";
+// with weekly routes the solid line is route % and snap share is a thin dashed line on every card
+const routeMain = p => RW && p.weekly.some(d => !d[3] && d[6] != null);
+const ROUTE_KEY = RW ? " Solid: route %. Dashed: snap share." : " Line: snap share." + (SUMER ? " Dashed: season route %." : "");
+document.getElementById("leg-a-i").classList.toggle("rt", RW);
+document.getElementById("leg-a-t").textContent = RW ? "Route %" : "Snap share";
+document.getElementById("rw-leg-i").className = RW ? "ln sdash" : "ln dash";
+document.getElementById("rw-leg").hidden = !RW && !SUMER;
+document.getElementById("rw-leg-t").textContent = (RW ? "Snap share" : "Season route %") + " · latest values in each card's header";
+document.getElementById("m-src-hr").hidden = !RW;
+document.getElementById("rw-read").textContent = RW ? "Bars = share of team targets. Solid = route %, dashed = snap share." : `Bars = share of team targets. Line = snap share.${SUMER ? " Dashed = season route %." : ""}`;
+const rwWhen = DATA.route_weekly_at ? new Date(DATA.route_weekly_at * 1000).toLocaleString("en-US", {month: "short", day: "numeric"}) : "";
+document.getElementById("wk-credit").innerHTML = [RW ? `Weekly routes: <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a> (pulled ${rwWhen}, through Week ${DATA.route_weekly_through}${DATA.route_weekly_through < DATA.through_week ? ", so the route line stops early" : ""})` : "",
+  SUMER ? `season routes: <a class="rlink" href="https://sumersports.com/players/wide-receiver/" target="_blank" rel="noopener">SumerSports</a>` : ""].filter(Boolean).join(" · ") + (RW || SUMER ? ". Used with permission on this private board." : "");
+document.getElementById("m-route").innerHTML = RW ? "HeatRadar's routes each game ÷ team dropbacks, at most 100%, pulled once a week. A gap means HeatRadar has no row for that game (mostly games with no target) or listed a multi-week total split evenly, which is dropped. A card with no weekly rows draws snap share as the line instead. Snap share counts run plays too, so a blocking tight end's snaps sit above his routes."
+  : SUMER ? "one season number (dashed); the weekly source isn't available." : "none; route counts aren't available.";
+document.querySelectorAll("[data-src]").forEach(e => { e.hidden = e.dataset.src !== DATA.route_source; });
+const updText = s => { const m = /^(\d\d)-(\d\d)-(\d{4}) 0?(\d+:\d\d [AP]M ET)$/.exec(s || ""); if (!m) return s || "date not shown";
+  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[1] - 1]} ${+m[2]}, ${m[3]}, ${m[4]}`; };
+document.querySelectorAll(".rupd").forEach(e => { e.textContent = updText(DATA.route_updated); });
+document.querySelector('#ymetric option[value="yprr"]').textContent = `Yards per route run${SUMER ? "" : ", estimated"} (this season)`;
+document.querySelectorAll(".rr").forEach(e => { const k = e.dataset.rr; e.textContent = k === "min" ? RR.min : k === "min_pct" ? pct(RR.min_pct) : RR.factor[k].toFixed(3); });
+// color bands for points over expected per target (touchdowns included), below to above
+const CT = DATA.color_tiers, colorVar = v => `var(--p${CT.filter(t => v >= t).length + 1})`, ctf = v => v ? fmt2(v) : "0";
+const CT_LABELS = [`Under ${ctf(CT[0])}`, `${ctf(CT[0])} to ${ctf(CT[1])}`, `${ctf(CT[1])} to ${ctf(CT[2])}`, `${ctf(CT[2])} or more`], SIZE_KEYS = [0.3, 0.6, 0.9];
+// dot size: smaller on a phone, where the wide scale piles the dots on top of each other; the legend draws from the same scale
+const dotScale = narrow => d3.scaleLinear().domain([RR.min_pct, 1]).range(narrow ? [2, 8] : [3, 13]).clamp(true);
+const drawKey = dotR => { document.getElementById("qlegend").innerHTML = `<span class="k">Points over expected per target, with TDs</span>` +
+  CT_LABELS.map((t, i) => `<span><i class="sw" style="background:var(--p${i + 1})"></i>${t}</span>`).join("") +
+  `<span class="k">Share of dropbacks</span>` + SIZE_KEYS.map(s => `<span><svg width="${2 * dotR(s) + 2}" height="${2 * dotR(s) + 2}" aria-hidden="true"><circle cx="${dotR(s) + 1}" cy="${dotR(s) + 1}" r="${dotR(s)}" fill="var(--muted)"></circle></svg>${pct(s)}</span>`).join(""); };
+document.getElementById("sexp").textContent = `His share of the team's dropbacks he runs a route on${SUMER ? "" : ", estimated from snaps"}. Small is a part-timer with room to grow; large is already full time. Players under ${pct(RR.min_pct)} are left off.`;
+const FP_Q = "what does he do with it?", FP_EXP = "Half-PPR points per target above or below what an average pass catcher would score on the same targets (same depth, same spot on the field). Above 0 means more catches and yards than expected.";
+const YM = {
+  yprr: {up: "more yards per route", label: `Yards per route run${SUMER ? "" : ", estimated"} ↑`, note: `Left off: under ${RR.min} ${EST}routes or ${pct(RR.min_pct)} of team dropbacks.`,
+    q: "what does he produce per route?", exp: "His receiving yards for each route he runs, which rewards both earning targets and gaining yards on them." + (SUMER ? "" : " Free data has no route counts, so routes are estimated from his snap share and his team's dropbacks."),
+    f: d3.format(".2f"), avg: te => DATA.yprr_avg[te ? "TE" : "WR"], hi: "Productive per route", lo: "Less productive per route", full: true},
+  fpoe_career_nt: {label: "Career pts over expected per target, no TDs ↑", note: "Career since 2012; left off under 50 career targets.", min: 50, n: "career_targets", up: "more points than expected per target over his career", q: FP_Q, exp: FP_EXP},
+};
+// one-click views: the corners of the chart, read from the same lines. They filter the finder and the chart.
+const GT = DATA.gap_test, VT = DATA.gap_test.views;
+const viewPast = k => {   // fixed results from the one-time test, shown with the view they describe; each position has its own
+  const one = pos => { const r = VT[k][pos], clear = r[1] > 0 || r[2] < 0;
+    return `${Math.abs(r[0]).toFixed(1)} points a game ${r[0] > 0 ? "more" : "less"}${clear ? "" : " (too few of them to be sure)"}`; };
+  const ps = posList();
+  return ` Past seasons (${GT.seasons}, after week 8): players like this scored ${ps.length > 1 ? `${one("WR")} for receivers and ${one("TE")} for tight ends` : one(ps[0])} later than players with the same points so far.`; };
+const VIEWS = {
+  all: {t: "All players"},
+  buy: {t: "Buy-lows", d: () => `High WOPR and above-average yards per route, but under ${DATA.buy_ppg} points per game. Points per game decides this view, not the chart's color.` + viewPast("buy"),
+    test: (p, x, y) => p.wopr >= x && p.yprr >= y && p.ppg < DATA.buy_ppg},
+  low: {t: "Big role, low production", d: () => "High WOPR but below-average yards per route: the team keeps throwing to him and he isn't producing as much on his routes." + viewPast("low"),
+    test: (p, x, y) => p.wopr >= x && p.yprr < y},
+  stash: {t: "Stashes", d: () => `Low WOPR and above-average yards per route, running routes on under ${pct(RR.stash_pct)} of team dropbacks: producing in a part-time role.` + viewPast("stash") + " As a group these are not buy-lows: one pays off only if his role grows.",
+    test: (p, x, y) => p.wopr < x && p.yprr >= y && p.route_pct < RR.stash_pct},
+  rise: {t: "Rising, last 3", own: true, d: () => `WOPR in his last three full games (within five weeks) at least ${DATA.rise_min.toFixed(2)} above his 3+ earlier games; not listed Out or on IR. Rises with a teammate out (*) sort after the rest. Three games, not tested.`,
+    test: p => p.l3_change != null && p.l3_change >= DATA.rise_min && p.l3_weeks.at(-1) - p.l3_weeks[0] <= 4 && !p.out && !p.ir && !l3Old(p)},
+  back: {t: "Teammate back", own: true, d: () => `One of his team's main target earners is due back or returned within the last ${BK.recent} games, and his season or last-3 WOPR is at least ${BK.min_over.toFixed(2)} above his WOPR in games with that teammate. Often two or three games each way, and other things changed in them too. Not tested.` + DUE_NOTE,
+    test: p => p.back_over != null && !p.out && !p.ir},
+};
+let view = "all";
+const viewHit = (p, v = view) => {
+  if (v === "all") return true;
+  if (VIEWS[v].own) return VIEWS[v].test(p);   // a view with its own rule, not a corner of the chart
+  const y = DATA.yprr_avg[p.pos];
+  if (y == null || p.wopr == null || p.yprr == null || p.ppg == null || p.route_pct == null || p.route_pct < RR.min_pct) return false;
+  return VIEWS[v].test(p, XM.wopr[p.pos === "TE" ? "te" : "wr"].div, y);
+};
+const inTeamNow = p => !qteam.value || p.team === qteam.value;
+function drawViews() {
+  document.getElementById("views").innerHTML = Object.entries(VIEWS).map(([k, v]) =>
+    `<button type="button" data-view="${k}" aria-pressed="${k === view}">${v.t} (${P.filter(p => inTeamNow(p) && viewHit(p, k)).length})</button>`).join("");
+  const cp = chartPos(), onChart = P.filter(p => inTeamNow(p) && p.pos === cp && viewHit(p)).length;
+  document.getElementById("vnote").textContent = view === "all" ? "" : VIEWS[view].d() +
+    (posSel.value === "ALL" ? ` The chart shows ${POS_WORD[cp]} only (${onChart}); its Position switch shows the other.` : "");
+  drawAns();   // the same views, on the same players
+}
+document.getElementById("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return;
+  view = b.dataset.view;
+  if (view === "rise") { sortKey = "l3_change"; sortDir = -1; } else if (view === "back") { sortKey = "back_over"; sortDir = -1; } else if (sortKey === "l3_change") { sortKey = "gap"; sortDir = 1; }
+  if (view !== "all") ysel.value = "yprr";   // the views are corners of this chart
+  drawQuad(); drawTable(); restyle();
+  const again = document.querySelector(`#views [data-view="${view}"]`); if (again) again.focus({preventScroll: true}); });
+const ysel = document.getElementById("ymetric");
+// one team filter for the whole page; the 2x2's scales stay set from everyone, so a dot keeps its place
+const qteam = document.getElementById("qteam");
+[...new Set(ALL.map(p => p.team))].sort().forEach(t => qteam.add(new Option(t, t)));
+ysel.addEventListener("change", () => { const was = view; view = "all"; drawQuad(); if (was !== "all") drawTable(); restyle(); });
+qpos.addEventListener("change", () => { drawQuad(); restyle(); });
+// targets per route run with real route counts; targets per snap only when they aren't available
+function tgtRate(p) {
+  if (SUMER) return p.tprr == null ? "" : `Targets per route ${p.tprr.toFixed(2)}` + (DATA.tprr_avg && DATA.tprr_avg[p.pos] != null ? ` (${p.pos} average ${DATA.tprr_avg[p.pos].toFixed(2)})` : "");
+  return p.tps == null ? "" : `Targets per snap ${p.tps.toFixed(3)}` + (DATA.tps_avg[p.pos] == null ? "" : ` (${p.pos} average ${DATA.tps_avg[p.pos].toFixed(3)})`);
+}
+function tipHtml(p) {
+  return `<b>${p.name}</b> <span class="k">${p.team} · ${p.pos}</span><br>` +
+    `<span class="k">Targets</span> ${p.targets} in ${p.games} games (${p.tpg.toFixed(1)}/G${p.games_full < p.games ? ` in his ${p.games_full} full games` : ""})<br>` +
+    `<span class="k">Target share</span> ${pct(p.share)} · <span class="k">Air-yards share</span> ${p.air_share == null ? "–" : pct(p.air_share)} · <span class="k">WOPR</span> ${p.wopr == null ? "–" : p.wopr.toFixed(2)}${p.wopr_l3 == null ? "" : ` · last 3 ${l3Text(p)}`}<br>` +
+    (p.yprr == null ? "" : `<span class="k">Yards per route${ESTS}</span> ${p.yprr.toFixed(2)} on ${SUMER ? "" : "about "}${p.routes} routes<br>`) +
+    (p.route_pct == null ? "" : `<span class="k">Route participation${ESTS}</span> ${pct(p.route_pct)}<br>`) +
+    (p.ppg == null ? "" : `<span class="k">Half-PPR points per game</span> ${p.ppg.toFixed(1)}${p.usual == null ? "" : ` · usual for the role ${p.usual.toFixed(1)}`}<br>`) +
+    `<span class="k">Pts over expected / target</span> ${fmt2(p.fpoe_nt)} no TD · ${fmt2(p.fpoe)} with TD` +
+    (p.fpoe_career_nt == null ? "" : ` · ${fmt2(p.fpoe_career_nt)} career`) + (p.status ? `<br><span class="flag">${p.status}</span>` : "") +
+    (tgtRate(p) ? `<br><span class="k">${tgtRate(p)}</span>` : "") +
+    (p.group ? `<br><span class="k">Snaps vs targets</span> ${p.group}` : "") +
+    `<br><span class="k">Targets by week: ${p.weekly.map(([w, a, b, ex]) => `${w}: ${a}/${b}${ex ? " (left early)" : ""}`).join(" · ")}</span>`;
+}
+function drawQuad() {
+  const el = document.getElementById("quad"); el.innerHTML = "";
+  drawViews();
+  const cp = chartPos(), te = cp === "TE";
+  document.getElementById("qpos-l").hidden = posSel.value !== "ALL";
+  const xk = "wopr", yk = ysel.value, yc = YM[yk], xc = {...XM[xk], ...XM[xk][te ? "te" : "wr"]};
+  document.getElementById("xexp").textContent = xc.base + xc.exp;
+  document.getElementById("xline").textContent = xc.line;
+  // the horizontal line: 0 for points over expected; for yards per route, the position's average
+  const yAvg = yc.avg ? yc.avg(te) : null, yDiv = yAvg ?? 0, yf = yc.f || fmt2;
+  const yName = te ? "tight end" : "wide receiver";
+  document.querySelectorAll(".rlink").forEach(a => { a.href = `https://sumersports.com/players/${te ? "tight-end" : "wide-receiver"}/`; });
+  document.getElementById("yq").textContent = yc.q;
+  document.getElementById("qread").textContent = `Right = bigger role. Up = ${yc.up}. Bigger dot = more routes. Blue = scoring above his targets, orange = below.`;
+  document.getElementById("yexp").textContent = yc.exp + (yAvg == null ? "" : ` ${yf(yAvg)} (the horizontal line) is the average ${yName} with ${RR.avg_min}+ ${EST}routes.`);
+  document.getElementById("yline").textContent = yc.avg ? (yAvg == null ? "no average yet" : `${yf(yAvg)} yards per route, the average ${yName} with ${RR.avg_min}+ ${EST}routes`) : "0 (exactly average)";
+  const tm = qteam.value, inTeam = p => (!tm || p.team === tm) && p.pos === cp;
+  const shown = p => p[yk] != null && p[xk] != null && !(yc.min && p[yc.n] < yc.min) && (p.route_pct == null || p.route_pct >= RR.min_pct);
+  const out = P.filter(p => inTeam(p) && !shown(p)).map(p => p.name);
+  document.getElementById("ynote").textContent = yc.note + (out.length ? ` Not shown: ${out.join(", ")}.` : "");
+  const pts = P.filter(p => shown(p) && inTeam(p)), sc = ALL.filter(p => p.pos === cp && shown(p));   // scales from everyone at the position: hiding IR or a team moves no dot
+  if (tm && !pts.length) document.getElementById("ynote").textContent += ` No ${tm} ${POS_WORD[cp].slice(0, -1)} is on this chart with these settings (check the position, the injured-reserve box and the vertical axis).`;
+  const W = Math.max(320, el.clientWidth), narrow = W < 640, dotR = dotScale(narrow);
+  drawKey(dotR);
+  const H = Math.round(Math.min(680, Math.max(440, W * 0.62))), m = {t: 18, r: 18, b: 44, l: narrow ? 46 : 60};
+  const xe = d3.extent(sc.map(p => p[xk]).concat([xc.div])), xp = (xe[1] - xe[0]) * 0.05;
+  const x = d3.scaleLinear().domain([Math.max(0, xe[0] - xp), xe[1] + xp]).range([m.l, W - m.r]);
+  // clip vertical range to the 3rd-97th percentile so one tiny-sample outlier can't flatten the chart
+  // (not yards per route: it has a route floor, and clipping would pin its leaders under the corner label)
+  const ys = sc.map(p => p[yk]).sort(d3.ascending);
+  const lo0 = Math.min(d3.quantile(ys, yc.full ? 0 : 0.03) ?? yDiv, yDiv), hi0 = Math.max(d3.quantile(ys, yc.full ? 1 : 0.97) ?? yDiv, yDiv), yp = (hi0 - lo0) * 0.12;
+  const lo = lo0 - yp, hi = hi0 + yp;
+  const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Pass catchers: opportunity versus production");
+  svg.append("rect").attr("x", x(xc.div)).attr("y", m.t).attr("width", x.range()[1] - x(xc.div)).attr("height", y(yDiv) - m.t).attr("fill", "var(--q-hot)");
+  const xt = x.ticks(narrow ? 4 : 7), yt = y.ticks(6);
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("line").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(xc.f).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(yf).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text(xc.label);
+  svg.append("text").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text(yc.label);
+  svg.append("line").attr("class", "divider").attr("x1", x(xc.div)).attr("x2", x(xc.div)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("line").attr("class", "divider").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(yDiv)).attr("y2", y(yDiv));
+  const fs = narrow ? 10.5 : 13;
+  const qHi = yc.hi || "Efficient with it", qLo = yc.lo || "Inefficient with it";
+  const QL = [["High volume", qHi, W - m.r - 6, m.t + 14, "end"], ["Low volume", qHi, m.l + 8, m.t + 14, "start"],
+              ["High volume", qLo, W - m.r - 6, H - m.b - 22, "end"], ["Low volume", qLo, m.l + 8, H - m.b - 22, "start"]];
+  const placed = [];
+  QL.forEach(([l1, l2, qx, qy, a]) => { const t = svg.append("text").attr("x", qx).attr("y", qy).attr("text-anchor", a);
+    t.append("tspan").attr("x", qx).attr("class", "qlabel").style("font-size", (fs + 1) + "px").text(l1);
+    t.append("tspan").attr("x", qx).attr("dy", fs + 3).style("font-size", fs + "px").style("fill", "var(--ink-2)").text(l2);
+    const w = Math.max(l1.length, l2.length) * fs * 0.58; placed.push({x0: a === "end" ? qx - w : qx, x1: a === "end" ? qx : qx + w, y0: qy - fs - 2, y1: qy + fs + 6, text: true}); });
+  const nodes = pts.map(p => { const pin = p[yk] > hi ? "▲" : p[yk] < lo ? "▼" : "";
+    return {p, pin, cx: x(p[xk]), cy: y(Math.max(lo, Math.min(hi, p[yk]))), r: dotR(p.route_pct ?? RR.min_pct)}; });   // no route estimate: the smallest dot
+  nodes.filter(n => viewHit(n.p)).forEach(n => placed.push({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r}));
+  const labels = [];
+  const buyLow = p => p.ppg != null && p.ppg < DATA.buy_ppg && p[xk] >= xc.div && p[yk] >= yDiv;   // top right on few points: named first
+  nodes.filter(n => viewHit(n.p)).sort((a, b) => buyLow(b.p) - buyLow(a.p) || b.p.tpg - a.p.tpg).forEach(n => {
+    const txt = (narrow ? shortName(n.p.name) : n.p.name) + nameTag(n.p) + (n.pin ? ` ${n.pin} ${yf(n.p[yk])}` : ""), w = txt.length * 5.6 + 4;
+    for (const [dx, dy, a] of [[n.r + 3, 4, "start"], [-n.r - 3, 4, "end"], [0, -n.r - 3, "middle"], [0, n.r + 11, "middle"]]) {
+      const lx = n.cx + dx, ly = n.cy + dy, x0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2, x1 = x0 + w, y0 = ly - 9, y1 = ly + 2;
+      if (x0 < m.l || x1 > W - 2 || y0 < m.t || y1 > H - m.b) continue;
+      if (placed.some(b => (b.text || (view === "all" && !buyLow(n.p))) && x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0)) continue;
+      placed.push({x0, x1, y0, y1, text: true}); labels.push({lx, ly, a, txt, id: n.p.id}); return; } });
+  svg.append("g").selectAll("text").data(labels).join("text").attr("class", "lbl").attr("data-id", d => d.id)
+    .attr("x", d => d.lx).attr("y", d => d.ly).attr("text-anchor", d => d.a).style("font-size", "10.5px").text(d => d.txt);
+  const g = svg.append("g").selectAll("g").data([...nodes].sort((a, b) => viewHit(a.p) - viewHit(b.p) || b.r - a.r)).join("g").attr("class", "dot")   // small dots on top of big ones
+   .attr("data-id", d => d.p.id).attr("tabindex", 0)
+    .on("mousemove", (ev, d) => { if (lastPointer !== "touch") showTip(ev, tipHtml(d.p)); }).on("mouseleave", hideTip).on("click", (ev, d) => { select(d.p.id); revealDot(d.p.id); })
+    .on("keydown", (ev, d) => { if (ev.key === "Enter") { ev.preventDefault(); select(d.p.id); focusPanel(); revealDot(d.p.id); } });
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => Math.max(12, d.r)).attr("fill", "transparent");
+  g.append("circle").attr("class", "mark").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r)
+    .attr("fill", d => d.p.fpoe == null ? "var(--muted)" : colorVar(d.p.fpoe)).attr("fill-opacity", d => view === "all" ? 0.9 : viewHit(d.p) ? 0.95 : 0.12).attr("stroke", "var(--surface)").attr("stroke-width", 1.2);
+  g.append("circle").attr("class", "selring").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r + 4).attr("fill", "none").attr("stroke", "var(--sel)").attr("stroke-width", 2.5).attr("opacity", 0);
+  const names = el.querySelector(".lbl");
+  if (names) svg.node().appendChild(names.parentNode);   // names on top of the dots, so a neighbor can't cover one
+}
+/* ---------------- snaps and targets by week ---------------- */
+// weekly rows: [week, targets, team targets, left early, snap %, a top-3 team target earner out]
+const trsel = document.getElementById("trshow");
+DATA.groups.forEach((g, i) => { trsel.querySelector(`option[value="g${i}"]`).textContent = g; });
+trsel.addEventListener("change", () => { showBeforeTeam = null; drawTrend(); restyle(); });   // a choice made with a team set stays
+qteam.addEventListener("change", onTeam);
+const NW = DATA.through_week, TR = DATA.trend, UNDER = DATA.under || [];
+const teamWeeks = {};
+[...ALL, ...UNDER].forEach(p => p.weekly.forEach(([w]) => { (teamWeeks[p.team] = teamWeeks[p.team] || new Set()).add(w); }));
+const sgn = v => (v > 0 ? "+" : "") + v.toFixed(1);
+const fullSnaps = p => p.weekly.filter(d => !d[3] && !d[5] && d[4] != null).map(d => d[4]);
+document.getElementById("trq").textContent =
+  `Bars: his share of the team's targets each game, with his target count under the bar. ${RW ? "Solid line: his route % each game; dashed: his share of the offensive snaps" : "Line: his share of the offensive snaps"}, on the same 0–100% scale. ` +
+  `Groups use his full games (not "left early", no top-3 team target earner missing; at least ${TR.min_games}): snaps rising or falling = a trend of ${TR.snap_up}+ points a game; ` +
+  `targets rising = ${TR.tgt_up}+ points a game. "Few targets, snaps just jumped": fewer than ${DATA.min_targets} targets, his last full game at ${TR.floor_snap}%+ of snaps and ${TR.floor_jump}+ points above his earlier games. ` +
+  `When snap share sits well above route %, he plays more than he runs routes (run plays, blocking); see Method for route gaps. ` +
+  `A week with no bar has a mark on the baseline: solid = the team played and he didn't (out), dotted = the team's bye, outlined = he left early (under half his usual snaps and listed hurt for the next game). The word is printed once per run of weeks where it fits. Faded bars = a top target earner was out or limited, named under the card. Tap a card for his summary, with each week's team totals.`;
+// who was missing in a game flagged d[5]: the same absences list the flag is built from
+const matesOut = (p, w) => ((ST[p.team] || {}).absences || []).filter(a => a.id !== p.id && a.weeks.includes(w))
+  .map(a => ({name: a.name.replace(/ (WR|TE|RB|FB|QB)$/, ""), kind: a.kinds[a.weeks.indexOf(w)]}));
+function mateNote(p) {   // "W2, W3: N. Collins out · W6: Z. Flowers limited"
+  const g = new Map();
+  p.weekly.filter(d => d[5] && !d[3]).forEach(d => matesOut(p, d[0]).forEach(m => {
+    const k = `${shortName(m.name)} ${m.kind}`; g.set(k, [...(g.get(k) || []), "W" + d[0]]);
+  }));
+  return [...g].map(([k, w]) => `${w.join(", ")}: ${k}`).join(" · ");
+}
+function weeklyHtml(p) {
+  return p.weekly.map(([w, a, b, ex, sp, mo, rp]) => `Wk ${w}: ${a} of ${b} targets (${pct(b ? a / b : 0)})` + (sp == null ? "" : `, ${sp}% of snaps`) + (rp == null || !RW ? "" : `, ${rp}% of routes`) +
+    (ex ? " · left early, not counted" : "") + (mo ? ` · ${matesOut(p, w).map(m => `${m.name} ${m.kind}`).join(", ") || "top target earner out"}, not in the trend` : "")).join("<br>");
+}
+// his latest route % and snap share, with swatches matching the card's lines (they replace the labels on the lines)
+function latestHtml(p) {
+  const r = routeMain(p) ? p.weekly.filter(d => !d[3] && d[6] != null).at(-1) : null, s = p.weekly.filter(d => !d[3] && d[4] != null).at(-1);
+  const rt = r ? `<span class="lv" title="Route % in week ${r[0]}"><i></i>${r[6]}%</span>` : SUMER && p.route_pct != null ? `<span class="lv" title="Season route %"><i class="d"></i>${pct(p.route_pct)}</span>` : "";
+  const sn = s ? `<span class="lv" title="Snap share in week ${s[0]}"><i class="${routeMain(p) ? "s" : ""}"${routeMain(p) ? "" : ` style="border-top-color:var(--ink)"`}></i>${s[4]}%</span>` : "";
+  return rt + sn;
+}
+const arrow = (v, th) => v == null ? "" : v >= th ? "↑" : v <= -th ? "↓" : "→";
+// Weeks with no bar: one mark a week on the baseline (solid = out, dotted = bye, outlined = left early) and the word once per run of weeks,
+// only where it fits and clear of the word before it. The word on every week ran together ("outoutoutout").
+const GAP = {out: ["out", "var(--warn-ink)"], bye: ["bye", "var(--muted)"], left: ["left early", "var(--warn-ink)"]};
+function gapMarks(svg, marks, x, y0) {   // marks: [week, kind] in week order
+  const runs = [];
+  marks.forEach(([w, k]) => { const l = runs.at(-1); if (l && l.k === k && l.b === w - 1) l.b = w; else runs.push({k, a: w, b: w}); });
+  let edge = -Infinity;   // the right edge of the last word drawn
+  runs.forEach(r => {
+    const [word, col] = GAP[r.k], x0 = x(r.a), x1 = x(r.b) + x.bandwidth(), tw = word.length * 4.9 + 2, mid = (x0 + x1) / 2;
+    for (let w = r.a; w <= r.b; w++) svg.append("rect").attr("class", "gap " + r.k).attr("x", x(w) + 0.5).attr("width", Math.max(1, x.bandwidth() - 1)).attr("y", y0 - 5).attr("height", 3.5).attr("rx", 1.5)
+      .attr("fill", r.k === "out" ? col : "none").attr("stroke", r.k === "out" ? "none" : col).attr("stroke-width", 1).attr("stroke-dasharray", r.k === "bye" ? "1.5 1.5" : null);
+    if (tw > x1 - x0 + 4 || mid - tw / 2 < edge + 3) return;
+    svg.append("text").attr("class", "gapt").attr("x", mid).attr("y", y0 - 8).attr("text-anchor", "middle").style("font-size", "10px").style("fill", col).text(word);
+    edge = mid + tw / 2;
+  });
+}
+function weekChart(card, p) {   // bars = target share, line = snap share, on one 0-100% scale
+  const W = 170, H = 128, m = {t: 12, r: 4, b: 28, l: 4};
+  const x = d3.scaleBand().domain(d3.range(1, NW + 1)).range([m.l, W - m.r]).padding(0.22);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = card.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", `${p.name} by week, target share and snap share: ` + p.weekly.map(([w, a, b, ex, sp]) => `week ${w} ${a} targets, ${pct(b ? a / b : 0)} of the team's${sp == null ? "" : ", " + sp + "% of snaps"}`).join("; ") + (SUMER && p.route_pct != null ? `; route percent for the season ${pct(p.route_pct)}` : "") + (RW ? p.weekly.filter(d => d[6] != null).map(d => `; week ${d[0]} route percent ${d[6]}`).join("") : ""));
+  const byW = new Map(p.weekly.map(d => [d[0], d]));
+  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--axis)");
+  const marks = [];   // the weeks with no bar
+  for (let w = 1; w <= NW; w++) {
+    const cx = x(w) + x.bandwidth() / 2;
+    if ((NW - w) % 2 === 0) svg.append("text").attr("x", cx).attr("y", H - 3).attr("text-anchor", "middle").style("font-size", "10px").text("W" + w);   // every other week
+    const d = byW.get(w);
+    if (!d) { marks.push([w, teamWeeks[p.team] && teamWeeks[p.team].has(w) ? "out" : "bye"]); continue; }
+    svg.append("text").attr("x", cx).attr("y", y(0) + 12).attr("text-anchor", "middle").style("font-size", "10px").style("font-weight", 700)
+      .style("fill", d[3] ? "var(--muted)" : "var(--ink)").text(d[1]);
+    if (d[3]) { marks.push([w, "left"]); continue; }
+    const v = d[2] ? d[1] / d[2] : 0;
+    svg.append("rect").attr("x", x(w)).attr("width", x.bandwidth()).attr("y", y(v)).attr("height", Math.max(0, y(0) - y(v)))
+      .attr("rx", 2).attr("fill", "var(--bar)").attr("opacity", d[5] ? 0.4 : 1);   // the share itself is on hover
+  }
+  gapMarks(svg, marks, x, y(0));
+  const cx = d => x(d[0]) + x.bandwidth() / 2;
+  const sw = p.weekly.filter(d => d[4] != null && !d[3]), pts = sw.map(d => [cx(d), y(d[4] / 100)]);
+  if (routeMain(p)) {                   // route % by week is the line; a game he played with no route row breaks it
+    const rs = p.weekly.filter(d => !d[3]).map(d => [cx(d), d[6] == null ? null : y(d[6] / 100)]), rp = rs.filter(q => q[1] != null);
+    svg.append("path").attr("class", "rweek").attr("d", d3.line().defined(q => q[1] != null)(rs)).attr("fill", "none").attr("stroke", "var(--s5)").attr("stroke-width", 1.7);
+    svg.append("g").selectAll("circle").data(rp).join("circle").attr("class", "rdot").attr("cx", q => q[0]).attr("cy", q => q[1]).attr("r", 2.2).attr("fill", "var(--s5)").attr("stroke", "var(--surface)").attr("stroke-width", 1);
+    if (pts.length) {                   // snap share, dashed, on every card; the latest values are in the card's header
+      svg.append("path").attr("class", "sweek").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "var(--ink-2)").attr("stroke-width", 1).attr("stroke-dasharray", "3 3").attr("opacity", 0.8);
+      svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", q => q[0]).attr("cy", q => q[1]).attr("r", 1.4).attr("fill", "var(--ink-2)");
+    }
+    return;
+  }
+  svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5);
+  svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", q => q[0]).attr("cy", q => q[1]).attr("r", 2.2)
+    .attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 1);
+  if (SUMER && p.route_pct != null) {   // no weekly rows: his season route %, real counts only (the estimate is the snap line restated)
+    const ry = y(p.route_pct), tx = m.l + 1, above = ry - 3 > m.t + 2;
+    svg.append("line").attr("class", "rline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", ry).attr("y2", ry).attr("stroke", "var(--s5)").attr("stroke-width", 1.3).attr("stroke-dasharray", "4 3");
+    svg.append("text").attr("class", "rlab").attr("x", tx).attr("y", above ? ry - 3 : ry + 10).style("font-size", "9px").style("fill", "var(--ink-2)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "2.5px").text(`Routes ${pct(p.route_pct)}`);
+  }
+}
+function drawTrend() {
+  const el = document.getElementById("trend"); el.innerHTML = "";
+  const mode = trsel.value;
+  let rows;
+  if (mode === "all") rows = P.slice().sort((a, b) => b.share - a.share);
+  else if (mode === "under") rows = UNDER.filter(p => inPos(p) && (showIR || !isIR(p))).sort((a, b) => d3.max(fullSnaps(b)) - d3.max(fullSnaps(a)));
+  else { const g = DATA.groups[+mode.slice(1)]; rows = P.filter(p => p.group === g).sort((a, b) => mode === "g3" ? a.snap_trend - b.snap_trend : b.snap_trend - a.snap_trend); }
+  const tm = qteam.value;
+  if (tm) rows = rows.filter(p => p.team === tm);
+  rows = [...rows.filter(p => !isIR(p)), ...rows.filter(isIR)];   // injured reserve last: not a role to act on now
+  const scale = "Same 0–100% scale on every card.";
+  document.getElementById("trn").textContent = !rows.length ? `No ${tm ? tm + " " : ""}players in this group. Try another Show option.`
+    : rows.length === 1 ? `1 player shown. ${scale}` : `${rows.length} players shown. ${scale}`;
+  rows.forEach(p => {
+    const under = p.share == null;
+    const head = under ? `${p.targets} targets in ${p.games} games` :
+      `Season share ${pct(p.share)} · eff. ${fmt2(p.fpoe_nt)}` + (p.fpoe_career_nt == null ? "" : ` (career ${fmt2(p.fpoe_career_nt)})`);
+    const card = d3.select(el).append("div").attr("class", "wk").attr("data-id", p.id)
+      .on("mousemove", ev => (lastPointer === "touch" && !under) ? null : showTip(ev, `<b>${p.name}</b> <span class="k">${p.team} · ${p.pos}</span><br>${head}` +
+        (tgtRate(p) ? `<br>${tgtRate(p)}` : "") + `<br><span class="k">${weeklyHtml(p)}</span>`))
+      .on("mouseleave", hideTip);
+    if (!under) card.on("click", () => select(p.id));
+    card.append("div").attr("class", "h").html(`${p.name} <span>${p.team} · ${p.pos}</span>`);
+    if (p.status) card.append("div").attr("class", "st").text(p.status);
+    const fs = fullSnaps(p);
+    const trend = under ? `snaps ${fs.slice(0, -1).length ? Math.round(d3.mean(fs.slice(0, -1))) + "% → " : ""}${fs.at(-1)}%`
+      : p.snap_trend == null ? "" : `<span title="Snaps ${sgn(p.snap_trend)}, targets ${sgn(p.tgt_trend)} points of share a game">Snaps ${arrow(p.snap_trend, TR.snap_up)} · Targets ${arrow(p.tgt_trend, TR.tgt_up)}</span>`;
+    card.append("div").attr("class", "f").html(latestHtml(p) + (trend ? `<span class="k">${trend}</span>` : ""));
+    weekChart(card, p);
+    // a faded bar = a top target earner was out; who it was is in the hover box and the summary
+  });
+  styleTrend();
+}
+function styleTrend() {
+  d3.selectAll("#trend .wk").classed("on", function () { return this.dataset.id === selected; });
+}
+
+/* ---------------- who gets the targets ---------------- */
+const ST = DATA.stacks;
+let stackTeam = null;
+function drawStack(team) {   // one row per player, one column per week, so a new role can't hide in a lump
+  stackTeam = team;
+  document.getElementById("stack-team").textContent = `Showing ${team}, all positions.`;
+  const S = ST[team], el = document.getElementById("stack");
+  const shade = v => `color-mix(in srgb, var(--ink) ${Math.round(Math.min(v, 0.5) / 0.5 * 22)}%, transparent)`;   // gray: a share is a size, not above or below usual
+  const playedW = new Set(S.weeks), idx = new Map(S.weeks.map((w, i) => [w, i]));
+  const change = g => { const c = g.cells.filter(x => x[1] !== "out").map(x => x[0]);   // his last three games against his earlier ones
+    return c.length >= 5 ? d3.mean(c.slice(-3)) - d3.mean(c.slice(0, -3)) : null; };
+  const head = d3.range(1, NW + 1).map(w => `<th class="c ${playedW.has(w) ? "" : "bye"}">${playedW.has(w) ? "W" + w : "bye"}</th>`).join("");
+  el.innerHTML = `<table aria-label="Target share by week for ${team}"><thead><tr><th>Player</th>${head}<th class="num">Targets</th><th class="num">Last 3 vs earlier</th></tr></thead><tbody>` + S.grid.map(g => {
+    const ch = change(g), pl = ALL.find(q => q.id === g.id), tgOf = i => Math.round(g.cells[i][0] * S.games[i].team_targets), total = d3.sum(g.cells, (c, i) => tgOf(i));
+    return `<tr class="${g.id === selected ? "on" : ""} ${pl ? "pick" : ""}" data-id="${g.id}"><td>${short(g.name)}${pl && pl.status ? ` <span class="flag">${pl.status}</span>` : ""}</td>` + d3.range(1, NW + 1).map(w => {
+      if (!playedW.has(w)) return `<td class="c none"></td>`;
+      const [v, st] = g.cells[idx.get(w)];
+      if (st === "out") return `<td class="c none" title="${short(g.name)} had no snaps in week ${w}">–</td>`;
+      const tg = tgOf(idx.get(w));
+      return `<td class="c ${st === "limited" ? "ltd" : ""}" style="background:${shade(v)}" title="${short(g.name)}, week ${w}: ${tg} of ${S.games[idx.get(w)].team_targets} team targets"><b>${Math.round(v * 100)}%</b><small>${tg}</small></td>`;
+    }).join("") + `<td class="num">${total}</td><td class="num">${ch == null ? "" : Math.round(ch * 100) === 0 ? "0" : d3.format("+.0f")(ch * 100)}</td></tr>`; }).join("") + `</tbody></table>`;
+  const lastWk = [...el.querySelectorAll("th.c")].at(-1);   // phone: open on the latest weeks; the names stay pinned
+  el.scrollLeft = lastWk.offsetLeft + lastWk.offsetWidth - el.clientWidth;
+  document.getElementById("stack-legend").innerHTML = `<span>% = share of team targets, number = targets</span><span>– = no snaps</span><span>gray italic = under 25% of snaps</span><span>last column: last 3 games vs earlier, points of share</span>`;
+  drawAbs();
+}
+document.getElementById("stack").addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (tr && ALL.some(p => p.id === tr.dataset.id)) goTo(ALL.find(p => p.id === tr.dataset.id), true); });
+const ABS = Object.entries(ST).flatMap(([team, S]) => S.absences.map(a => ({team, ...a})))
+  .sort((a, b) => (b.out_now - a.out_now) || b.own_share - a.own_share);   // out right now first
+const wkList = a => a.weeks.map((w, i) => `${w}${a.kinds[i] === "limited" ? " (ltd)" : ""}`).join(", ");
+const bare = n => n.replace(/ (WR|TE|RB|FB|QB)$/, "");   // name without the position suffix (defined here: the list below is built at load)
+const nowTag = t => (t || "").split(" (")[0];   // "Out (Hamstring)" -> "Out"; the full listing is the pill's title
+const posOf = n => (/ (WR|TE|RB|FB|QB)$/.exec(n) || [, ""])[1];
+const wkRanges = ws => { const r = []; ws.forEach(w => { const l = r.at(-1); if (l && w === l[1] + 1) l[1] = w; else r.push([w, w]); }); return r.map(([a, b]) => a === b ? `${a}` : `${a}–${b}`).join(", "); };
+const backWhen = m => m.state === "due" ? `due back (missed Wk ${wkRanges(m.missed_after)})` : m.state === "back" ? `back since Wk ${m.since} (missed Wk ${wkRanges(m.missed_after)})` : `playing since Wk ${m.since}`;   // missed_after: not the weeks before his first full game
+const DUE_NOTE = (DATA.back_due_ok ? "" : ` No injury report for week ${DATA.through_week}, so players due back are missing.`) + ` Due back is judged through week ${DATA.through_week}: a player who has played since still shows as due.`;
+const backShort = m => m.state === "due" ? "due back" : m.state === "back" ? `back Wk ${m.since}` : `since Wk ${m.since}`;   // the finder cell; the full line is its title
+const backTag = a => !a.back_recent ? "" : `<span class="pill" title="${a.back === "due" ? "Missed the latest game on the injury report; not listed out or doubtful now" : "His current run of full games started in week " + a.back_since}">${a.back === "due" ? "Due back" : (a.back === "new" ? "Since" : "Back") + " Wk " + a.back_since}</span>`;
+function wkBoxes(a) {   // one box per week: filled = missed, half = limited, dotted = team bye
+  return `<span class="wkb" title="Missed Wk ${wkList(a)}" aria-label="Missed weeks ${wkList(a)}">` + d3.range(1, NW + 1).map(w => {
+    const i = a.weeks.indexOf(w), bye = !(teamWeeks[a.team] && teamWeeks[a.team].has(w));
+    return `<i class="${i >= 0 ? (a.kinds[i] === "limited" ? "ltd" : "miss") : bye ? "bye" : ""}"></i>`; }).join("") + `</span>`;
+}
+function dumbbell(before, during) {   // his share with the player -> without him, on one 0-50% scale
+  const W = 130, X = v => 4 + Math.min(v, 0.5) / 0.5 * (W - 8);
+  return `<svg width="${W}" height="12" viewBox="0 0 ${W} 12" aria-hidden="true"><line x1="4" x2="${W - 4}" y1="6" y2="6" stroke="var(--grid)"></line>` +
+    `<line x1="${X(before)}" x2="${X(during)}" y1="6" y2="6" stroke="var(--ink)" stroke-width="2"></line>` +
+    `<circle cx="${X(before)}" cy="6" r="3.5" fill="var(--surface)" stroke="var(--ink-2)"></circle><circle cx="${X(during)}" cy="6" r="4" fill="var(--ink)"></circle></svg>`;
+}
+const ABS_MISSED = ABS.filter(a => a.weeks.length), ABS_NOMISS = ABS.filter(a => !a.weeks.length);
+document.getElementById("absences").innerHTML = ABS_MISSED.map(a => `<li data-team="${a.team}" data-now="${a.out_now || a.back_recent ? 1 : 0}">` +
+  `<div class="ab-h"><span class="tm">${a.team}</span><b>${bare(a.name)}</b><span class="k">${posOf(a.name)}</span>${a.now ? `<span class="pill" title="${a.now}">${nowTag(a.now)}</span>` : ""}${backTag(a)}` +
+  `<span class="k">${pct(a.own_share)} of targets</span>${wkBoxes(a)}</div>` +
+  (a.gainers.length ? `<div class="ab-g">` + a.gainers.map(g => `<span class="nm">${bare(g.name)} <span class="k">${posOf(g.name)}</span>${g.now ? `<span class="pill" title="${g.now}">${nowTag(g.now)}</span>` : ""}</span>` +
+    dumbbell(g.before, g.during) + `<span class="v">${pct(g.before)} → <b>${pct(g.during)}</b></span>`).join("") + `</div>` : `<div class="k">No teammate gained share</div>`) + "</li>").join("") +
+  `<li id="abs-nomiss"${ABS_NOMISS.length ? "" : " hidden"}>Also out, no games missed yet: ` + ABS_NOMISS.map(a => `<span data-team="${a.team}" data-now="${a.out_now ? 1 : 0}">${bare(a.name)} (${a.team}${a.now ? ", " + nowTag(a.now) : ""})</span>`).join("") + `</li>` +
+  `<li id="abs-also" hidden>Also due back or just back, outside the top three: ` + Object.entries(ST).flatMap(([team, S]) => (S.returning_also || []).map(m => `<span data-team="${team}">${bare(m.name)} (${team}, ${backShort(m)})</span>`)).join("") + `</li>` +
+  `<li id="abs-none" class="k" hidden></li>`;
+// with no team set, everyone out right now and the shown team; with a team set, that team; every miss behind a button
+let absAll = false;
+const absBtn = document.createElement("button"); absBtn.className = "more"; absBtn.type = "button";
+document.getElementById("absences").after(absBtn);
+absBtn.addEventListener("click", () => { absAll = !absAll; drawAbs(); });
+function drawAbs() {
+  const items = [...document.querySelectorAll("#absences li[data-team]")];
+  const tm = qteam.value, shows = li => tm ? li.dataset.team === tm : li.dataset.now === "1" || li.dataset.team === stackTeam;
+  items.forEach(li => { li.hidden = !absAll && !shows(li); li.classList.toggle("on", li.dataset.team === stackTeam); });
+  const nm = [...document.querySelectorAll("#abs-nomiss span[data-team]")], nmShown = nm.filter(x => absAll || shows(x));   // one line, same filter
+  nm.forEach(x => { x.hidden = !nmShown.includes(x); });
+  [...document.querySelectorAll("#abs-nomiss span[data-team]:not([hidden])")].forEach((x, i, arr) => { x.dataset.sep = i < arr.length - 1 ? "1" : ""; });
+  document.getElementById("abs-nomiss").hidden = !nmShown.length;
+  const also = [...document.querySelectorAll("#abs-also span[data-team]")], alsoShown = also.filter(x => !tm || x.dataset.team === tm);   // every team, or the chosen one
+  also.forEach(x => { x.hidden = !alsoShown.includes(x); });
+  alsoShown.forEach((x, i, arr) => { x.dataset.sep = i < arr.length - 1 ? "1" : ""; });
+  document.getElementById("abs-also").hidden = !alsoShown.length;
+  const none = document.getElementById("abs-none"), mine = items.filter(li => li.dataset.team === tm).length + nm.filter(x => x.dataset.team === tm).length + alsoShown.length;   // the one-line lists count too
+  none.hidden = absAll || !tm || mine > 0;
+  none.textContent = `${tm}: no top target earner is out or has missed a game.`;
+  document.getElementById("abs-h").textContent = absAll ? "Every top target who missed" : tm ? `${tm}: top targets out or missed` : "Top targets out now, due back or just back";
+  document.getElementById("abs-q").textContent = `Each team's top three target earners. Boxes = weeks he missed. Dots: a teammate's share with him (open) → without him (filled), often one or two games. Due back or back within ${BK.recent} games: read the dots right to left.`;
+  absBtn.textContent = absAll ? (tm ? `Show only ${tm}` : "Show out, due back and just back") : `Show all ${items.length}`;
+  absBtn.hidden = !items.length;
+}
+document.getElementById("absences").addEventListener("click", e => { const l = e.target.closest("li[data-team]"); if (!l) return;
+  if (qteam.value) { qteam.value = l.dataset.team; onTeam(); } else drawStack(l.dataset.team); });
+
+const CMP_MAX = 4;
+let cmpIds = [];
+const sgn1 = d3.format("+.1f");
+const statusTag = p => /No team|Off roster/.test(p.status || "") ? "No team" : p.ir ? "IR" : p.out ? "Out" : /Questionable/.test(p.status) ? "Q" : /Doubtful/.test(p.status) ? "D" : /^Now /.test(p.status) ? p.status.split(" ·")[0] : "";   // the pill by his name
+const VU_MAX = 5;   // points a game at the end of the Vs usual bar
+function vuCell(p) {   // Vs usual as a bar centered on zero (under = orange, left; over = blue, right), the number, and his points of the usual
+  if (p.gap == null) return "";
+  const w = Math.min(Math.abs(p.gap), VU_MAX) / VU_MAX * 50, under = p.gap < 0;
+  const bar = `<i style="${under ? `right:50%` : `left:50%`};width:${w}%;background:var(${p.targets < DATA.small_sample ? "--muted" : under ? "--s2" : "--s1"})"></i>`;   // small samples: gray bar too
+  return `<div class="vu"><span class="bar0" aria-hidden="true">${bar}</span><b>${sgn1(p.gap)}</b><small>${p.ppg.toFixed(1)} of ${p.usual.toFixed(1)}</small></div>`;
+}
+function woprPair(p) {   // season WOPR, then last 3 with an arrow when they differ by 0.05+
+  if (p.wopr == null) return "";
+  if (p.wopr_l3 == null) return `<span class="wp">${p.wopr.toFixed(2)}</span>`;
+  const d = p.wopr_l3 - p.wopr, ar = d >= 0.05 ? "↗" : d <= -0.05 ? "↘" : "→";
+  return `<span class="wp">${p.wopr.toFixed(2)}<span class="ar" aria-label="last three games">${ar}</span>${l3Text(p, true)}</span>`;
+}
+function spark(p) {   // target share by game, same scale for everyone (top = 50%); a dot = he didn't play, an outline = he left early
+  const w = 72, h = 20, bw = w / NW, by = new Map(p.weekly.map(d => [d[0], d]));
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${p.name} target share by week: ${p.weekly.map(d => `week ${d[0]} ${pct(d[2] ? d[1] / d[2] : 0)}`).join(", ")}">` + d3.range(1, NW + 1).map(k => {
+    const d = by.get(k), x = (k - 1) * bw + 0.5;
+    if (!d) return `<circle cx="${x + (bw - 1) / 2}" cy="${h - 1.5}" r="1" fill="var(--muted)"></circle>`;
+    const bh = Math.max(1, Math.min(d[2] ? d[1] / d[2] : 0, 0.5) / 0.5 * h);
+    return `<rect x="${x}" y="${h - bh}" width="${bw - 1}" height="${bh}" rx="1" fill="${d[3] ? "none" : "var(--bar)"}" stroke="${d[3] ? "var(--muted)" : "none"}"></rect>`;
+  }).join("") + `</svg>`;
+}
+const COLS = [   // core: shown by default; the rest are behind More columns. g: the column group shown above the header
+  {k: "name", t: "Player", core: 1, f: p => `${p.name}<span class="pill" title="${p.status || ""}">${statusTag(p)}</span><button type="button" class="add" data-cmp="${p.id}" aria-pressed="${cmpIds.includes(p.id)}" aria-label="Compare ${p.name}" ${!cmpIds.includes(p.id) && cmpIds.length >= CMP_MAX ? "disabled" : ""}></button><span class="sub">${p.team} · ${p.pos}</span>`},
+  {k: "back_mate", g: "Teammate back", t: "Teammate", h: "The main target earner who is due back or just returned", f: p => { const m = p.back[0], n = bare(m.name); return `<span title="${n}, ${backWhen(m)}"><span class="nm-l">${n}</span><span class="nm-s" aria-hidden="true">${n.replace(/^(\S)\S*\s+(?=\S)/, "$1. ")}</span> <span class="k">${posOf(m.name)}</span><span class="sub">${backShort(m)}</span></span>`; }},
+  {k: "back_with", g: "Teammate back", t: "Without → with", h: "His WOPR in full games without the teammate, then with him; below it, the games each way", sortName: "WOPR with the teammate", num: 1, f: p => { const m = p.back[0]; return `${m.wopr_without.toFixed(2)} → <b>${m.wopr_with.toFixed(2)}</b><span class="sub">${m.n_without} and ${m.n_with} games</span>`; }},
+  {k: "back_over", g: "Teammate back", t: "Over", h: "The larger of his season WOPR (on this team) and his last-3 WOPR, minus his WOPR with the teammate", sortName: "WOPR over his games with the teammate", num: 1, f: p => d3.format("+.2f")(p.back_over)},
+  {k: "gap", g: "Scoring", t: "Vs usual", h: `Points per game minus what his role usually scores (bar to ${VU_MAX}); below it, his points of the usual. Gray = under ${DATA.small_sample} targets`, core: 1, num: 1, asc: 1, td: p => p.targets < DATA.small_sample ? "thin" : "", f: vuCell},
+  {k: "ppg", g: "Scoring", t: "Pts/G", num: 1, f: p => p.ppg == null ? "" : p.ppg.toFixed(1)},
+  {k: "usual", g: "Scoring", t: "Usual", h: "Points per game his WOPR and yards per route usually score at his position", num: 1, f: p => p.usual == null ? "" : p.usual.toFixed(1)},
+  ...(HAS_SCHED ? [{k: "po_soft", g: "Schedule", t: PO_T, h: `His team's ${PO_T} opponents, and whether that schedule is Soft, Neutral or Hard for his position (the softest and the hardest ${TIER_SHARE} of teams). Opponent color: blue = allows more than usual, orange = less. Gray = the check on past seasons found no reliable link for that position. Sorted by rank within the position; hover for the numbers`, sortName: "softest playoff weeks", num: 1, f: p => poCell(p.team, p.pos)}] : []),
+  {k: "status", t: "Status", f: p => `<span class="flag">${p.status}</span>`},
+  {k: "team", t: "Team"}, {k: "pos", t: "Pos"},
+  {k: "tgt_trend", t: "Tgt share by week", h: "His share of team targets each game. Dot = didn't play, outline = left early", sortName: "target share trend", f: spark},
+  {k: "wopr", g: "Role", t: "WOPR → last 3", h: "Season WOPR (1.5 x target share + 0.7 x air-yards share), then over his last three full games. * = a teammate was out; gray = older games", sortName: "season WOPR", core: 1, num: 1, f: woprPair},
+  {k: "wopr_before", g: "Role", t: "WOPR, earlier", h: "WOPR in his full games before the last three", num: 1, f: p => p.wopr_before == null ? "" : p.wopr_before.toFixed(2)},
+  {k: "l3_change", g: "Role", t: "Change", h: "Last-3 WOPR minus his WOPR in earlier games", num: 1, f: p => p.l3_change == null ? "" : d3.format("+.2f")(p.l3_change)},
+  {k: "wopr_l3", g: "Role", t: "WOPR, last 3", h: "WOPR over his last three full games (from 4 full games). Describes recent use, untested", num: 1, f: p => p.wopr_l3 == null ? "" : l3Text(p, true)},
+  {k: "route_pct", g: "Role", t: `Route %${ESTS}`, h: "Share of his team's dropbacks he ran a route on", core: 1, num: 1, f: p => p.route_pct == null ? "" : pct(p.route_pct)},
+  SUMER ? {k: "tprr", g: "Role", t: "Tgt/route", h: `Targets per route run, this season (blank under ${RR.min} routes)`, num: 1, f: p => p.tprr == null ? "" : p.tprr.toFixed(2)}
+    : {k: "tps", g: "Role", t: "Tgt/snap", h: "Targets per offensive snap (route counts aren't available)", num: 1, f: p => p.tps == null ? "" : p.tps.toFixed(3)},
+  {k: "targets", g: "Role", t: "Tgt", num: 1}, {k: "tpg", g: "Role", t: "Tgt/G", num: 1, f: p => p.tpg.toFixed(1)},
+  {k: "last2", g: "Role", t: "Tgt/G, last 2", num: 1, f: p => p.last2 == null ? "" : p.last2.toFixed(1)},
+  {k: "share", g: "Role", t: "Tgt share", num: 1, f: p => pct(p.share)},
+  {k: "air_share", g: "Role", t: "Air share", num: 1, f: p => p.air_share == null ? "" : pct(p.air_share)},
+  {k: "routes", g: "Role", t: `Routes${ESTS}`, num: 1, f: p => p.routes ?? ""},
+  {k: "group", g: "Role", t: "Snaps vs targets", f: p => p.group || ""},
+  {k: "yprr", g: "Efficiency", t: `Yds/route${ESTS}`, h: "Receiving yards per route run, this season", num: 1, f: p => p.yprr == null ? "" : p.yprr.toFixed(2)},
+  {k: "fpoe_nt", g: "Efficiency", t: "Over exp. (no TD)", num: 1, f: p => fmt2(p.fpoe_nt)},
+  {k: "fpoe", g: "Efficiency", t: "Over exp. (TD)", num: 1, f: p => fmt2(p.fpoe)},
+  {k: "fpoe_career_nt", g: "Efficiency", t: "Career (no TD)", num: 1, f: p => p.fpoe_career_nt == null ? `<span class="k">&lt;50 tgt</span>` : fmt2(p.fpoe_career_nt)},
+];
+const TOP_N = 25;
+// WOPR over his last three full games; * = a top-three target earner was out or limited in one of them
+// gray when those games aren't his team's latest (he has missed time since)
+const l3Old = p => !(p.l3_skip || []).length && p.l3_weeks.length > 0 && p.l3_weeks.at(-1) < d3.max(teamWeeks[p.team] || [0]);
+function l3Text(p, html) {
+  const v = p.wopr_l3.toFixed(2), wk = `Wk ${p.l3_weeks.join(", ")}`, mo = p.l3_mate.length ? `Wk ${p.l3_mate.join(", ")}: a top-three target earner out or limited` : "";
+  const sk = (p.l3_skip || []).length ? `Wk ${p.l3_skip.join(", ")} left out: under half his usual snaps and listed hurt now` : "";
+  const old = l3Old(p);
+  const t = `${wk}${old ? ": not his team's latest games, he has missed time since" : ""}${sk ? ". " + sk : ""}`;
+  if (!html) return `${v} (${t}${mo ? "; " + mo : ""})`;
+  return `<span class="${old || sk ? "l3old" : ""}" title="${t}">${v}<span class="sr"> (${t})</span></span>` + (mo ? `<span class="l3m" title="${mo}">*<span class="sr"> ${mo}</span></span>` : "");
+}
+let sortKey = "gap", sortDir = 1, moreCols = false, showAllRows = false, onlyStart = false;
+const startHit = p => !onlyStart || (p.usual != null && p.usual >= DATA.usual_start);
+function drawFinderText() {
+  const ps = posList(), both = ps.length > 1, who = both ? "receivers and tight ends, each position on its own" : POS_WORD[ps[0]];
+  const res = pos => { const r = GT[pos]; return `${both ? POS_WORD[pos] + ": " : ""}the quarter furthest below usual scored ${r.edge.toFixed(1)} points a game more over the rest of the season than players with the same points so far (95% range ${r.lo.toFixed(1)} to ${r.hi.toFixed(1)}), and ${pct(r.more)} of them beat their points so far, against ${pct(r.peers)} of those players`; };
+  const brief = pos => { const r = GT[pos]; return `${both ? POS_WORD[pos] + " " : ""}${r.edge.toFixed(1)} points a game more (95% range ${r.lo.toFixed(1)} to ${r.hi.toFixed(1)})`; };
+  document.getElementById("t-read").textContent = `Lowest Vs usual first: furthest below what his role usually scores. + adds him to Compare.`;
+  const body = `Usual = the points per game his WOPR and yards per route usually score at his position this season. Vs usual = his points per game minus that${both ? ", so a receiver's and a tight end's are each measured against their own position" : ""}. Tested on ${GT.seasons} ${who}, after week 8: ${ps.map(res).join("; ")}. That test used estimated routes. It says what happened on average, not to any one player, and it doesn't know a player's injury, so check Status.`;
+  document.getElementById("t-how").textContent = body;
+  document.getElementById("m-test").textContent = `The check, on ${GT.seasons} ${who} after week 8 with estimated routes: the quarter furthest below usual scored ${ps.map(brief).join(" and ")} later than players with the same points so far.`;
+  document.getElementById("t-l3").textContent = "Vs usual bar: orange = scoring under his role, blue = over. WOPR → last 3: * = a teammate was out · gray = older games or his latest game left out (hover for weeks).";
+  document.getElementById("m-small").textContent = DATA.small_sample;
+  document.getElementById("m-rise").textContent = DATA.rise_min.toFixed(2);
+  document.getElementById("m-back").textContent = `A main target earner: ${pct(BK.min_share)}+ of his team's targets over ${BK.min_full}+ full games, out or under 25% of snaps for ${BK.min_missed}+ of its games. Due back = he missed the latest game on the injury report and isn't listed out or doubtful now. Back = his current run of full games started within the team's last ${BK.recent} games; a player who first played for the team mid-season counts the same way. The view lists a teammate whose season or last-3 WOPR (the last-3 only when the returning player missed one of those games) is at least ${BK.min_over.toFixed(2)} above his WOPR in games with him, with ${BK.min_games}+ full games each way. A game the returning player left early is on neither side, and a player who changed teams is measured on this team's games only. It describes a few games in which other things changed too; not tested.` + DUE_NOTE;
+  document.getElementById("t-start-l").textContent = `Only roles that usually score ${DATA.usual_start}+`;
+}
+const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
+const RISE_ONLY = new Set(["wopr_before", "l3_change"]);   // columns of the Rising view, where the WOPR pair steps aside
+const BACK_ONLY = new Set(["back_mate", "back_with", "back_over"]);   // columns of the Teammate back view, beside his name and the WOPR pair
+const VIEW_ONLY = k => RISE_ONLY.has(k) || BACK_ONLY.has(k);
+const cols = () => COLS.filter(c => RISE_ONLY.has(c.k) ? view === "rise" : BACK_ONLY.has(c.k) ? view === "back"
+  : c.k === "wopr" && view === "rise" ? false
+  : c.k === "wopr_l3" && view === "rise" ? true
+  : view === "back" && !moreCols ? c.k === "name" || c.k === "wopr"
+  : moreCols || c.core);   // team and position sit under his name
+function sortBy(k) { const c = COLS.find(q => q.k === k); sortDir = sortKey === k ? -sortDir : (c.asc ? 1 : c.num ? -1 : 1); sortKey = k; drawTable(); }
+function drawTable() {
+  if ((view !== "rise" && RISE_ONLY.has(sortKey)) || (view !== "back" && BACK_ONLY.has(sortKey))) { sortKey = "gap"; sortDir = 1; }   // those columns exist only in their own view
+  document.getElementById("tbl").classList.toggle("narrow", !moreCols);
+  const cs = cols(), grp = [];   // group labels over runs of columns
+  cs.forEach(c => { const g = c.g || ""; if (grp.length && grp.at(-1).g === g) grp.at(-1).n++; else grp.push({g, n: 1}); });
+  thead.innerHTML = (moreCols ? `<tr class="grp" aria-hidden="true">${grp.map(x => `<th colspan="${x.n}" class="${x.g ? "g" : ""}">${x.g}</th>`).join("")}</tr>` : "") + "<tr>" + cs.map(c => `<th tabindex="0" data-k="${c.k}" class="${c.num ? "num" : ""}" title="${c.h || ""}" aria-sort="${c.k === sortKey ? (sortDir < 0 ? "descending" : "ascending") : "none"}">${c.t}${c.k === sortKey ? (sortDir < 0 ? " ▼" : " ▲") : ""}</th>`).join("") + "</tr>";
+  drawFinderText();
+  const all = P.filter(p => inTeamNow(p) && viewHit(p) && startHit(p))
+    .sort((a, b) => { const tier = p => view === "rise" && sortKey === "l3_change" && p.l3_mate.length ? 1 : 0;   // Rising: clean rises before teammate-out ones
+      if (tier(a) !== tier(b)) return tier(a) - tier(b);
+      const va = a[sortKey], vb = b[sortKey]; if (va == null) return 1; if (vb == null) return -1; return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir; });
+  let rows = showAllRows ? all : all.slice(0, TOP_N);
+  const held = selected && !rows.some(p => p.id === selected) ? all.find(p => p.id === selected) : null;   // a selected player stays in view
+  if (held) rows = [...rows, held];
+  tbody.innerHTML = rows.map(p => `<tr tabindex="0" data-id="${p.id}" class="${p.id === selected ? "sel" : ""}">` + cols().map(c => `<td class="${c.num ? "num" : ""} ${c.td ? c.td(p) : ""}">${c.f ? c.f(p) : (p[c.k] ?? "")}</td>`).join("") + "</tr>").join("");
+  const sc = COLS.find(c => c.k === sortKey), name = sc.sortName || sc.t;
+  document.getElementById("t-q").textContent = `${view === "all" ? "" : VIEWS[view].t + ": "}${all.length > TOP_N && !showAllRows ? `Top ${TOP_N} of ${all.length}` : `${all.length} player${all.length === 1 ? "" : "s"}`} by ${name}. Click a row for his summary.`;
+  document.getElementById("t-cols").textContent = moreCols ? "Fewer columns" : `More columns (${COLS.filter(c => !c.core && !VIEW_ONLY(c.k) && c.k !== "wopr_l3").length})`;
+  const btn = document.getElementById("t-all");
+  btn.hidden = all.length <= TOP_N;
+  btn.textContent = showAllRows ? `Show top ${TOP_N}` : `Show all ${all.length}`;
+}
+thead.addEventListener("click", e => { const th = e.target.closest("th[data-k]"); if (th) sortBy(th.dataset.k); });
+thead.addEventListener("keydown", e => { const th = e.target.closest("th[data-k]"); if (!th || e.key !== "Enter") return;
+  const k = th.dataset.k; sortBy(k); thead.querySelector(`th[data-k="${k}"]`).focus(); });
+document.getElementById("t-cols").addEventListener("click", () => { moreCols = !moreCols; if (!moreCols && !COLS.find(c => c.k === sortKey).core && !VIEW_ONLY(sortKey)) { sortKey = "gap"; sortDir = 1; } drawTable(); });
+document.getElementById("t-start").addEventListener("change", e => { onlyStart = e.target.checked; drawTable(); });
+document.getElementById("t-all").addEventListener("click", () => { showAllRows = !showAllRows; drawTable(); });
+tbody.addEventListener("click", e => { const b = e.target.closest("[data-cmp]"); if (b) { toggleCmp(b.dataset.cmp); return; } const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
+tbody.addEventListener("keydown", e => { if (e.target.closest("[data-cmp]")) return; const tr = e.target.closest("tr"); if (tr && e.key === "Enter") { e.preventDefault(); select(tr.dataset.id); focusPanel(); } });
+/* ---------------- this week's read: the top of three finder views ---------------- */
+// [view, the number shown beside his name, the order]; each is the view's own rule and the finder's own order for it
+const ANS = [["buy", p => p.gap == null ? "" : `${sgn1(p.gap)} vs usual`, (a, b) => (a.gap ?? 99) - (b.gap ?? 99)],
+  ["rise", p => `WOPR ${d3.format("+.2f")(p.l3_change)}${p.l3_mate.length ? " *" : ""}`, (a, b) => (a.l3_mate.length ? 1 : 0) - (b.l3_mate.length ? 1 : 0) || b.l3_change - a.l3_change],
+  ["back", p => `${shortName(bare(p.back[0].name))} ${backShort(p.back[0])}`, (a, b) => b.back_over - a.back_over]];
+const ANS_N = 3;
+function drawAns() {
+  document.getElementById("ans").innerHTML = ANS.map(([k, f, by]) => {
+    const L = P.filter(p => inTeamNow(p) && viewHit(p, k)).sort(by);
+    return `<div><h2>${VIEWS[k].t}</h2>` + (L.length ? `<ol>${L.slice(0, ANS_N).map(p => `<li><span class="nm"><button type="button" data-id="${p.id}">${p.name}</button><span class="pill" title="${p.status || ""}">${statusTag(p)}</span></span><span class="k">${p.team} · ${p.pos} · ${f(p)}${p.targets < DATA.small_sample ? " · small sample" : ""}</span></li>`).join("")}</ol>` +
+      `<button type="button" class="lnk" data-view="${k}">${L.length > ANS_N ? `All ${L.length} in the finder` : "Open in the finder"}</button>` : `<p class="q">None right now.</p>`) + `</div>`; }).join("");
+}
+document.getElementById("ans").addEventListener("click", e => {
+  const v = e.target.closest("button[data-view]"), b = e.target.closest("button[data-id]");
+  if (v) { const btn = document.querySelector(`#views [data-view="${v.dataset.view}"]`); if (btn) btn.click(); jumpTo("sec-find"); }
+  else if (b) { const p = ALL.find(q => q.id === b.dataset.id); if (p) { goTo(p); focusPanel(); } }   // goTo redraws the strip, so the clicked button is gone: focus moves to his summary
+});
+/* ---------------- compare players side by side ---------------- */
+function toggleCmp(id) {
+  if (cmpIds.includes(id)) cmpIds = cmpIds.filter(x => x !== id);
+  else if (cmpIds.length < CMP_MAX) cmpIds = [...cmpIds, id];
+  drawCmp(); drawTable(); drawPanel();
+  const again = document.querySelector(`#tbl [data-cmp="${id}"]`) || document.querySelector("#cmp .add") || document.getElementById("t-q");
+  if (again && again.focus) again.focus({preventScroll: true});
+}
+function drawCmp() {
+  const el = document.getElementById("cmp"), ps = cmpIds.map(id => ALL.find(q => q.id === id));
+  el.hidden = !ps.length;
+  if (!ps.length) { el.innerHTML = ""; return; }
+  const v = (x, f) => x == null ? "–" : f(x), f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+  const rows = [["Status", p => p.status || "No injury listed"], ["Points per game", p => v(p.ppg, f1)], ["Usual for the role", p => v(p.usual, f1)], ["Vs usual", p => v(p.gap, sgn1)], ...(HAS_SCHED ? [[`${PO_T} opponents`, p => poCell(p.team, p.pos) || "–"]] : []),
+    ["WOPR", p => v(p.wopr, f2)], ["WOPR, last 3", p => p.wopr_l3 == null ? "–" : l3Text(p, true)], [`Yards per route${ESTS}`, p => v(p.yprr, f2)], [`Route %${ESTS}`, p => v(p.route_pct, pct)], ["Target share", p => pct(p.share)], ["Targets per game", p => p.tpg.toFixed(1)], [SUMER ? "Targets per route" : "Targets per snap", p => SUMER ? v(p.tprr, f2) : v(p.tps, x => x.toFixed(3))],
+    ["Targets per game, last 2", p => v(p.last2, f1)], ["Over expected per target, with TDs", p => v(p.fpoe, fmt2)], ["Career over expected, no TDs", p => v(p.fpoe_career_nt, fmt2)], ["Snaps vs targets", p => p.group || "–"]];
+  const mixed = new Set(ps.map(p => p.pos)).size > 1;
+  el.innerHTML = `<h3>Compare</h3>${mixed ? `<p class="k">Usual is worked out within each position, so read a receiver's and a tight end's against their own.</p>` : ""}<div class="cmpwrap"><table><thead><tr><th></th>` +
+    ps.map(p => `<th>${p.name} <span class="k">${p.team} · ${p.pos}</span><button type="button" class="add" data-cmp="${p.id}" aria-pressed="true" aria-label="Remove ${p.name}"></button></th>`).join("") + `</tr></thead><tbody>` +
+    rows.map(([t, f]) => `<tr><td>${t}</td>${ps.map(p => `<td>${f(p)}</td>`).join("")}</tr>`).join("") +
+    `<tr><td>By week</td>${ps.map(p => `<td data-week="${p.id}"></td>`).join("")}</tr></tbody></table></div>`;
+  ps.forEach(p => weekChart(d3.select(el.querySelector(`[data-week="${p.id}"]`)), p));
+}
+document.getElementById("cmp").addEventListener("click", e => { const b = e.target.closest("[data-cmp]"); if (b) toggleCmp(b.dataset.cmp); });
+function restyle() {
+  styleTrend();
+  d3.selectAll("#quad .selring").attr("opacity", function () { return this.parentNode.dataset.id === selected ? 1 : 0; });
+  d3.selectAll("#quad .lbl").style("font-weight", function () { return this.dataset.id === selected ? 700 : null; });
+}
+function select(id, keep) {   // keep: always select (search), rather than toggling off
+  selected = !keep && selected === id ? null : id;
+  const p = ALL.find(q => q.id === selected);
+  if (p && posSel.value === "ALL" && qpos.value !== p.pos) { qpos.value = p.pos; drawQuad(); }   // the chart shows his position
+  hideTip(); restyle(); drawTable(); drawPanel();
+  if (p && ST[p.team] && !qteam.value) drawStack(p.team);
+  else if (stackTeam) drawStack(stackTeam);
+}
+let showBeforeTeam = null;   // the Show choice to put back when the team is cleared
+function onTeam() {
+  if (qteam.value) { if (showBeforeTeam == null) showBeforeTeam = trsel.value; trsel.value = "all"; }   // a team's own groups are often empty
+  else if (showBeforeTeam != null) { trsel.value = showBeforeTeam; showBeforeTeam = null; }
+  const p = ALL.find(q => q.id === selected);
+  if (p && qteam.value && p.team !== qteam.value) { selected = null; drawPanel(); }
+  drawQuad(); drawTrend(); drawTable();
+  if (qteam.value) drawStack(qteam.value); else drawAbs();
+  drawEnv(); drawSched(); restyle();
+}
+/* ---------------- the selected player's summary ---------------- */
+const panel = document.getElementById("pp");
+const short = n => n.replace(/ (WR|TE|RB|FB|QB)$/, "");
+function backLines(p) {   // a main target earner due back or just returned, and this player's WOPR without and with him
+  return (p.back || []).filter(m => m.recent).map(m => {
+    const both = m.n_with >= BK.min_games && m.n_without >= BK.min_games && m.wopr_with != null && m.wopr_without != null;
+    return `<p><span class="k">${short(m.name)}, ${backWhen(m)}:</span> ` + (both
+      ? `WOPR ${m.wopr_without.toFixed(2)} without him → <b>${m.wopr_with.toFixed(2)}</b> with him <span class="k">(${m.n_without} and ${m.n_with} full games; target share ${pct(m.share_without)} → ${pct(m.share_with)})</span>`
+      : `<span class="k">fewer than ${BK.min_games} full games ${m.n_with < BK.min_games ? "with" : "without"} him, so nothing to compare</span>`) + `</p>`; }).join("");
+}
+function teamContext(p) {
+  const S = ST[p.team]; if (!S) return "";
+  const tot = d3.sum(S.games, g => g.team_targets);
+  const top = S.order.filter(k => k !== "Everyone else").map(k => `${short(k)} ${pct(d3.sum(S.games, g => (g.seg[k] || 0) * g.team_targets) / tot)}`).join(" · ");
+  const own = S.absences.find(a => a.id === p.id);
+  const gained = S.absences.filter(a => a.id !== p.id).map(a => [a, a.gainers.find(g => g.id === p.id)]).filter(x => x[1]);
+  return `<p><span class="k">${p.team}'s targets:</span> ${top}</p>` +
+    gained.map(([a, g]) => `<p><span class="k">With ${short(a.name)} out or limited (Wk ${wkList(a)}):</span> his share went ${pct(g.before)} → <b>${pct(g.during)}</b></p>`).join("") +
+    (own && own.gainers.length ? `<p><span class="k">When he missed (Wk ${wkList(own)}):</span> ${own.gainers.slice(0, 2).map(g => `${short(g.name)} ${pct(g.before)} → <b>${pct(g.during)}</b>`).join(" · ")}</p>` : "");
+}
+function drawPanel() {
+  const p = ALL.find(q => q.id === selected);
+  panel.hidden = !p;
+  if (!p) { panel.innerHTML = ""; return; }
+  const num = (v, f) => v == null ? "–" : f(v);
+  const xd = XM.wopr[p.pos === "TE" ? "te" : "wr"].div, yd = DATA.yprr_avg[p.pos];
+  const read = p.wopr == null || p.yprr == null || yd == null ? "" : `${p.wopr >= xd ? "High volume" : "Low volume"}, ${p.yprr >= yd ? "productive per route" : "less productive per route"} <span class="k">(WOPR and yards per route)</span>`;
+  const stat = (t, v) => `<div><span>${t}</span><b>${v}</b></div>`;
+  panel.innerHTML = `<div class="pp-h"><div><b>${p.name}</b> <span class="k">${p.team} · ${p.pos}</span>${p.status ? `<br><span class="flag">${p.status}</span>` : ""}</div>` +
+    `<button class="pp-x" type="button" data-act="close" aria-label="Close summary">×</button></div>` +
+    (read ? `<div class="pp-read">${read}</div>` : "") +
+    (p.targets < DATA.small_sample ? `<p class="flag">Small sample: ${p.targets} targets.</p>` : "") +
+    `<div class="pp-stats">` + stat("WOPR", num(p.wopr, v => v.toFixed(2))) + stat("WOPR, last 3", p.wopr_l3 == null ? "–" : l3Text(p, true)) + stat(`Yds/route${ESTS}`, num(p.yprr, v => v.toFixed(2))) + stat(`Route %${ESTS}`, num(p.route_pct, pct)) +
+    stat("Half-PPR/G", num(p.ppg, v => v.toFixed(1))) + stat("Usual", num(p.usual, v => v.toFixed(1))) + stat("Vs usual", num(p.gap, sgn1)) +
+    stat("Tgt/G", p.tpg.toFixed(1)) + stat("Tgt/G, last 2", num(p.last2, v => v.toFixed(1))) + stat("Over exp./tgt (TD)", num(p.fpoe, fmt2)) + `</div>` +
+    (p.group ? `<p><span class="k">Snaps vs targets:</span> ${p.group}</p>` : "") +
+    `<div class="k">Bars: target share (${pct(p.share)} for the season).${ROUTE_KEY}</div><div class="wk-latest">${latestHtml(p)}</div><div id="pp-week"></div>` +
+    (mateNote(p) ? `<p class="k">Faded = teammate missing. ${mateNote(p)}</p>` : "") + teamContext(p) + backLines(p) + envLine(p) + (schedLine(p.team, p.pos) ? `<p>${schedLine(p.team, p.pos)}</p>` : "") +
+    `<details${innerWidth < 640 ? " open" : ""}><summary>Week by week</summary><p class="k">${weeklyHtml(p)}</p></details>` +   // phones have no hover box on the cards
+    (schedChips(p.team, p.pos, "all", true) ? `<details><summary>Schedule by week</summary><p class="nums">${schedChips(p.team, p.pos, "all", true)}</p></details>` : "") +
+    `<div class="pp-acts"><button class="more" type="button" data-act="team">${qteam.value === p.team ? "Show all teams" : `Filter to ${p.team}`}</button>` +
+    `<button class="more" type="button" data-act="stack">See ${p.team}'s targets by week</button>` +
+    `<button class="more" type="button" data-act="cmp" ${!cmpIds.includes(p.id) && cmpIds.length >= CMP_MAX ? "disabled" : ""}>${cmpIds.includes(p.id) ? "Remove from compare" : "Add to compare"}</button></div>`;
+  weekChart(d3.select("#pp-week"), p);
+}
+const focusPanel = () => { const b = panel.querySelector(".pp-x"); if (b) b.focus({preventScroll: true}); };
+function revealDot(id) {   // scroll the page when the panel lands on top of the dot
+  const dot = document.querySelector(`#quad .dot[data-id="${id}"] .mark`);
+  if (selected !== id || !dot) return;
+  const a = dot.getBoundingClientRect(), b = panel.getBoundingClientRect();
+  if (a.right < b.left || a.left > b.right || a.bottom < b.top) return;
+  scrollBy({top: a.bottom - b.top + 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+function revealRow(id) {   // search: his row, just under the bar, clear of the panel
+  const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+  if (!tr) { jumpTo("sec-find"); return; }
+  scrollTo({top: scrollY + tr.getBoundingClientRect().top - document.querySelector(".bar").offsetHeight - 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+const jumpTo = id => document.getElementById(id).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+panel.addEventListener("click", e => {
+  const act = (e.target.closest("[data-act]") || {dataset: {}}).dataset.act, p = ALL.find(q => q.id === selected);
+  if (act === "close") select(selected);
+  else if (act === "team" && p) { qteam.value = qteam.value === p.team ? "" : p.team; onTeam(); drawPanel(); }
+  else if (act === "stack" && p) { drawStack(p.team); jumpTo("sec-teams"); }
+  else if (act === "cmp" && p) toggleCmp(p.id);
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && selected) select(selected); });
+/* ---------------- find a player ---------------- */
+const find = document.getElementById("find"), findMsg = document.getElementById("findmsg");
+document.getElementById("find-list").innerHTML = [...ALL].sort((a, b) => d3.ascending(a.name, b.name)).map(p => `<option value="${p.name} (${p.team})"></option>`).join("");
+function goTo(p, stay) {   // whatever filter would hide him gives way; stay: leave the page where it is
+  if (posSel.value !== "ALL" && posSel.value !== p.pos) posSel.value = p.pos;
+  qpos.value = p.pos;
+  if (qteam.value && qteam.value !== p.team) qteam.value = "";
+  const box = document.getElementById("showir");
+  if (isIR(p) && !box.checked) { box.checked = true; showIR = true; }
+  if (!viewHit(p)) view = "all";
+  if (!(p.usual != null && p.usual >= DATA.usual_start) && onlyStart) { onlyStart = false; document.getElementById("t-start").checked = false; }
+  refilter();
+  select(p.id, true);
+  find.value = ""; findMsg.textContent = "";
+  if (!stay) revealRow(p.id);
+}
+function runFind() {
+  const q = find.value.trim().toLowerCase();
+  if (!q) { findMsg.textContent = ""; return; }
+  const hits = ALL.filter(p => `${p.name} (${p.team})`.toLowerCase() === q);
+  const loose = hits.length ? hits : ALL.filter(p => p.name.toLowerCase().includes(q));
+  if (loose.length === 1) goTo(loose[0]);
+  else findMsg.textContent = loose.length ? `${loose.length} players match. Keep typing or pick from the list.` : `No player with ${DATA.min_targets}+ targets matches "${find.value.trim()}".`;
+}
+find.addEventListener("change", runFind);
+find.addEventListener("input", () => {   // picking from the list fills in the exact "Name (TEAM)"
+  findMsg.textContent = "";
+  if (ALL.some(p => `${p.name} (${p.team})` === find.value)) runFind();
+});
+/* ---------------- how much each team throws ---------------- */
+const ENV = DATA.env || {};
+let envClear = null;   // hides the arrow shown for a hovered team; set by drawEnv
+document.addEventListener("pointerdown", e => { if (envClear && !e.target.closest("#env .dot")) envClear(); });   // a tap elsewhere: a phone does not always send mouseleave
+const envChanged = e => e.qb_games < e.games && e.db_pg_qb != null && e.proe_qb != null;
+function envLine(p) {   // one line for the player panel
+  const e = ENV[p.team]; if (!e || e.db_pg == null) return "";
+  return `<p class="k">${p.team} dropbacks a game: <b>${e.db_pg.toFixed(1)}</b>` +
+    (envChanged(e) ? `; <b>${e.db_pg_qb.toFixed(1)}</b> in ${e.qb}'s ${e.qb_games} ${e.qb_games === 1 ? "start" : "starts"}` : "") + `.</p>`;
+}
+function drawEnv() {
+  const el = document.getElementById("env"); if (!el) return;
+  el.innerHTML = "";
+  const T = Object.entries(ENV).map(([team, e]) => Object.assign({team}, e)).filter(e => e.db_pg != null && e.proe != null);
+  const tb = document.querySelector("#envtbl tbody"), th = document.querySelector("#envtbl thead");
+  if (!T.length) { el.textContent = "No team passing numbers in this build."; th.innerHTML = tb.innerHTML = ""; return; }
+  T.forEach(e => { e.ch = envChanged(e); e.x1 = e.ch ? e.db_pg_qb : e.db_pg; e.y1 = e.ch ? e.proe_qb : e.proe; });
+  const W = Math.max(320, el.clientWidth), narrow = W < 640;
+  const H = Math.round(Math.min(520, Math.max(360, W * 0.46))), m = {t: 18, r: 18, b: 44, l: narrow ? 46 : 60};
+  const xs = T.flatMap(e => [e.db_pg, e.x1]), ys = T.flatMap(e => [e.proe, e.y1]);
+  const x = d3.scaleLinear().domain([d3.min(xs) - 1.5, d3.max(xs) + 1.5]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([d3.min(ys) - 1.5, d3.max(ys) + 1.5]).range([H - m.b, m.t]);
+  const xd = d3.mean(T, e => e.db_pg), yd = d3.mean(T, e => e.proe), f1 = d3.format(".1f"), s1 = d3.format("+.1f");
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Each team: dropbacks a game versus pass rate over expected");
+  svg.append("defs").append("marker").attr("id", "envarrow").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6).attr("orient", "auto")
+    .append("path").attr("d", "M0,0 L10,5 L0,10 z").attr("fill", "var(--s5)");
+  const xt = x.ticks(narrow ? 4 : 7), yt = y.ticks(5);
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("line").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(s1).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text("Dropbacks a game →");
+  svg.append("text").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Pass rate over expected, points ↑");
+  svg.append("line").attr("class", "divider").attr("x1", x(xd)).attr("x2", x(xd)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("line").attr("class", "divider").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(yd)).attr("y2", y(yd));
+  const fs = narrow ? 10.5 : 13, placed = [];
+  [["Fewer dropbacks", narrow ? "Pass-first" : "Throws by choice", m.l + 8, m.t + 14, "start"], ["More dropbacks", narrow ? "Pass-first" : "Throws by choice", W - m.r - 6, m.t + 14, "end"],
+   ["Fewer dropbacks", "Run-first", m.l + 8, H - m.b - 22, "start"], ["More dropbacks", narrow ? "Run-first" : "Run-first when it can", W - m.r - 6, H - m.b - 22, "end"]].forEach(([l1, l2, qx, qy, a]) => {
+    const t = svg.append("text").attr("x", qx).attr("y", qy).attr("text-anchor", a);
+    t.append("tspan").attr("x", qx).attr("class", "qlabel").style("font-size", (fs + 1) + "px").text(l1);
+    t.append("tspan").attr("x", qx).attr("dy", fs + 3).style("font-size", fs + "px").style("fill", "var(--ink-2)").text(l2);
+    const w = Math.max(l1.length, l2.length) * fs * 0.58;
+    placed.push({x0: a === "end" ? qx - w : qx, x1: a === "end" ? qx : qx + w, y0: qy - fs - 2, y1: qy + fs + 6}); });
+  const sel = qteam.value, R = 6;
+  const tipEnd = e => { const ax = x(e.db_pg), ay = y(e.proe), bx = x(e.x1), by = y(e.y1), len = Math.hypot(bx - ax, by - ay), k = len > R + 3 ? (len - R - 2) / len : 0;
+    return [ax + (bx - ax) * k, ay + (by - ay) * k]; };   // the arrow stops at the dot's edge, so its head shows
+  // one arrow at a time: the picked team's, or the one under the pointer. All of them at once crossed each other and the names.
+  const moves = svg.append("g").selectAll("g").data(T.filter(e => e.ch)).join("g").attr("class", "envmove").attr("data-team", e => e.team).attr("opacity", e => sel === e.team ? 1 : 0).style("pointer-events", "none");
+  moves.append("line").attr("x1", e => x(e.db_pg)).attr("y1", e => y(e.proe)).attr("x2", e => tipEnd(e)[0]).attr("y2", e => tipEnd(e)[1])
+    .attr("stroke", "var(--s5)").attr("stroke-width", 1.8).attr("stroke-dasharray", e => e.qb_games === 1 ? "4 3" : null).attr("marker-end", "url(#envarrow)");
+  moves.append("circle").attr("cx", e => x(e.db_pg)).attr("cy", e => y(e.proe)).attr("r", 3).attr("fill", "var(--surface)").attr("stroke", "var(--s5)").attr("stroke-width", 1.5);   // where the season number sits
+  const showMove = team => moves.attr("opacity", e => e.team === team || e.team === sel ? 1 : 0);
+  envClear = () => showMove(null);
+  T.forEach(e => placed.push({x0: x(e.x1) - R, x1: x(e.x1) + R, y0: y(e.y1) - R, y1: y(e.y1) + R}));
+  const labels = [];
+  T.forEach(e => { const cx = x(e.x1), cy = y(e.y1), w = e.team.length * 6.4 + 4; let put = null;
+    for (const [dx, dy, a, far] of [[R + 3, 4, "start"], [-R - 3, 4, "end"], [0, -R - 4, "middle"], [0, R + 12, "middle"], [R + 2, -5, "start"], [-R - 2, -5, "end"], [R + 2, 13, "start"], [-R - 2, 13, "end"],
+      [R + 14, -12, "start", 1], [-R - 14, -12, "end", 1], [R + 14, 20, "start", 1], [-R - 14, 20, "end", 1], [0, -R - 22, "middle", 1], [0, R + 30, "middle", 1],
+      [R + 26, 4, "start", 1], [-R - 26, 4, "end", 1], [R + 24, -24, "start", 1], [-R - 24, -24, "end", 1], [R + 24, 32, "start", 1], [-R - 24, 32, "end", 1], [0, -R - 36, "middle", 1], [0, R + 44, "middle", 1]]) {   // beside the dot first; in a crowd, further out on a leader line (far)
+      const lx = cx + dx, ly = cy + dy, l0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2, l1 = l0 + w, t0 = ly - 10, t1 = ly + 2;
+      if (l0 < m.l || l1 > W - 2 || t0 < m.t || t1 > H - m.b) continue;
+      if (placed.some(b => l0 < b.x1 && l1 > b.x0 && t0 < b.y1 && t1 > b.y0)) continue;
+      placed.push({x0: l0, x1: l1, y0: t0, y1: t1}); put = {lx, ly, a, far, cx, cy}; break; }
+    if (put || !narrow) labels.push(Object.assign({team: e.team}, put || {lx: cx + R + 3, ly: cy + 4, a: "start"})); });   // wide: every team keeps its name; a phone leaves a crowded one to the tap box
+  // a name that had to move away from its dot is tied back to it
+  svg.append("g").selectAll("line").data(labels.filter(d => d.far)).join("line").attr("class", "lead").attr("x1", d => d.cx).attr("y1", d => d.cy).attr("x2", d => d.a === "middle" ? d.lx : d.lx + (d.a === "start" ? -2 : 2)).attr("y2", d => d.ly + (d.a === "middle" && d.ly > d.cy ? -10 : d.a === "middle" ? 2 : -4))
+    .attr("stroke", "var(--muted)").attr("stroke-width", 0.8);
+  svg.append("g").selectAll("text").data(labels).join("text").attr("class", "lbl").attr("x", d => d.lx).attr("y", d => d.ly).attr("text-anchor", d => d.a)
+    .style("font-weight", d => sel === d.team ? 700 : null).text(d => d.team);
+  const tipOf = e => `<b>${e.team}</b> <span class="k">${e.qb || "quarterback not on file"}${e.ch ? `, ${e.qb_games} of ${e.games} games` : ""}</span>` + (e.qb_status ? ` <span class="flag">${e.qb_status}</span>` : "") +
+    `<br><span class="k">Dropbacks a game</span> ${f1(e.db_pg)}` + (e.ch ? ` season → <b>${f1(e.db_pg_qb)}</b> in his starts` : "") +
+    `<br><span class="k">Pass rate over expected</span> ${s1(e.proe)}` + (e.ch ? ` season → <b>${s1(e.proe_qb)}</b> in his starts` : "") +
+    `<br><span class="k">Targets a game</span> ${f1(e.tgt_pg)}` + (e.ch && e.tgt_pg_qb != null ? ` season → <b>${f1(e.tgt_pg_qb)}</b> in his starts` : "");
+  const g = svg.append("g").selectAll("g").data(T).join("g").attr("class", "dot").attr("tabindex", 0)
+    .on("mousemove", (ev, e) => { showMove(e.team); showTip(ev, tipOf(e)); }).on("mouseleave", ev => { showMove(null); hideTip(ev); })
+    .on("focus", (ev, e) => showMove(e.team)).on("blur", () => showMove(null));
+  g.append("circle").attr("cx", e => x(e.x1)).attr("cy", e => y(e.y1)).attr("r", 13).attr("fill", "transparent");
+  const col = e => e.ch ? "var(--s5)" : "var(--s4)";   // a category, so neither blue nor orange
+  g.append("circle").attr("cx", e => x(e.x1)).attr("cy", e => y(e.y1)).attr("r", R).attr("fill", e => e.qb_out ? "var(--surface)" : col(e))
+    .attr("fill-opacity", e => e.qb_out || !sel || sel === e.team ? 0.95 : 0.25).attr("stroke", e => sel === e.team ? "var(--ink)" : e.qb_out ? col(e) : "var(--surface)").attr("stroke-width", e => sel === e.team || e.qb_out ? 2 : 1.2);
+  // the teams whose current quarterback has not started every game or is out now, biggest move in dropbacks first
+  const move = e => e.ch ? Math.abs(e.db_pg_qb - e.db_pg) : 0;
+  const C = T.filter(e => e.ch || e.qb_out).sort((a, b) => move(b) - move(a));
+  th.innerHTML = C.length ? "<tr><th>Team</th><th>Quarterback now</th><th class=\"num\">His starts</th><th class=\"num\">Dropbacks/G, season</th><th class=\"num\">In his starts</th><th class=\"num\">Pass rate over exp., season</th><th class=\"num\">In his starts</th><th class=\"num\">Targets/G in his starts</th></tr>" : "";
+  tb.innerHTML = C.map(e => `<tr><td>${e.team}</td><td>${e.qb || ""}${e.qb_status ? ` <span class="flag">${e.qb_status}</span>` : ""}</td><td class="num">${e.qb_games} of ${e.games}${e.qb_games === 1 ? " *" : ""}</td>` +
+    `<td class="num">${f1(e.db_pg)}</td><td class="num"><b>${e.db_pg_qb == null ? "" : f1(e.db_pg_qb)}</b></td><td class="num">${s1(e.proe)}</td><td class="num"><b>${e.proe_qb == null ? "" : s1(e.proe_qb)}</b></td><td class="num">${e.tgt_pg_qb == null ? "" : f1(e.tgt_pg_qb)}</td></tr>`).join("");
+}
+// the schedule list follows the page's position; with both shown it has its own switch
+const popos = document.getElementById("popos"), schedPos = () => posSel.value === "ALL" ? popos.value : posSel.value;
+function drawSched() { document.getElementById("popos-l").hidden = posSel.value !== "ALL" || !HAS_SCHED; drawSchedList(schedPos(), qteam.value); }
+popos.addEventListener("change", drawSched);
+document.getElementById("m-sched").textContent = SCHED_ABOUT + " " + ["WR", "TE"].map(p => `${capWord(SCHED_WORD[p])}: ${schedTest(p)}`).join(" ");
+/* ---------------- jump bar ---------------- */
+const bar = document.querySelector(".bar"), jumps = [...document.querySelectorAll(".jump a")];
+const setBar = () => document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px");
+setBar(); addEventListener("resize", setBar);
+if ("ResizeObserver" in window) new ResizeObserver(setBar).observe(bar);   // a search message adds a row
+jumps.forEach(a => a.addEventListener("click", e => { e.preventDefault(); jumpTo(a.getAttribute("href").slice(1)); }));
+if ("IntersectionObserver" in window) {   // mark the section in view
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) jumps.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + x.target.id)); }), {rootMargin: "-25% 0px -50% 0px"});
+  document.querySelectorAll("section.panel").forEach(s => io.observe(s));
+}
+function refilter() {
+  P = ALL.filter(p => inPos(p) && (showIR || !isIR(p)));
+  document.getElementById("board-h").textContent = {ALL: "WR + TE Target Board", TE: "Tight End Target Board", WR: "Wide Receiver Target Board"}[posSel.value];
+  if (selected && !P.some(p => p.id === selected)) { selected = null; drawPanel(); }
+  drawQuad(); drawTrend(); drawTable(); drawEnv(); drawSched(); restyle();
+}
+document.getElementById("showir").addEventListener("change", e => { showIR = e.target.checked; refilter(); });
+posSel.addEventListener("change", refilter);
+refilter(); drawStack(ABS.length ? ABS[0].team : Object.keys(ST).sort()[0]); drawEnv();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawQuad(); drawTrend(); drawEnv(); restyle(); }, 150); });
+</script>

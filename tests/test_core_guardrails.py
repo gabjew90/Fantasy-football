@@ -20,6 +20,9 @@ from pathlib import Path
 from core import registry
 
 ROOT = Path(__file__).resolve().parents[1]
+# `boards/` is deliberately not scanned (DECISIONS #256): it fetches and scores on its own because the same
+# files must run from its published source page with nothing but nflreadpy. tests/test_boards_layout.py holds
+# the boundary that makes that safe: nothing in the folders below may import from it.
 SCANNED = ("draftkit", "manager", "props", "scripts", "fantasy", "experiments", "nfl.py")
 
 # Direct reads of nflverse, Sleeper and ID-map data. core.fetch owns these.

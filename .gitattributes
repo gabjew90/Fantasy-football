@@ -1,0 +1,3 @@
+# boards/ is stored byte for byte: its files must stay identical to the copies on the boards source page
+# (DECISIONS #256), so git converts no line endings there, on commit or on checkout.
+boards/** -text

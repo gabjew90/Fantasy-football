@@ -9516,3 +9516,53 @@ one set of games.
 - **Not validated yet.** One live run by hand on 2026-11-29. Whether Task Scheduler starts it on time
   with the laptop asleep is seen on the first scheduled run; the log is data/logs/yahoo_export.log in
   the main checkout.
+
+## 2026-11-29 (256) -- the two boards move into the repo (the user's call)
+
+- **The request.** The WR + TE Target Board and the Backup RB Stash Board were built from a scratch folder
+  in a temp directory, with their published source page as the only durable copy of the code. The user
+  asked for them to live in the repo.
+- **What moved.** `boards/src/` (16 files: the builders, the two page templates, the fixed 2022-25 hit
+  rates, the known-answer tests) and `boards/backtest/` (10 files: the two pre-registered checks, their
+  rules and their fixed results). Each file is byte for byte the one on the source page, read back from
+  the page and compared with the working copy before the copy. The folder layout is the page's, so the
+  backtests still find `../src`. One change followed from the review: four file opens gained
+  `encoding="utf-8"` (the repo's rule), in `build_board.py`, `build_wr.py` and `backtest/gap_bt.py`; the
+  three files were published back to the page, and a rebuild from the saved inputs gave the same board
+  data as before. `.gitattributes` stores `boards/` with no line-ending conversion, so a Windows checkout
+  stays identical to the page too; two result files were written with CRLF and are kept that way.
+- **What did not.** The fetched data, the built pages and their JSON (`boards/src/data/`, `boards/src/out/`,
+  `boards/backtest/data/`, all ignored): the repo is public and the route numbers come from SumerSports
+  and HeatRadar under a permission for a private board, not redistributed publicly. The route cache stays
+  in `~/.stash_boards`, which is also what limits the pull to once per NFL week. The scratch helpers that
+  never went through the code-review skill (`shot_back.js`, `chk_tier.js`, `mk_nosched.py`) and the
+  other screenshot helpers stay out.
+- **A stated exception to the one data layer.** The boards read nflverse through `nflreadpy` and score
+  half-PPR on their own. They are not ported to `core.fetch` and `core.scoring` because the same files
+  must run from the source page in a fresh sandbox, which is how the `fantasy-stash-boards` chat skill
+  refreshes them; a port would fork the two copies. `boards` is therefore left out of the guardrail
+  scan, in the open (a comment at `SCANNED`), and the exception has a boundary that a test holds: nothing
+  in `core/`, `fantasy/`, `props/`, `manager/`, `draftkit/`, `scripts/` or `skill/` may import from it.
+  A board number wanted by a fantasy command or the calculator is rebuilt behind `core.fetch` and
+  `core.scoring` and registered, not imported.
+- **Guards.** `tests/test_boards_layout.py`: only the source-page files are tracked under `boards/`; the
+  data and output folders are ignored; each template holds its one data placeholder and names its route
+  sources (the permission's attribution condition); nothing depends on `boards/`; and the boards' own
+  suites (156 tests in `src/`, 25 in `backtest/`) run from the repo's suite, so `pytest tests` covers
+  them on the pinned Python 3.10 and pandas 1.5.3 as well as on the 3.12 they were written on.
+- **Keeping the two copies identical.** A change is made in `boards/src/`, reviewed, then published to
+  the source page under the same paths. Nothing checks this by machine: the page cannot be read from CI.
+- **Not in the chat release.** `boards/` is outside `skill/release.py`'s file set, so the lock does not
+  move and no tag is cut.
+- **Which environment builds.** Every build ran on Python 3.12 with current pandas, pyarrow and
+  nflreadpy. The repo's pinned environment (3.10, pandas 1.5.3, no pyarrow) runs the boards' tests and
+  has never built a page.
+- **Code review (high), 8 findings.** Seven fixed: the four opens; the README no longer implies the
+  pinned environment builds; a test pins which files may hold a carriage return, since conversion is
+  off; the dependency scan gained a word boundary and `experiments/`; the boards' suites run with a
+  time limit; `boards/` counts as code to the commit-hygiene hook; the tracked-file list splits on
+  lines. One is the owner's decision and is recorded with its answer in the pull request: the pull code
+  for the two route sites, and the request header naming their permission, become public with this
+  folder.
+- **Seen, not changed.** `build_wr.py` writes one small field (`tprr_avg`) with its two keys in an order
+  that varies from run to run. The values are the same and the page reads by key.

@@ -27,7 +27,7 @@ import sys
 # a code commit and makes the diff unreviewable.
 # `data/yahoo/` joined on 2026-11-29: the Keefamania export (scripts/yahoo_export.py) is pushed by its own job.
 STATE_PREFIXES = ("state/", "props/record/", "props/journal/", "data/yahoo/")
-CODE_PREFIXES = ("draftkit/", "manager/", "scripts/", "tests/", "props/")
+CODE_PREFIXES = ("draftkit/", "manager/", "scripts/", "tests/", "props/", "boards/")
 
 
 def offending(paths: list[str]) -> tuple[list[str], list[str]]:

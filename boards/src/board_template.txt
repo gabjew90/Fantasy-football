@@ -1,0 +1,1012 @@
+<title>Backup RB Stash Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: scouting-sheet board. The week's read and a section bar on top, then the charts, the full table and the report card.
+   Color: blue / orange (--s1 / --s2) mean more / less than usual and nothing else; focus rings are ink. Roles: --s5 clear #2, --s3 starter, --s4 other backs.
+   Weekly bars: --bar a game the starter played, --s6 a game he missed. The selection is ink. */
+:root {
+  --bg: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #0f8a5f; --s4: #aeaca5; --s5: #8a5cc7; --bar: #7b8088; --s6: #c2850c;
+  --q-hot: rgba(11,11,11,0.045); --sel: #0b0b0b; --good: #006300; --warn-ink: #8a5a00;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc; --bar: #70757c; --s6: #bb8a2c; --q-hot: rgba(255,255,255,0.06);
+  --sel: #f0efec; --good: #0ca30c; --warn-ink: #e0a73a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc; --bar: #70757c; --s6: #bb8a2c; --q-hot: rgba(255,255,255,0.06);
+  --sel: #f0efec; --good: #0ca30c; --warn-ink: #e0a73a; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.02; text-transform: uppercase; }
+h2 { font-size: 22px; text-transform: uppercase; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.lede { max-width: 72ch; color: var(--ink-2); margin: 6px 0 0; }
+.lede b { color: var(--ink); }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px; min-width: 0; }
+.panel header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 8px; }
+.panel .q { font-size: 13px; color: var(--ink-2); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 860px) { .row2 { grid-template-columns: 1fr; } }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink-2); font-family: var(--body); font-size: 11px; }
+.axis line, .axis path { stroke: var(--axis); }
+.gridline { stroke: var(--grid); }
+.divider { stroke: var(--ink-2); stroke-dasharray: 4 3; stroke-width: 1.2; }
+.qlabel { font-family: var(--display); font-size: 15px; font-weight: 700; text-transform: uppercase; fill: var(--ink); }
+.qrate { font-size: 11.5px; fill: var(--ink-2); }
+.dot { cursor: pointer; }
+.lbl { font-size: 11px; fill: var(--ink); pointer-events: none; }
+.lbl.dim { fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.panel header label { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#ymetric { max-width: 100%; min-width: 0; }
+select { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; max-width: 260px; }
+.tip b { font-size: 13.5px; }
+.tip.sheet { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); top: auto;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: none; font-size: 14px; padding: 12px 14px; }
+.tip .k { color: var(--ink-2); }
+.side-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 760px) { .side-lists { grid-template-columns: 1fr; } }
+.side-lists h2 { font-size: 19px; }
+ul.plain { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+ul.plain li { font-size: 14px; }
+ul.plain .k { color: var(--ink-2); font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface); }
+th:focus-visible, .dot:focus-visible, tr:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+td.num, th.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--q-hot); }
+tbody tr.sel { background: color-mix(in srgb, var(--sel) 14%, transparent); }
+.role { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+/* the full table: the name stays put while the columns scroll; a heading row per role when sorted by role */
+#tbl th:first-child, #tbl tr:not(.grp) td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+#tbl tr:hover td:first-child { background: color-mix(in srgb, var(--ink) 5%, var(--surface)); }
+#tbl tr.sel td:first-child { background: color-mix(in srgb, var(--sel) 14%, var(--surface)); }
+#tbl tr.grp { cursor: default; }
+#tbl tr.grp:hover { background: none; }
+#tbl tr.grp td { padding: 12px 8px 4px; border-bottom: 2px solid var(--axis); }
+#tbl tr.grp span { position: sticky; left: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); }
+.sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; margin-top: 10px; }
+.wc { display: flex; flex-direction: column; border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px 2px; cursor: pointer; background: var(--surface); }   /* a column, so every chart in a row sits on the same line */
+.wc.on { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+.wc .h { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wc .h span, .wc .f { color: var(--ink-2); font-size: 12px; }
+.wc .f { margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wc svg { display: block; width: 100%; height: auto; margin-top: auto; }
+@media (max-width: 420px) { .sm { grid-template-columns: 1fr 1fr; gap: 8px; } }
+.flag { font-size: 12px; color: var(--warn-ink); font-weight: 600; }
+.card table td, .card table th { white-space: normal; }
+.card td.win { font-weight: 700; color: var(--good); }
+.card td.fail { color: var(--muted); }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 22px; font-size: 13.5px; color: var(--ink-2); margin: 4px 0 12px; }
+.howto b { color: var(--ink); }
+.note { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+.note p { margin: 6px 0; }
+h3.sub { font-size: 15px; margin: 18px 0 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.irtoggle { display: inline-flex; gap: 6px; align-items: center; margin: 10px 14px 0 0; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+/* the section bar */
+.wrap.head { padding-block: 28px 12px; }
+.wrap.head + .bar + .wrap { padding-block: 16px 56px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--bg); border-bottom: 1px solid var(--ring); }
+.bar-in { max-width: 1240px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
+.jump { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }   /* eight sections: the strip scrolls sideways on a phone */
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; padding: 4px 8px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.jump a:hover { color: var(--ink); }
+.jump a[aria-current="true"] { background: var(--q-hot); color: var(--ink); }
+section.panel, .side-lists { scroll-margin-top: calc(var(--barh, 44px) + 10px); }
+/* one line that says how to read a section; the rest is behind How to read this */
+.read { margin: 2px 0 6px; font-size: 14px; color: var(--ink-2); max-width: 100ch; }
+.read b { color: var(--ink); }
+details.how { margin: 0 0 10px; }
+details.how summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+details.how[open] summary { margin-bottom: 8px; }
+/* weekly cards: the key for a week with no bar */
+.gk { width: 12px; height: 5px; border-radius: 2px; display: inline-block; box-sizing: border-box; }
+.gk.out { background: var(--ink-2); }
+.gk.bye { border: 1px dotted var(--muted); }
+.gk.left { border: 1px solid var(--ink-2); }
+/* this week's read: the top of the board's own lists */
+.ans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 28px; margin-top: 14px; max-width: 900px; }
+.wrap.head > div { min-width: 0; }   /* the strip's one-line rows must not set the page's width */
+.ans > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 6px; }
+.ans h2 { font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+.ans .q { font-size: 13px; color: var(--ink-2); margin: 0; }
+.ans ol { list-style: none; margin: 4px 0; padding: 0; }
+.ans li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 2px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+.ans button { font: inherit; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; text-align: left; }
+.ans li button { font-weight: 600; min-width: 0; }
+.ans button:hover, .ans button.lnk { text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.ans button.lnk { font-size: 13px; color: var(--ink-2); }
+.ans button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ans .nm { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ans .k { color: var(--ink-2); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* a phone: the columns side by side in one row that scrolls sideways, so the strip costs one column's height and the first section stays near the top */
+@media (max-width: 640px) {
+  .ans { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 2px; }
+  .ans::-webkit-scrollbar { display: none; }
+  .ans > div { flex: 0 0 84%; scroll-snap-align: start; }
+}
+[hidden] { display: none !important; }   /* a display rule (grid, flex, inline-block) must not override the hidden attribute */
+/* the schedule ahead: an opponent chip, tinted by how much its defense allows to the position */
+.opp { display: inline-block; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--grid); }
+/* the chip's number: read out and in the hover text everywhere, printed only inside a .nums block */
+.opp small { display: inline-block; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; vertical-align: bottom; }
+.nums .opp small { display: inline; width: auto; height: auto; margin: 0 0 0 3px; overflow: visible; clip-path: none; font-size: 11px; color: var(--ink-2); vertical-align: baseline; }
+.po { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+/* Soft / Neutral / Hard for a team's playoff weeks; .un = a position where the check found no reliable link */
+.tier { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11.5px; font-weight: 700; line-height: 18px; white-space: nowrap; color: var(--ink); cursor: help; }
+.tier.soft { background: color-mix(in srgb, var(--s1) 42%, transparent); }
+.tier.hard { background: color-mix(in srgb, var(--s2) 42%, transparent); }
+.tier.neutral { font-weight: 400; color: var(--ink-2); background: color-mix(in srgb, var(--muted) 16%, transparent); }
+.tier.un { font-weight: 400; color: var(--ink-2); line-height: 16px; border: 1px dashed var(--muted); }
+/* the check's word beside the heading */
+.vtag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-family: var(--body); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: 0; text-transform: none; vertical-align: 2px; white-space: nowrap; color: var(--ink); border: 1px solid var(--ink-2); cursor: help; }
+.vtag.small { color: var(--ink-2); border-color: var(--muted); }
+.vtag.unproven, .vtag.wrong, .vtag.none { color: var(--ink-2); border: 1px dashed var(--muted); }
+.po-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 28px; margin-top: 8px; max-width: 760px; }
+.po-ends > div { min-width: 0; }
+.po-ends h4 { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.po-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.po-list li { break-inside: avoid; display: grid; grid-template-columns: 1.8em 2.6em minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 3px 4px; border-bottom: 1px solid var(--grid); }
+.po-list li.on { background: color-mix(in srgb, var(--sel) 12%, transparent); }
+.po-list .rk { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.po-list .tm { font-weight: 700; }
+.po-list .gs { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.po-list .av { display: none; text-align: right; font-variant-numeric: tabular-nums; }
+.nums .po-list .av { display: block; }
+#po-mid summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 10px 0 4px; }
+#po-mid-list { columns: 3 240px; column-gap: 28px; }
+#po-nums-l { white-space: nowrap; margin-left: 8px; }
+</style>
+
+<div class="wrap head">
+  <div>
+    <div class="eyebrow" id="asof"></div>
+    <h1>Backup RB Stash Board</h1>
+    <p class="lede">Backups ranked by the one measure that held up in testing: <b>how much of the non-starter work he gets</b>.</p>
+    <div class="ans" id="ans"></div>
+    <label class="irtoggle"><input type="checkbox" id="showir" checked> Show players on injured reserve</label>
+    <label class="irtoggle"><input type="checkbox" id="showst"> Show starters (their own chart under the 2x2)</label>
+  </div>
+</div>
+<nav class="bar" aria-label="Board sections"><div class="bar-in">
+  <div class="jump">
+    <a href="#sec-chart">Chart</a><a href="#pass-sec" data-src="routes">Passing</a><a href="#sec-rank">Ranking</a><a href="#sec-weekly">Weekly</a><a href="#sec-teams">Teams</a><a href="#po-sec">Schedule</a><a href="#sec-table">Table</a><a href="#sec-method">Method</a>
+  </div>
+</div></nav>
+<div class="wrap">
+
+  <section class="panel" id="sec-chart" aria-labelledby="q-h">
+    <header><h2 id="q-h">Next man up × production</h2>
+      <label class="q">Vertical axis <select id="ymetric">
+        <option value="fpoe_nt">Fantasy pts over expected per touch, no TDs (this season)</option>
+        <option value="fpoe">Fantasy pts over expected per touch, with TDs (this season)</option>
+        <option value="fpoe_career_nt">Fantasy pts over expected per touch, no TDs (career)</option>
+        <option value="tps">Targets per offensive snap (this season)</option>
+        <option value="tshare">Target share (this season)</option>
+        <option value="tprr" data-src="routes">Targets per route run (this season)</option>
+      </select></label>
+      <label class="q">Team <select id="qteam"><option value="">All teams</option></select></label></header>
+    <div id="quad"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--s5)"></i>Clear #2</span>
+      <span><i class="sw" style="background:var(--s4)"></i>Splitting the backup role</span>
+      <span>Dot size = value of the touches he gets now · † did not play last game</span>
+    </div>
+    <p class="note" id="ynote"></p>
+    <div id="stwrap" hidden><h3 class="sub">Starters</h3><div class="q" id="stq"></div><div id="stquad"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--s3)"></i>Team's starter</span><span>Dot size = value of the touches he gets per full game</span></div></div>
+  </section>
+
+  <section class="panel" id="pass-sec" aria-labelledby="p-h" data-src="routes">
+    <header><h2 id="p-h">Passing-game role</h2>
+      <label class="q">Team <select id="pteam"><option value="">All teams</option></select></label></header>
+    <p class="read"><b>Across:</b> how often he runs a route. <b>Up:</b> how often the ball goes to him when he does. Top left = few routes, but targeted on them.</p>
+    <details class="how"><summary>How to read this</summary><div class="q">Every back on the board, starters included. <b>Across: how often he is out in a pass route</b> (his routes ÷ his team's dropbacks in the games he played). <b>Up: how often the ball goes to him when he is</b> (targets ÷ routes). Top left is the corner to look at for a backup: few routes, but targeted when he runs them, so his receiving work should grow if his snaps do. Lines = the average of every back with enough routes; the team and injured-reserve filters don't move them. This describes roles; it has not been tested as a predictor.</div></details>
+    <div id="pass"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--s3)"></i>Starter</span>
+      <span><i class="sw" style="background:var(--s5)"></i>Clear #2</span>
+      <span><i class="sw" style="background:var(--s4)"></i>Other backs</span>
+      <span>Dot size = targets per game · hollow = a fifth or more of his routes are filled in from snaps</span>
+    </div>
+    <p class="note" id="pnote"></p>
+  </section>
+
+  <section class="panel" id="sec-rank" aria-labelledby="m-h">
+    <header><h2 id="m-h">Next man up</h2><span class="q">Who produces if the starter goes down?</span></header>
+    <p class="read"><b>How far right:</b> his share of the running-back work that does not go to the starter. <span id="rk-read"></span> <b>Dot size:</b> how much he plays now.</p>
+    <details class="how"><summary>How to read this</summary><div class="howto">
+      <div><b>The bar position: is he the clear next man up?</b> His share of all running-back carries and targets that do <i>not</i> go to the starter. At 100% he is the only backup getting touches. Under 60% he splits the backup role, and a starter injury more often creates a committee than hands him the job.</div>
+      <div><b>Dot size: how much he plays now.</b> The value of the touches he gets in games the starter plays (expected half-PPR points per game, from where on the field his carries and targets happen, not from what he gained). A big dot means real work already; a small dot at 100% means the only backup on a team that feeds its starter.</div>
+      <div><b>What history says.</b> When the starter later missed a game, clear #2s scored 12+ half-PPR points per game (RB2 level) <span id="zr-c"></span>. Backups splitting the role did so <span id="zr-s"></span>. This is the whole edge; nothing else tested added to it.</div>
+      <div><b>What it can't tell you.</b> Whether or when the starter misses time, or whether the team signs someone. Starters with lighter workloads lost full games more often in 2022–25; the starter's touches per game are in the table.</div>
+    </div></details>
+    <div id="matrix"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--s5)"></i>Clear #2 (60%+)</span>
+      <span><i class="sw" style="background:var(--s4)"></i>Splitting the backup role</span>
+      <span>Dot size = value of the touches he gets now</span>
+      <span>† did not play his team's last game · (IR) moved to injured reserve after Week <span class="thru"></span></span>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-weekly" aria-labelledby="sl-h">
+    <header><h2 id="sl-h">RB share by week</h2>
+      <label class="q">Show <select id="trshow">
+        <option value="up">Rising share (starter healthy)</option>
+        <option value="clear">Clear #2s</option>
+        <option value="down">Falling share (starter healthy)</option>
+        <option value="all">All backs</option>
+      </select></label></header>
+    <p class="read"><b>One bar a game:</b> his share of the team's running-back work. <b>Gold</b> = the starter missed that game, so the job was open. Dashed = his share with the starter playing.</p>
+    <details class="how"><summary>How to read this</summary><div class="q">Each bar is one game: his share of the team's RB expected points. <b>Gold bars = the starter missed that game</b>, so the job was open; those games don't count toward rising/falling. Rising/falling is the straight-line trend across games the starter played (needs 3). Dashed line = his share with the starter playing. A week with no bar has a mark on the baseline: solid = the team played and he didn't (out), dotted = the team's bye, outlined = he left early (under half his usual snaps and listed hurt for the next game; not counted). The word is printed once per run of weeks where it fits. Snap share (in the table and tooltips, games the starter played) is context for his passing-down role only: a snap-share trend failed the 2022–25 test, so it never sets rising or falling. Tap a card for points by game.</div></details>
+    <div id="slope" class="sm"></div>
+    <div class="legend">
+      <span><i class="sq" style="background:var(--bar)"></i>Starter played</span>
+      <span><i class="sq" style="background:var(--s6)"></i>Starter missed (job open)</span>
+      <span><i class="gk out"></i>Out</span><span><i class="gk bye"></i>Bye</span><span><i class="gk left"></i>Left early</span>
+      <span id="trn"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="sec-teams" aria-labelledby="s-h">
+    <header><h2 id="s-h">Who gets the work</h2>
+      <label class="q">Team <select id="team"></select></label></header>
+    <div class="q" id="stack-q"></div>
+    <div id="stack"></div>
+    <div class="legend" id="stack-legend"></div>
+  </section>
+
+  <div class="side-lists" id="sec-status">
+    <section class="panel"><h2>Starter missed Week <span class="wk"></span></h2>
+      <div class="q">The starter did not play a full game last week, so these backs may already have the job. They sit outside the matrix, as they did in the 2022–25 test. Check the starter's status before acting.</div>
+      <ul class="plain" id="leadout"></ul></section>
+    <section class="panel"><h2>Committee, not a backup</h2>
+      <div class="q">In recent games with the starter playing, earned at least 85% of the starter's expected points. These backs already share the job.</div>
+      <ul class="plain" id="committee"></ul></section>
+    <section class="panel"><h2>Injured starters</h2>
+      <div class="q">Earned at least as much per full game as the current starter before getting hurt. They return to a role, not a stash.</div>
+      <ul class="plain" id="notbackup"></ul></section>
+    <section class="panel"><h2>Backups on injured reserve</h2>
+      <div class="q">Not placed until they return.</div>
+      <ul class="plain" id="irlist"></ul></section>
+  </div>
+
+  <section class="panel" id="po-sec" aria-labelledby="po-h">
+    <header><h2 id="po-h">The schedule ahead <span class="vtag" id="po-v"></span></h2><span class="q">Every team, starters included</span></header>
+    <div class="q"><span id="po-q"></span> <label id="po-nums-l"><input type="checkbox" id="po-nums"> Show numbers</label></div>
+    <div class="po-ends" id="po-ends"></div>
+    <details id="po-mid"><summary id="po-mid-s"></summary><ol class="po-list" id="po-mid-list"></ol></details>
+    <div class="legend" id="po-leg"></div>
+    <p class="note" id="po-note" hidden></p>
+  </section>
+
+  <section class="panel" id="sec-table" aria-labelledby="t-h">
+    <header><h2 id="t-h">Full universe</h2><span class="q" id="t-q"></span></header>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel card" id="sec-tested" aria-labelledby="c-h">
+    <header><h2 id="c-h">What was tested</h2><span class="q">Rules written down before testing. Chosen on 2022–24, checked once on 2025.</span></header>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Measure</th><th>Question it answers</th><th class="num">Steady week to week? (r)</th><th class="num">2022–24: predicts pts when starter sat (ρ, wk5 / wk8)</th><th class="num">2025 check (ρ)</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Share of non-starter RB work</td><td>Is he next in line?</td><td class="num win">0.83</td><td class="num win">+0.32 / +0.51</td><td class="num win">+0.40</td><td class="win">Used: the ranking</td></tr>
+        <tr><td>Value of the touches he gets now</td><td>Does he already play?</td><td class="num">0.58</td><td class="num">+0.44 / +0.32</td><td class="num">+0.09</td><td>Used: dot size (weaker in 2025)</td></tr>
+        <tr><td>Share of high-leverage RB touches (3rd down, inside the 10, late close games)</td><td>Does the coach trust him when it matters?</td><td class="num">0.49</td><td class="num">+0.36 / +0.21</td><td class="num fail">−0.02</td><td class="fail">Mostly repeats the ranking (overlap 0.58); nothing in 2025</td></tr>
+        <tr><td>Share of his touches in close games</td><td>Real work or garbage time?</td><td class="num">0.37</td><td class="num fail">+0.15 / −0.08</td><td class="num">+0.12</td><td class="fail">Failed</td></tr>
+        <tr><td>Snap-share trend, last 3 vs. earlier</td><td>Is his role growing?</td><td class="num">n/a</td><td class="num fail">−0.03 / −0.10</td><td class="num">−0.02</td><td class="fail">Failed (shown as context only)</td></tr>
+        <tr><td>Draft pick</td><td>Did the NFL invest in him?</td><td class="num">fixed</td><td class="num">+0.28 / +0.28</td><td class="num fail">−0.06</td><td class="fail">Removed: no value in 2025</td></tr>
+        <tr><td>Team RB touches inside the 10 per game</td><td>Is the job worth more on this offense?</td><td class="num">0.15</td><td class="num fail">+0.09 / −0.07</td><td class="num">+0.17</td><td class="fail">Failed</td></tr>
+        <tr><td>Career fantasy points over expected per touch (all NFL touches since 2012, vs. an average back on the same touches)</td><td>Once he gets volume, does he score more per touch?</td><td class="num fail">0.16</td><td class="num fail">+0.16 / 0.00 (pts per touch)</td><td class="num">+0.41 (n=14)</td><td class="fail">Failed: a back's career halves barely agree, so the number is mostly luck</td></tr>
+        <tr><td>Same, without touchdowns (yards and catches over expected per touch), career and this season</td><td>Is he better per touch once you remove TD luck?</td><td class="num fail">0.21 / 0.18</td><td class="num fail">+0.10 / −0.09 and +0.11 / +0.11</td><td class="num">not run</td><td class="fail">Failed: removing TDs barely helped</td></tr>
+        <tr><td>Targets per pass-play snap (free play-level data, 2022–25 only)</td><td>Does he earn targets when he is on the field for pass plays?</td><td class="num win">0.51</td><td class="num win">+0.21 / +0.37</td><td class="num fail">−0.30 (n=16)</td><td class="fail">Strong in 2022–24 (clear #2s with more targets: 55% hit vs. 9%), failed the 2025 check; unconfirmed. No free 2026 data either.</td></tr>
+        <tr><td>Efficiency on his carries (success rate, explosive runs, vs. starter)</td><td>Is he good on limited touches?</td><td class="num fail">≈0</td><td class="num fail">inconsistent</td><td class="num">n/a</td><td class="fail">Noise at backup sample sizes (earlier test)</td></tr>
+      </tbody></table></div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>Starter risk: does it predict the starter missing 2+ full games later?</th><th class="num">AUC 2022–24 (wk5 / wk8)</th><th class="num">AUC 2025</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Starter age</td><td class="num fail">0.43 / 0.43</td><td class="num">0.57 / 0.49</td><td class="fail">Failed</td></tr>
+        <tr><td>Weeks on the injury report so far</td><td class="num fail">0.56 / 0.50</td><td class="num">0.56 / 0.61</td><td class="fail">Below the 0.58 bar in training</td></tr>
+        <tr><td>Starter touches per full game</td><td class="num">0.39 / 0.29</td><td class="num">0.27 / 0.28</td><td>Opposite of expected, both periods: starters with <b>lighter</b> workloads lost full games more often. Not pre-registered, so shown as a table column only.</td></tr>
+      </tbody></table></div>
+    <div class="note">
+      <p>AUC 0.5 = no better than a coin flip. Samples are small: 62 backups whose starter later sat in 2022–24 and 20 in 2025, so every number here is coarse. The 2025 correlations for the ranking have wide intervals (−0.07 to +0.71); its direction held, and the clear-#2 vs. splitting gap held (62% vs. 25%).</p>
+      <p><b>Scoring per touch.</b> No measure tested here predicted how many points a backup scores <i>per touch</i> once he gets the job, including next-man-up share itself (ρ ≈ 0 for points per touch). Next man up predicts points per game because it predicts volume. With public data, per-touch scoring for backups looks mostly like touchdown luck and touch mix, not a measurable skill.</p>
+      <p><b>Revisions.</b> Earlier versions misclassified some players (injured starters and committee backs counted as backups) and used draft pick as a second axis. Both were removed after audit and testing.</p>
+    </div>
+  </section>
+
+  <section class="panel note" id="sec-method" aria-labelledby="n-h">
+    <h2 id="n-h">Method</h2>
+    <p><b>Who counts as a backup.</b> A full game means 25%+ of the team's offensive snaps. The <b>starter</b> is the healthy back with the most expected points per full game this season, among backs who played a full game in the team's last 3. Separated out, not ranked: <b>committee</b> backs (85%+ of the starter's expected points in recent games together), <b>injured starters</b>, players on <b>injured reserve</b>, and players who left the team. Floor: 15+ carries or 10+ targets. Fullbacks excluded.</p>
+    <p><b>Expected points</b> value each carry or target at this season's league-average half-PPR points for its type and field zone (carry outside the 10, 6–10, 1–5; target outside or inside the 10). It measures the work, not what he did with it. <span id="means"></span></p>
+    <p><b>Outcome used in testing.</b> The backup's half-PPR points per game in later regular-season games where the starter did not play a full game (injury, benching or departure) and the backup played. 12 pts/G is about RB20 level. The 60% line was set before testing.</p>
+    <p><b>Data.</b> nflverse play-by-play, snap counts, weekly rosters and injury reports, through the week shown at the top. <span id="injnote"></span> The code passed 18 known-answer tests and four rounds of independent review, and a separate audit checked every team week by week in the original 2026 build.</p>
+    <p><b>Passing-game role.</b> Target share = his targets ÷ his team's targets in the games he played. <span data-src="routes">Route rate = his routes ÷ his team's dropbacks in those games; targets per route = his targets ÷ his routes. Routes are HeatRadar's weekly counts. HeatRadar leaves out some games, mostly ones with no target: a game it doesn't list gets his snaps × his own routes per snap in the games it does list, at most the team's dropbacks. Its early-season rows that split a multi-week total evenly are used as a sum when their targets add up to nflverse's. Both numbers are blank under <span id="m-minr"></span> routes or with more than half of them filled in. Neither has been tested as a predictor.</span></p>
+    <p><b>Schedule ahead.</b> <span id="m-sched"></span></p>
+    <p>Sources: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse-data</a> via nflreadpy<span data-src="routes">; weekly routes from <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a>, used with permission on this private, non-commercial board. Please don't republish them</span>.</p>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const DATA = __DATA__;
+const ALL = DATA.players;
+if (!DATA.route_source) document.querySelectorAll('[data-src="routes"]').forEach(e => e.remove());   // no route pull: no route chart, option, columns or credit
+else document.getElementById("m-minr").textContent = DATA.route_rules.min;
+if (DATA.tprr_avg == null) document.querySelector('#ymetric option[value="tprr"]')?.remove();   // nobody has enough routes yet: no such axis
+const byId = new Map(ALL.map(p => [p.id, p]));
+/* ---------------- the schedule ahead ---------------- */
+// DATA.sched[team] = {games: [{week, opp, home, playoff}], WR|TE|RB: {over: [one per game], avg, rank, tier}} (wr.sched_ahead)
+const SCH = DATA.sched || {}, SR = DATA.sched_rules || {weeks: [], min_games: 0, tier_share: 0}, pc0 = v => d3.format("+.0%")(Math.round(v * 100) / 100 || 0);   // whole percents; a value that rounds to nothing prints +0%, never -0%
+const SCHED_WORD = {WR: "receivers", TE: "tight ends", RB: "running backs"}, capWord = w => w[0].toUpperCase() + w.slice(1);
+const PO_W = [...new Set(Object.values(SCH).flatMap(t => t.games.filter(g => g.playoff).map(g => g.week)))].sort((a, b) => a - b);   // the playoff weeks still ahead
+const PO_T = PO_W.length > 1 ? `Wk ${PO_W[0]}–${PO_W.at(-1)}` : PO_W.length ? `Wk ${PO_W[0]}` : "Playoff weeks", HAS_SCHED = PO_W.length > 0;
+const SCHED_FULL = 0.25;   // the tint is at full strength from 25% over or under
+const TIER_SHARE = d3.format(".0%")(SR.tier_share || 0);   // the share of ranked teams at each end (wr.SCHED tier_share)
+// the one-time check's word for a position (wr.sched_verdict): [the tag, what the check found]. Color is drawn only where it held.
+const SCT = DATA.sched_test || {}, verdict = pos => (SCT[pos] || {}).verdict || null, proven = pos => verdict(pos) === "holds" || verdict(pos) === "small";
+const VERDICT = {holds: ["holds up", "softer schedules went with more scoring in weeks 15–17, and the softest third of schedules outscored the hardest third"],
+  small: ["small effect", "softer schedules went with more scoring in weeks 15–17, but the softest third of schedules did not clearly outscore the hardest third"],
+  unproven: ["unproven", "no reliable link between this number and scoring in weeks 15–17, so it is drawn without color: a tiebreaker at most"],
+  wrong: ["ran the wrong way", "softer schedules went with less scoring in weeks 15–17, so it is drawn without color"]};
+const verdictTag = pos => (VERDICT[verdict(pos)] || ["not checked"])[0];
+const verdictWhy = pos => VERDICT[verdict(pos)] ? `Checked once on ${SCT.seasons}: ${VERDICT[verdict(pos)][1]}.` : "Not checked against past seasons, so it is drawn without color: a description of the schedule, not a forecast.";
+const tint = (v, pos) => v == null || !proven(pos) ? "" : `background:color-mix(in srgb, var(${v >= 0 ? "--s1" : "--s2"}) ${Math.round(Math.min(Math.abs(v) / SCHED_FULL, 1) * 42)}%, transparent)`;
+const oppTitle = (g, v, pos) => `Week ${g.week} ${g.home ? "vs" : "at"} ${g.opp}: ` + (v == null ? `no number yet (under ${SR.min_games} games)` : `${SCHED_WORD[pos]} have scored ${pc0(v)} against their usual when facing this defense`);
+// an opponent chip, tinted by its defense's number; the number is in the hover text and is printed only inside a .nums block
+const oppChip = (g, v, pos) => `<span class="opp" style="${tint(v, pos)}" title="${oppTitle(g, v, pos)}">${g.home ? "" : "@"}${g.opp}${v == null ? "" : `<small> ${pc0(v)}</small>`}</span>`;
+const schedFor = (team, pos) => (SCH[team] || {})[pos] || null;
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const schedRanked = pos => Object.values(SCH).filter(t => t[pos] && t[pos].rank != null).length;
+const TIER = {soft: "Soft", neutral: "Neutral", hard: "Hard"};
+// Soft / Neutral / Hard for a team's playoff weeks (wr.sched_ahead: the softest and the hardest TIER_SHARE of ranked teams); gray where the check did not hold
+function tierTag(s, pos) {
+  if (!s || !TIER[s.tier]) return "";
+  return `<span class="tier ${proven(pos) ? s.tier : "un"}" title="${ord(s.rank)} softest of ${schedRanked(pos)} for ${SCHED_WORD[pos]}: these opponents average ${pc0(s.avg)} against the usual. ${verdictWhy(pos)}">${TIER[s.tier]}</span>`;
+}
+// a team's games ahead as chips. which: "po" = the playoff weeks, "pre" = the games before them, "all"; wk: label each with its week
+function schedChips(team, pos, which, wk) {
+  const s = schedFor(team, pos); if (!s) return "";
+  return SCH[team].games.map((g, i) => which === "all" || (which === "po") === !!g.playoff ? (wk ? `<span class="k">W${g.week}</span> ` : "") + oppChip(g, s.over[i], pos) : "").filter(Boolean).join(" ");
+}
+function poCell(team, pos) {   // a table cell: the playoff-week opponents and their tier
+  const c = schedChips(team, pos, "po"); return c ? `<span class="po">${c}</span>${tierTag(schedFor(team, pos), pos)}` : "";
+}
+function schedLine(team, pos) {   // one line for a player's summary: the playoff-week opponents, their tier and the rank (1 = softest)
+  const c = schedChips(team, pos, "po"), s = schedFor(team, pos); if (!c) return "";
+  return `<span class="k">${PO_T}:</span> ${c}` + (TIER[s.tier] ? ` · ${tierTag(s, pos)} <span class="k" title="1 = the softest of ${schedRanked(pos)} teams">(${ord(s.rank)} of ${schedRanked(pos)}${proven(pos) ? "" : `, ${verdictTag(pos)}`})</span>` : "");
+}
+function schedTest(pos) {   // the fixed result of the one-time check on past seasons (wr.SCHED_TEST); the verdict and each range come from their own numbers
+  const T = DATA.sched_test, r = T && T[pos], w = SCHED_WORD[pos];
+  if (!r) return "Not checked against past seasons: a description of the schedule, not a forecast.";
+  const tenth = v => d3.format("+.1%")(Math.round(v * 100) / 1000 || 0);   // what a +10% schedule number went with
+  const found = r.lo > 0 ? `it held for ${w}` : r.hi < 0 ? `it ran the wrong way for ${w}` : `no reliable link for ${w}`;
+  return `Checked once on ${T.seasons}, with numbers through week ${T.cutoff}: ${found} ("${verdictTag(pos)}"). Each +10% of schedule number went with ${tenth(r.slope)} in weeks 15–17 against a team's own earlier scoring (95% range ${tenth(r.lo)} to ${tenth(r.hi)}). ` +
+    `The softest third of schedules minus the hardest third: ${pc0(r.gap)} (95% range ${pc0(r.gap_lo)} to ${pc0(r.gap_hi)}).` + (r.lo > 0 ? "" : " A tiebreaker at most.");
+}
+const SCHED_ABOUT = `A defense's number at a position: the half-PPR points that position scored against it ÷ what the same offenses averaged at that position in their other games, minus 1 (whole position groups, from ${SR.min_games} games; +10% = a tenth more than usual). A team's ${PO_T} schedule = the average of those opponents' numbers. Soft = the softest ${TIER_SHARE} of teams by that average, Hard = the hardest ${TIER_SHARE}, Neutral = the rest. An opponent's color is its own number: blue = allows more than usual, orange = less, full strength from ${SCHED_FULL * 100}%. The tag by the heading reads the check on past seasons: "holds up" = softer schedules scored more and the softest third outscored the hardest third; "small effect" = they scored more, but the thirds did not clearly differ; "unproven" = no reliable link, so that position is drawn without color. It doesn't know who is hurt on either side.`;
+function drawSchedList(pos, onTeam) {   // the softest and the hardest playoff-week schedules, the teams between them folded
+  const el = id => document.getElementById(id); if (!el("po-sec")) return;
+  const T = Object.entries(SCH).map(([team, t]) => ({team, games: t.games, s: t[pos]})).filter(t => t.s && t.games.some(g => g.playoff))
+    .sort((a, b) => (a.s.rank ?? 99) - (b.s.rank ?? 99) || d3.ascending(a.team, b.team));
+  ["po-ends", "po-mid", "po-leg", "po-nums-l", "po-v"].forEach(id => el(id).hidden = !T.length);
+  if (!T.length) {   // say so rather than drop the section
+    el("po-q").textContent = SR.weeks.length && DATA.through_week >= SR.weeks.at(-1) ? "The playoff weeks have been played." : "No schedule data in this build.";
+    el("po-ends").innerHTML = el("po-mid-list").innerHTML = ""; el("po-note").hidden = true; return; }
+  const row = t => `<li class="${onTeam === t.team ? "on" : ""}"><span class="rk">${t.s.rank ?? ""}</span><span class="tm">${t.team}</span><span class="gs">${schedChips(t.team, pos, "po")}</span><b class="av">${t.s.avg == null ? "" : pc0(t.s.avg)}</b></li>`;
+  const soft = T.filter(t => t.s.tier === "soft"), hard = T.filter(t => t.s.tier === "hard").reverse(), mid = T.filter(t => t.s.tier === "neutral"), none = T.filter(t => !TIER[t.s.tier]);   // the hardest first in its own list; none = no number, so no rank
+  const ends = soft.length + hard.length > 0;
+  el("po-v").textContent = `${capWord(SCHED_WORD[pos])}: ${verdictTag(pos)}`; el("po-v").title = verdictWhy(pos); el("po-v").className = `vtag ${verdict(pos) || "none"}`;
+  el("po-q").textContent = ends ? `${PO_T} opponents for ${SCHED_WORD[pos]}: the ${soft.length} softest and ${hard.length} hardest schedules of ${schedRanked(pos)}.` : mid.length ? `${PO_T} opponents for ${SCHED_WORD[pos]}, softest first.` : `${PO_T} opponents for ${SCHED_WORD[pos]}: no numbers yet.`;
+  el("po-ends").hidden = !ends;
+  el("po-ends").innerHTML = ends ? [["Softest", soft], ["Hardest", hard]].map(([h, L]) => `<div><h4>${h} ${L.length}</h4><ol class="po-list">${L.map(row).join("")}</ol></div>`).join("") : "";
+  el("po-mid-s").textContent = ends ? `The ${mid.length} in between` : `All ${mid.length} teams`;
+  el("po-mid-list").innerHTML = mid.map(row).join("");
+  const det = el("po-mid"), inMid = mid.some(t => t.team === onTeam);
+  det.hidden = !mid.length;
+  if (!ends) det.open = true;                                                             // nothing at the ends: the list is the section
+  else if (inMid && !det.open) { det.open = true; det.dataset.auto = "1"; }               // the picked team is in the fold: open it
+  else if (!inMid && det.dataset.auto) { det.open = false; delete det.dataset.auto; }     // and close it again if this opened it
+  const sq = c => `<i class="sq" style="background:color-mix(in srgb, var(${c}) 42%, transparent)"></i>`;
+  el("po-leg").innerHTML = proven(pos) ? `<span>${sq("--s1")}Opponent allows more than usual (softer)</span><span>${sq("--s2")}Allows less (harder)</span><span>Stronger color = further from usual</span>`
+    : `<span>${capWord(SCHED_WORD[pos])}: ${verdictWhy(pos)}</span>`;
+  const miss = (DATA.sched_missing || []).length;
+  const notes = [none.length ? `Not ranked: ${none.map(t => t.team).join(", ")}. An opponent's defense has no number yet (under ${SR.min_games} games).` : "",
+    miss ? `${miss} team-game${miss === 1 ? " had no weekly stats yet and is" : "s had no weekly stats yet and are"} left out.` : ""].filter(Boolean);
+  el("po-note").hidden = !notes.length;
+  el("po-note").textContent = notes.join(" ");
+}
+{  // "Show numbers": each opponent's number and the average, in the lists
+  const box = document.getElementById("po-nums"), sync = () => document.getElementById("po-sec").classList.toggle("nums", box.checked);
+  if (box) { box.addEventListener("change", sync); addEventListener("pageshow", sync); sync(); }   // a reload can bring the box back ticked without a change event
+  const sum = document.getElementById("po-mid-s");
+  if (sum) sum.addEventListener("click", () => { delete document.getElementById("po-mid").dataset.auto; });   // once the reader toggles the fold, it is his
+}
+ALL.forEach(p => { const s = schedFor(p.team, "RB"); p.po_soft = s && s.rank != null ? schedRanked("RB") - s.rank : null; });   // higher = softer
+document.getElementById("m-sched").textContent = SCHED_ABOUT + " " + schedTest("RB");
+const drawSched = () => drawSchedList("RB", selected ? byId.get(selected).team : null);   // the selected back's team is marked in the list
+const isIR = p => p.status === "Reserve/IR";   // his current status (Sleeper, else the roster) (role "ir" can be stale after a return)
+let P = ALL;                            // the "Show players on injured reserve" box swaps in ALL without IR
+let selected = null;
+const fmt1 = d3.format(".1f"), pct = d3.format(".0%");
+const QNAME = {clear: "Clear #2", split: "Splitting role"};
+const fshare = v => { const r = Math.round(v * 100); return (v < 0.6 && r >= 60) || (v >= 0.6 && r < 60) ? (v * 100).toFixed(1) + "%" : r + "%"; };
+const zr = k => `${pct(DATA.hist[k].train.hit)} of the time in 2022–24 (n=${DATA.hist[k].train.n}) and ${pct(DATA.hist[k].holdout.hit)} in the 2025 check (n=${DATA.hist[k].holdout.n})`;
+document.getElementById("zr-c").textContent = zr("clear");
+document.getElementById("zr-s").textContent = zr("split");
+
+document.getElementById("asof").textContent =
+  `${DATA.season} · through Week ${DATA.through_week} · half-PPR`;
+document.querySelectorAll(".thru").forEach(e => e.textContent = DATA.through_week);
+document.getElementById("means").textContent = DATA.season + " values: " + Object.entries(DATA.means)
+  .map(([k, v]) => `${k.replace("carry_", "carry ").replace("target_", "target ").replace("out10", "outside 10").replace("in10", "inside 10").replace("1_5", "1–5").replace("6_10", "6–10")} ${v.toFixed(2)}`).join(", ") + ".";
+document.getElementById("injnote").textContent = DATA.status_source === "sleeper"
+  ? `Injury and roster tags are Sleeper's public player list, checked ${new Date(DATA.status_at * 1000).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}.` + (DATA.status_fallback && DATA.status_fallback.length ? ` Not on Sleeper's list, so tagged from the weekly roster and injury report: ${DATA.status_fallback.join(", ")}.` : "")
+  : `Sleeper's list could not be reached, so injury tags show each player's latest game designation from Weeks ${DATA.through_week - 1}–${DATA.inj_week}; Week ${DATA.inj_week} designations were mostly unpublished at build time, so check current status before acting.`;
+
+const tip = document.getElementById("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  if (innerWidth < 640 || ev.pointerType === "touch") {   // phone: dock as a panel along the bottom edge
+    tip.classList.add("sheet"); tip.style.left = ""; tip.style.top = ""; return;
+  }
+  tip.classList.remove("sheet");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  x = Math.max(8, Math.min(x, innerWidth - w - 8)); y = Math.max(8, Math.min(y, innerHeight - h - 8));
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+// on touch screens there is no mouse-leave: tap anywhere else to close the panel
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".dot, g.sl, .wc, #stack rect, .tip")) hideTip(); });
+// a tap does not always fire a hover event on phones: open the same info box on tap/click
+document.addEventListener("click", e => {
+  const g = e.target.closest(".dot, g.sl"); if (!g) return;
+  const f = d3.select(g).on("mousemove"); if (f) f.call(g, e, d3.select(g).datum());
+});
+let lastPointer = "mouse";
+addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; }, true);
+// on touch, ignore the synthetic "mouse left" that follows a tap; tapping elsewhere closes the box
+function hideTip(e) { if (e && e.type === "mouseleave" && lastPointer === "touch") return; tip.hidden = true; }
+function pickLabel(p) { return p.udfa ? "Undrafted" : `Pick ${p.pick} (Rd ${p.rnd})`; }
+function tipHtml(p) {
+  const lines = [
+    `<b>${p.name}</b> <span class="k">${p.team} · behind ${p.lead}</span>`,
+    `<span class="k">Share of non-starter RB work</span> ${fshare(p.x)}`,
+    `<span class="k">Draft</span> ${pickLabel(p)}`,
+    `<span class="k">Earns now</span> ${p.earned == null ? "n/a" : fmt1(p.earned) + " exp pts/G"} <span class="k">(${p.co_games} games with starter)</span>`,
+    `<span class="k">Carries / targets</span> ${p.carries} / ${p.targets}`,
+  ];
+  if (p.lead_out_games) lines.push(`<span class="k">Starter missed</span> ${p.lead_out_games} game(s); he scored ${fmt1(p.lead_out_pts)} pts/G`);
+  if (p.quad) { const h = DATA.hist[p.quad]; lines.push(`<span class="k">History for ${QNAME[p.quad].toLowerCase()}s</span> ${pct(h.train.hit)} (2022–24), ${pct(h.holdout.hit)} (2025) reached 12+ pts/G when the starter sat`); }
+  if (schedLine(p.team, "RB")) lines.push(schedLine(p.team, "RB"));
+  if (schedChips(p.team, "RB", "pre", true)) lines.push(`<span class="k">Before then:</span> ${schedChips(p.team, "RB", "pre", true)}`);
+  const f = flags(p); if (f) lines.push(`<span class="flag">${f}</span>`);
+  return lines.join("<br>");
+}
+function flags(p) {
+  const f = [];
+  if (!p.played_last) f.push("Missed last game");
+  if (p.inj) f.push(p.inj);
+  if (p.status) f.push(p.status);
+  if (p.lead_inj) f.push(`Starter ${p.lead_inj}`);
+  if (p.lead_status) f.push(`Starter: ${p.lead_status}`);
+  return f.join(" · ");
+}
+
+/* ---------------- 2x2: share x targets per snap ---------------- */
+const YM = {
+  fpoe_nt: {label: "Fantasy pts over expected per touch, no TDs ↑", div: 0, f: d3.format("+.2f"), up: "Produces above average", down: "Produces below average",
+    note: "Above 0: gains more yards and catches per touch than an average back would on the same carries and targets this season (touchdowns removed). Backs with 20+ touches this season.", min: 20, n: "opps26"},
+  fpoe: {label: "Fantasy pts over expected per touch, with TDs ↑", div: 0, f: d3.format("+.2f"), up: "Produces above average", down: "Produces below average",
+    note: "Above 0: scores more half-PPR points per touch than an average back would on the same touches this season, touchdowns included. Touchdowns make this the noisiest view. Backs with 20+ touches this season.", min: 20, n: "opps26"},
+  fpoe_career_nt: {label: "Career fantasy pts over expected per touch, no TDs ↑", div: 0, f: d3.format("+.2f"), up: "Produces above average", down: "Produces below average",
+    note: "Same as the no-TD view, pooled over every NFL touch since 2012. Backs with 50+ career touches.", min: 50, n: "opps_career"},
+  tps: {label: "Targets per offensive snap ↑", div: null, avg: "tps_avg", f: d3.format(".2f"), up: "Gets more targets than average", down: "Gets fewer targets than average",
+    note: "Horizontal line: league RB average this season. Backups who draw targets when on the field hold value even in a split backfield."},
+  tshare: {label: "Target share ↑", div: null, avg: "tshare_avg", f: d3.format(".1%"), up: "Bigger share of the team's targets", down: "Smaller share of the team's targets",
+    note: "His targets ÷ his team's targets in the games he played. Horizontal line: the middle back on this board, starters included. Exact, from play-by-play."},
+  tprr: {label: "Targets per route run ↑", div: null, avg: "tprr_avg", f: d3.format(".2f"), up: "Targeted when out in a route", down: "Rarely targeted on his routes",
+    note: `His targets ÷ his routes (HeatRadar, with games it doesn't list filled in from his snaps; see Passing-game role below). Horizontal line: the average of the backs with enough routes. Blank under ${DATA.route_rules.min} routes or with more than half filled in.`},
+};
+const ysel = document.getElementById("ymetric");
+ysel.addEventListener("change", () => { drawQuad(); if (selected) { const s = selected; selected = null; select(s); } });
+// team filter for the 2x2 only; the scales stay set from everyone, so a dot keeps its place
+const qteam = document.getElementById("qteam");
+[...new Set([...ALL.filter(p => p.quad), ...(DATA.starters || [])].map(p => p.team))].sort().forEach(t => qteam.add(new Option(t, t)));   // backups and starters
+qteam.addEventListener("change", () => { drawQuad(); if (selected) { const s = selected; selected = null; select(s); } });
+let QY = null;   // the 2x2's vertical scale, shared with the starters chart
+function drawQuad() {
+  const el = document.getElementById("quad"); el.innerHTML = "";
+  const key = ysel.value, cfg = YM[key], ydiv = cfg.div ?? DATA[cfg.avg];
+  const tm = qteam.value, inTeam = p => !tm || p.team === tm;
+  const out = P.filter(p => inTeam(p) && p.quad && p[key] != null && cfg.min && p[cfg.n] < cfg.min).map(p => p.name);
+  document.getElementById("ynote").textContent = cfg.note + (out.length ? ` Not shown (below the minimum): ${out.join(", ")}.` : "");
+  const pts = P.filter(p => inTeam(p) && p.quad && p[key] != null && !(cfg.min && p[cfg.n] < cfg.min)).map(p => Object.assign({}, p, {yv: p[key]}));
+  if (tm && !pts.length) document.getElementById("ynote").textContent += ` No ${tm} player is on this chart with these settings (check the injured-reserve box and the vertical axis).`;
+  const W = Math.max(320, el.clientWidth), narrow = W < 640;
+  const H = Math.round(Math.min(600, Math.max(400, W * 0.55))), m = {t: 18, r: 18, b: 44, l: narrow ? 46 : 60};
+  // from 25%, or from just under the lowest share on the board, so no dot lands left of the axis (everyone: hiding IR moves no dot)
+  const xlo = Math.max(0, Math.min(0.25, (d3.min(ALL.filter(p => p.quad), p => p.x) ?? 0.25) - 0.04));
+  const x = d3.scaleLinear().domain([xlo, 1.05]).range([m.l, W - m.r]);
+  // scale to full-sample players; small-sample outliers are pinned to the edge with their value shown
+  const small = p => cfg.min && p[cfg.n] < cfg.min;
+  const base = ALL.filter(p => p.quad && p[key] != null && !small(p)).map(p => p[key]).concat([ydiv]);   // everyone: hiding IR moves no dot
+  const ext = d3.extent(base.length > 1 ? base : pts.map(p => p.yv).concat([ydiv]));
+  const pad = (ext[1] - ext[0]) * 0.12 || 0.05;
+  const lo = ext[0] - pad, hi = ext[1] + pad;
+  const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+  QY = {lo, hi, ydiv, key};
+  pts.forEach(p => { p.pinned = p.yv > hi ? "▲" : p.yv < lo ? "▼" : ""; p.yplot = Math.max(lo, Math.min(hi, p.yv)); });
+  const rr = d3.scaleSqrt().domain([0, d3.max(ALL, p => p.earned || 0)]).range([3.5, 11]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Share of non-starter work versus targets per snap");
+  svg.append("rect").attr("x", x(DATA.x_div)).attr("y", m.t).attr("width", x.range()[1] - x(DATA.x_div)).attr("height", y(ydiv) - m.t).attr("fill", "var(--q-hot)");
+  const xt = [0.2, 0.4, 0.6, 0.8, 1.0].filter(v => v > xlo), yt = y.ticks(5);
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("line").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(pct).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(cfg.f).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text("Share of the non-starter RB work he gets →");
+  svg.append("text").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text(cfg.label);
+  svg.append("line").attr("class", "divider").attr("x1", x(DATA.x_div)).attr("x2", x(DATA.x_div)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("line").attr("class", "divider").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(ydiv)).attr("y2", y(ydiv));
+  const fs = narrow ? 10.5 : 13;
+  const QL = [["Next in line", cfg.up, W - m.r - 6, m.t + 14, "end"], ["Splits backup role", cfg.up, m.l + 8, m.t + 14, "start"],
+              ["Next in line", cfg.down, W - m.r - 6, H - m.b - 22, "end"], ["Splits backup role", cfg.down, m.l + 8, H - m.b - 22, "start"]];
+  const placed = [];
+  QL.forEach(([l1, l2, qx, qy, a]) => {
+    const t = svg.append("text").attr("x", qx).attr("y", qy).attr("text-anchor", a);
+    t.append("tspan").attr("x", qx).attr("class", "qlabel").style("font-size", (fs + 1) + "px").text(l1);
+    t.append("tspan").attr("x", qx).attr("dy", fs + 3).style("font-size", fs + "px").style("fill", "var(--ink-2)").text(l2);
+    const w = Math.max(l1.length, l2.length) * fs * 0.58;
+    placed.push({x0: a === "end" ? qx - w : qx, x1: a === "end" ? qx : qx + w, y0: qy - fs - 2, y1: qy + fs + 6}); });
+  const nodes = pts.map(p => ({p, cx: x(p.x), cy: y(p.yplot), r: rr(p.earned || 0)}));
+  nodes.sort((a, b) => a.cx - b.cx || a.cy - b.cy);
+  for (let i = 1; i < nodes.length; i++) for (let j = 0; j < i; j++) {
+    const dx = nodes[i].cx - nodes[j].cx, dy = nodes[i].cy - nodes[j].cy, need = nodes[i].r + nodes[j].r + 1;
+    if (Math.abs(dx) < need && Math.abs(dy) < need) nodes[i].cx = Math.max(m.l + nodes[i].r + 1, nodes[j].cx - need); }   // nudged apart, never past the axis
+  nodes.forEach(n => placed.push({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r}));
+  const labels = [];
+  [...nodes].sort((a, b) => (b.p.earned || 0) - (a.p.earned || 0)).forEach(n => {
+    const txt = (narrow ? shortName(n.p.name) : n.p.name) + (n.p.status === "Reserve/IR" ? " (IR)" : "") + (n.p.played_last ? "" : " †") + (n.p.pinned ? ` ${n.p.pinned} ${cfg.f(n.p.yv)}` : ""), w = txt.length * 5.9 + 4;
+    for (const [dx, dy, a] of [[n.r + 4, 4, "start"], [-n.r - 4, 4, "end"], [0, -n.r - 4, "middle"], [0, n.r + 12, "middle"], [n.r + 3, -n.r, "start"], [-n.r - 3, -n.r, "end"]]) {
+      const lx = n.cx + dx, ly = n.cy + dy, x0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2, x1 = x0 + w, y0 = ly - 10, y1 = ly + 2;
+      if (x0 < m.l || x1 > W - 2 || y0 < m.t || y1 > H - m.b) continue;
+      if (placed.some(b => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0)) continue;
+      placed.push({x0, x1, y0, y1}); labels.push({lx, ly, a, txt, id: n.p.id}); return; } });
+  svg.append("g").selectAll("text").data(labels).join("text").attr("class", "lbl").attr("data-id", d => d.id).attr("x", d => d.lx).attr("y", d => d.ly).attr("text-anchor", d => d.a).text(d => d.txt);
+  const g = svg.append("g").selectAll("g").data(nodes).join("g").attr("class", "dot").attr("data-id", d => d.p.id).attr("tabindex", 0)
+    .on("mousemove", (ev, d) => showTip(ev, tipHtml(d.p) + `<br><span class="k">${cfg.label.replace(" ↑", "")}</span> ${cfg.f(d.p.yv)}` + (key === "tps" ? ` (${d.p.snaps} snaps)` : key === "tshare" ? ` (${d.p.pass_targets} targets in ${d.p.pass_games} games)` : key === "tprr" ? ` (${d.p.routes} routes)` : key === "fpoe_career_nt" ? ` (${d.p.opps_career} career touches)` : ` (${d.p.opps26} touches this season)`)))
+    .on("mouseleave", hideTip).on("click", (ev, d) => select(d.p.id));
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", 13).attr("fill", "transparent");
+  g.append("circle").attr("class", "mark").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r)
+    .attr("fill", d => (cfg.min && d.p[cfg.n] < cfg.min) ? "var(--surface)" : (d.p.quad === "clear" ? "var(--s5)" : "var(--s4)"))
+    .attr("stroke", d => (cfg.min && d.p[cfg.n] < cfg.min) ? (d.p.quad === "clear" ? "var(--s5)" : "var(--s4)") : "var(--surface)").attr("stroke-width", d => (cfg.min && d.p[cfg.n] < cfg.min) ? 2 : 1.5);
+  g.append("circle").attr("class", "selring").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r + 4).attr("fill", "none").attr("stroke", "var(--sel)").attr("stroke-width", 2.5).attr("opacity", 0);
+  drawStarters();
+}
+
+/* ---------------- starters (separate chart under the 2x2) ---------------- */
+const STARTERS = DATA.starters || [], showst = document.getElementById("showst");
+showst.addEventListener("change", () => drawStarters());
+function drawStarters() {
+  const wrap = document.getElementById("stwrap"), el = document.getElementById("stquad");
+  wrap.hidden = !showst.checked; el.innerHTML = "";
+  if (!showst.checked || !QY) return;
+  const key = QY.key, cfg = YM[key], tm = qteam.value, irOn = document.getElementById("showir").checked;
+  const small = p => cfg.min && p[cfg.n] < cfg.min;
+  const S = STARTERS.filter(p => (!tm || p.team === tm) && (irOn || !isIR(p)) && p.share_all != null && p[key] != null);
+  const pts = S.filter(p => !small(p)), under = S.filter(small).map(p => p.name);
+  document.getElementById("stq").textContent = "Each team's starter. Across: his share of all the team's RB work (expected points) in his full games among the team's last 3, so a new starter is placed by his new role (his season share is in the tooltip). " +
+    "Up: the same measure, on the same scale, as the chart above, so a starter and a backup at the same height produce the same." +
+    (under.length ? ` Not shown (below the minimum): ${under.join(", ")}.` : "") + (tm && !pts.length ? ` No ${tm} starter with these settings.` : "");
+  const W = Math.max(320, el.clientWidth), narrow = W < 640, H = 300, m = {t: 14, r: 18, b: 42, l: narrow ? 46 : 60};
+  const x0 = Math.min(0.3, (d3.min(STARTERS, p => p.share_all) ?? 0.3) - 0.03);
+  const x = d3.scaleLinear().domain([x0, 1.0]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([QY.lo, QY.hi]).range([H - m.b, m.t]);
+  const rr = d3.scaleSqrt().domain([0, d3.max(STARTERS, p => p.earned || 0)]).range([3.5, 11]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Starters: share of all team RB work versus " + cfg.label.replace(" ↑", ""));
+  const xt = [0.4, 0.6, 0.8, 1.0].filter(v => v >= x0), yt = y.ticks(4);
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("line").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(pct).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(cfg.f).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text("Share of all the team's RB work, his full games in the team's last 3 →");
+  svg.append("line").attr("class", "divider").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(QY.ydiv)).attr("y2", y(QY.ydiv));
+  const nodes = pts.map(p => { const v = p[key], pin = v > QY.hi ? "▲" : v < QY.lo ? "▼" : "";
+    return {p, v, pin, cx: x(p.share_all), cy: y(Math.max(QY.lo, Math.min(QY.hi, v))), r: rr(p.earned || 0)}; });
+  const placed = nodes.map(n => ({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r})), labels = [];
+  [...nodes].sort((a, b) => (b.p.earned || 0) - (a.p.earned || 0)).forEach(n => {
+    const txt = shortName(n.p.name) + " " + n.p.team + (n.p.status === "Reserve/IR" ? " (IR)" : "") + (n.pin ? ` ${n.pin} ${cfg.f(n.v)}` : ""), w = txt.length * 5.9 + 4;
+    for (const [dx, dy, a] of [[n.r + 4, 4, "start"], [-n.r - 4, 4, "end"], [0, -n.r - 4, "middle"], [0, n.r + 12, "middle"]]) {
+      const lx = n.cx + dx, ly = n.cy + dy, l0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2, l1 = l0 + w, t0 = ly - 10, t1 = ly + 2;
+      if (l0 < m.l || l1 > W - 2 || t0 < m.t || t1 > H - m.b) continue;
+      if (placed.some(b => l0 < b.x1 && l1 > b.x0 && t0 < b.y1 && t1 > b.y0)) continue;
+      placed.push({x0: l0, x1: l1, y0: t0, y1: t1}); labels.push({lx, ly, a, txt}); return; } });
+  svg.append("g").selectAll("text").data(labels).join("text").attr("class", "lbl").attr("x", d => d.lx).attr("y", d => d.ly).attr("text-anchor", d => d.a).text(d => d.txt);
+  const g = svg.append("g").selectAll("g").data(nodes).join("g").attr("class", "dot").attr("tabindex", 0)
+    .on("mousemove", (ev, d) => showTip(ev, `<b>${d.p.name}</b> <span class="k">${d.p.team} · starter</span><br>` +
+      `<span class="k">Share of all team RB work</span> ${pct(d.p.share_all)} last 3 · ${d.p.share_season == null ? "–" : pct(d.p.share_season)} season<br><span class="k">${cfg.label.replace(" ↑", "")}</span> ${cfg.f(d.v)}<br>` +
+      `<span class="k">Touches per full game</span> ${fmt1(d.p.touch_pg)} · ${d.p.games} full games` + (d.p.inj ? `<br><span class="flag">${d.p.inj}</span>` : "") + (d.p.status ? `<br><span class="flag">${d.p.status}</span>` : "")))
+    .on("mouseleave", hideTip);
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", 13).attr("fill", "transparent");
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r).attr("fill", "var(--s3)").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+}
+
+/* ---------------- next man up (ranked rows) ---------------- */
+function drawMatrix() {
+  const el = document.getElementById("matrix"); el.innerHTML = "";
+  const rows = P.filter(p => p.quad).sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
+  const W = Math.max(320, el.clientWidth), narrow = W < 640;
+  const rowH = 28, m = {t: 34, r: narrow ? 16 : 124, b: 30, l: narrow ? 128 : 220};   // room on the right for the label beside a dot at 100%
+  const H = m.t + rows.length * rowH + m.b;
+  const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+  const rr = d3.scaleSqrt().domain([0, d3.max(ALL, p => p.earned || 0)]).range([3, 11]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", "Backups ranked by share of non-starter running-back work");
+  svg.append("rect").attr("x", x(DATA.x_div)).attr("y", m.t - 8).attr("width", x(1) - x(DATA.x_div)).attr("height", H - m.t - m.b + 8).attr("fill", "var(--q-hot)");
+  const xt = narrow ? [0, 0.5, 1] : [0, 0.2, 0.4, 0.6, 0.8, 1];
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t - 8).attr("y2", H - m.b);
+  svg.append("g").selectAll("text").data(xt).join("text").attr("x", d => x(d)).attr("y", H - m.b + 16).attr("text-anchor", "middle").style("font-size", "12px").text(pct);
+  svg.append("line").attr("class", "divider").attr("x1", x(DATA.x_div)).attr("x2", x(DATA.x_div)).attr("y1", m.t - 14).attr("y2", H - m.b);
+  svg.append("text").attr("class", "qlabel").attr("x", x(DATA.x_div) + 6).attr("y", m.t - 16).style("font-size", narrow ? "12px" : "14px").text("Clear #2 →");
+  svg.append("text").attr("class", "qlabel").attr("x", x(DATA.x_div) - 6).attr("y", m.t - 16).attr("text-anchor", "end").style("font-size", narrow ? "12px" : "14px").style("fill", "var(--ink-2)").text("← Splitting");
+  const g = svg.append("g").selectAll("g").data(rows).join("g").attr("class", "dot").attr("data-id", p => p.id)
+    .attr("transform", (p, i) => `translate(0,${m.t + i * rowH + rowH / 2})`).attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", p => `${p.name}, ${p.team}, ${pct(p.x)} of non-starter work`)
+    .on("mousemove", (ev, p) => showTip(ev, tipHtml(p))).on("mouseleave", hideTip)
+    .on("click", (ev, p) => select(p.id)).on("keydown", (ev, p) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(p.id); } });
+  g.append("rect").attr("class", "rowbg").attr("x", 0).attr("y", -rowH / 2).attr("width", W).attr("height", rowH).attr("fill", "transparent");
+  g.append("text").attr("x", m.l - 12).attr("y", 4.5).attr("text-anchor", "end").style("font-size", narrow ? "12px" : "13.5px").style("fill", "var(--ink)")
+    .text(p => (narrow ? shortName(p.name) : p.name) + " " + p.team + (p.status === "Reserve/IR" ? " (IR)" : "") + (p.played_last ? "" : " †"));
+  g.append("line").attr("x1", x(0)).attr("x2", p => x(p.x)).attr("y1", 0).attr("y2", 0)
+    .attr("stroke", p => p.quad === "clear" ? "var(--s5)" : "var(--s4)").attr("stroke-width", 2).attr("stroke-opacity", 0.35);
+  g.append("circle").attr("class", "mark").attr("cx", p => x(p.x)).attr("cy", 0).attr("r", p => rr(p.earned || 0))
+    .attr("fill", p => p.quad === "clear" ? "var(--s5)" : "var(--s4)").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  g.append("circle").attr("class", "selring").attr("cx", p => x(p.x)).attr("cy", 0).attr("r", p => rr(p.earned || 0) + 4)
+    .attr("fill", "none").attr("stroke", "var(--sel)").attr("stroke-width", 2.5).attr("opacity", 0);
+  if (!narrow) g.append("text").attr("class", "val").attr("x", p => x(p.x) + rr(p.earned || 0) + 7).attr("y", 4.5).attr("text-anchor", "start")   // right of the dot: the line runs to the left of it
+    .style("font-size", "11.5px").style("fill", "var(--ink-2)").style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3px").style("stroke-linejoin", "round")
+    .text(p => `${fshare(p.x)} · ${p.earned == null ? "–" : fmt1(p.earned)} pts/G`);
+}
+
+/* ---------------- share stack ---------------- */
+const teams = Object.keys(DATA.stacks).sort();
+const teamSel = document.getElementById("team");
+teams.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; teamSel.appendChild(o); });
+teamSel.addEventListener("change", () => drawStack(teamSel.value));
+function drawStack(team) {
+  teamSel.value = team;
+  const S = DATA.stacks[team], el = document.getElementById("stack"); el.innerHTML = "";
+  document.getElementById("stack-q").textContent = `RB carries + targets per game. Starter: ${S.lead}. Hatched weeks: starter did not play a full game.`;
+  const W = Math.max(300, el.clientWidth), H = 260, m = {t: 10, r: 8, b: 28, l: 34};
+  const keys = S.order, colors = ["var(--s3)", "var(--s5)", "color-mix(in srgb, var(--s5) 45%, var(--surface))", "var(--s4)"];   // the starter, the next two backs, everyone else
+  const stack = d3.stack().keys(keys)(S.games.map(g => ({...g.seg, week: g.week})));
+  const x = d3.scaleBand().domain(S.games.map(g => g.week)).range([m.l, W - m.r]).padding(0.28);
+  const ymax = d3.max(S.games, g => d3.sum(keys, k => g.seg[k])) || 1;
+  const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", `RB workload by game for ${team}`);
+  const defs = svg.append("defs");
+  defs.append("pattern").attr("id", "hatch").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
+    .append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke", "var(--axis)").attr("stroke-width", 2);
+  svg.append("g").selectAll("line").data(y.ticks(5)).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  S.games.forEach(g => { if (g.lead_absent) svg.append("rect").attr("x", x(g.week) - 4).attr("width", x.bandwidth() + 8).attr("y", m.t).attr("height", H - m.b - m.t).attr("fill", "url(#hatch)").attr("opacity", 0.6); });
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(w => "Wk " + w).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+  stack.forEach((layer, i) => {
+    svg.append("g").selectAll("rect").data(layer).join("rect")
+      .attr("x", d => x(d.data.week)).attr("width", x.bandwidth())
+      .attr("y", d => y(d[1]) + 1).attr("height", d => Math.max(0, y(d[0]) - y(d[1]) - 2))
+      .attr("fill", colors[i]).attr("rx", 2)
+      .on("mousemove", (ev, d) => showTip(ev, `<b>${keys[i]}</b><br><span class="k">Week ${d.data.week}</span> ${d[1] - d[0]} carries + targets`))
+      .on("mouseleave", hideTip);
+  });
+  const lg = document.getElementById("stack-legend"); lg.innerHTML = "";
+  keys.forEach((k, i) => { if (stack[i].some(d => d[1] - d[0] > 0)) lg.insertAdjacentHTML("beforeend", `<span><i class="sq" style="background:${colors[i]}"></i>${k}${i === 0 ? " (starter)" : ""}</span>`); });
+}
+
+/* ---------------- role trend (arrow rows) ---------------- */
+function shortName(n) { const parts = n.split(" ").filter(w => !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w)); return parts[0][0] + ". " + parts.slice(1).join(" "); }
+/* ---------------- RB share by week ---------------- */
+const NW = DATA.through_week, trsel = document.getElementById("trshow");
+trsel.addEventListener("change", () => drawSlope());
+P.forEach(p => {
+  const wk = p.weekly || [];
+  const h = wk.filter(d => !d[3] && d[4] && !d[6] && d[2] > 0), ys = h.map(d => d[1] / d[2]), xs = h.map((d, i) => i);
+  const mx = d3.mean(xs), my = d3.mean(ys), den = d3.sum(xs, x => (x - mx) ** 2);
+  p.slope = h.length >= 3 && den ? d3.sum(xs, (x, i) => (x - mx) * (ys[i] - my)) / den : null;
+  p.share_h = h.length ? d3.sum(h, d => d[1]) / d3.sum(h, d => d[2]) : null;   // share with starter playing
+  const hs = h.filter(d => d[7] != null);
+  p.snap_h = hs.length ? d3.mean(hs, d => d[7]) : null;   // snap share with starter playing: context only (its trend failed the 2022-25 test)
+  const o = wk.filter(d => d[3] && d[4] && !d[6] && d[2] > 0);
+  p.share_out = o.length ? d3.sum(o, d => d[1]) / d3.sum(o, d => d[2]) : null;
+  p.n_out = o.length;
+  p.out_pts = o.length ? d3.mean(o, d => d[5]) : null;   // his pts/G in those same games
+});
+function weeklyHtml(p) {
+  return (p.weekly || []).map(([w, a, b, out, pl, pts, ex, sp]) => `Wk ${w}: ` + (pl ? `${pct(b ? a / b : 0)} of RB work, ${fmt1(pts)} pts${sp == null ? "" : `, ${sp}% of snaps`}` : "did not play") + (out ? " (starter out)" : "") +
+    (pl && ex ? " · left early, not counted" : "")).join("<br>");
+}
+// Weeks with no bar: one mark a week on the baseline (solid = out, dotted = bye, outlined = left early) and the word once per run of weeks,
+// only where it fits and clear of the word before it. The word on every week ran together ("outoutoutout").
+const GAP = {out: ["out", "var(--ink-2)"], bye: ["bye", "var(--muted)"], left: ["left early", "var(--ink-2)"]};   // gray: gold on this board is a game the starter missed
+function gapMarks(svg, marks, x, y0) {   // marks: [week, kind] in week order
+  const runs = [];
+  marks.forEach(([w, k]) => { const l = runs.at(-1); if (l && l.k === k && l.b === w - 1) l.b = w; else runs.push({k, a: w, b: w}); });
+  let edge = -Infinity;   // the right edge of the last word drawn
+  runs.forEach(r => {
+    const [word, col] = GAP[r.k], x0 = x(r.a), x1 = x(r.b) + x.bandwidth(), tw = word.length * 4.9 + 2, mid = (x0 + x1) / 2;
+    for (let w = r.a; w <= r.b; w++) svg.append("rect").attr("class", "gap " + r.k).attr("x", x(w) + 0.5).attr("width", Math.max(1, x.bandwidth() - 1)).attr("y", y0 - 5).attr("height", 3.5).attr("rx", 1.5)
+      .attr("fill", r.k === "out" ? col : "none").attr("stroke", r.k === "out" ? "none" : col).attr("stroke-width", 1).attr("stroke-dasharray", r.k === "bye" ? "1.5 1.5" : null);
+    if (tw > x1 - x0 + 4 || mid - tw / 2 < edge + 3) return;
+    svg.append("text").attr("class", "gapt").attr("x", mid).attr("y", y0 - 8).attr("text-anchor", "middle").style("font-size", "10px").style("fill", col).text(word);
+    edge = mid + tw / 2;
+  });
+}
+function drawSlope() {
+  const el = document.getElementById("slope"); el.innerHTML = "";
+  let rows = P.filter(p => p.role !== "injured_starter" && p.weekly), mode = trsel.value;
+  if (mode === "up") rows = rows.filter(p => p.slope > 0).sort((a, b) => b.slope - a.slope);
+  if (mode === "down") rows = rows.filter(p => p.slope < 0).sort((a, b) => a.slope - b.slope);
+  if (mode === "clear") rows = rows.filter(p => p.quad === "clear").sort((a, b) => b.x - a.x);
+  if (mode === "all") rows = rows.slice().sort((a, b) => (b.share_h ?? 0) - (a.share_h ?? 0));
+  document.getElementById("trn").textContent = `${rows.length} backs shown. Same 0–100% scale on every card.`;
+  const W = 170, H = 92, m = {t: 14, r: 4, b: 16, l: 4};
+  const x = d3.scaleBand().domain(d3.range(1, NW + 1)).range([m.l, W - m.r]).padding(0.22);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  rows.forEach(p => {
+    const card = d3.select(el).append("div").attr("class", "wc").attr("data-id", p.id)
+      .on("mousemove", ev => showTip(ev, `<b>${p.name}</b> <span class="k">${p.team} · behind ${p.lead}</span><br>` +
+        `Share with starter playing: ${p.share_h == null ? "n/a" : pct(p.share_h)}` + (p.snap_h == null ? "" : `, ${Math.round(p.snap_h)}% of snaps`) + (p.n_out ? `<br>Starter out (${p.n_out} game${p.n_out > 1 ? "s" : ""}): ${pct(p.share_out)} share, ${fmt1(p.out_pts)} pts/G` : "") +
+        `<br><span class="k">${weeklyHtml(p)}</span>`))
+      .on("mouseleave", hideTip).on("click", () => select(p.id));
+    card.append("div").attr("class", "h").html(`${p.name} <span>${p.team}${p.status === "Reserve/IR" ? " · IR" : ""}</span>`);
+    card.append("div").attr("class", "f").text(p.n_out ? `Job open ${p.n_out}x: ${fmt1(p.out_pts)} pts/G` : `Behind ${shortName(p.lead || "")}`);
+    const svg = card.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `${p.name} weekly share of team RB work: ` + p.weekly.map(([w, a, b, o, pl]) => `week ${w} ${pl ? pct(b ? a / b : 0) : "did not play"}${o ? " starter out" : ""}`).join(", "));
+    const byW = new Map(p.weekly.map(d => [d[0], d])), marks = [], nums = [];
+    svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--axis)");
+    for (let w = 1; w <= NW; w++) {
+      const cx = x(w) + x.bandwidth() / 2, d = byW.get(w);
+      if ((NW - w) % 2 === 0) svg.append("text").attr("x", cx).attr("y", H - 3).attr("text-anchor", "middle").style("font-size", "10px").text("W" + w);   // every other week: all of them ran together
+      if (!d || !d[4]) { marks.push([w, d ? "out" : "bye"]); continue; }
+      if (d[6]) { marks.push([w, "left"]); continue; }
+      const v = d[2] ? d[1] / d[2] : 0;
+      svg.append("rect").attr("x", x(w)).attr("width", x.bandwidth()).attr("y", y(v)).attr("height", Math.max(0, y(0) - y(v)))
+        .attr("rx", 2).attr("fill", d[3] ? "var(--s6)" : "var(--bar)");
+      nums.push([cx, y(v) - 3, Math.round(v * 100)]);
+    }
+    gapMarks(svg, marks, x, y(0));
+    if (p.share_h != null) svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(p.share_h)).attr("y2", y(p.share_h))
+      .attr("stroke", "var(--muted)").attr("stroke-dasharray", "3 3");
+    // the numbers last, on a halo, so the dashed line cannot strike through them
+    svg.append("g").selectAll("text").data(nums).join("text").attr("x", d => d[0]).attr("y", d => d[1]).attr("text-anchor", "middle").style("font-size", "10px").style("fill", "var(--ink)")
+      .style("paint-order", "stroke").style("stroke", "var(--surface)").style("stroke-width", "3.5px").style("stroke-linejoin", "round").text(d => d[2]);
+  });
+  styleSlope();
+}
+function styleSlope() {
+  d3.selectAll("#slope .wc").classed("on", function () { return this.dataset.id === selected; });
+}
+
+/* ---------------- lists ---------------- */
+function li(p, extra) { return `<li data-id="${p.id}"><b>${p.name}</b> <span class="k">${p.team} · ${extra}</span></li>`; }
+document.querySelectorAll(".wk").forEach(e => e.textContent = DATA.through_week);
+const none = "<li class='k'>None</li>";
+document.getElementById("leadout").innerHTML = P.filter(p => p.role === "backup" && p.lead_out_now).map(p =>
+  li(p, `behind ${p.lead}${p.lead_inj ? " (" + p.lead_inj + ")" : ""}; ${pct(p.x)} of non-starter work, ${pickLabel(p)}`)).join("") || none;
+document.getElementById("committee").innerHTML = P.filter(p => p.role === "committee").map(p =>
+  li(p, `with ${p.lead}; ${pct(p.committee_ratio)} of his expected points${p.inj ? "; " + p.inj : ""}`)).join("") || none;
+document.getElementById("notbackup").innerHTML = P.filter(p => p.role === "injured_starter").map(p =>
+  li(p, `${p.team} starter now ${p.lead}${p.status ? "; " + p.status : ""}`)).join("") || none;
+document.getElementById("irlist").innerHTML = P.filter(p => p.role === "ir").map(p =>
+  li(p, `behind ${p.lead}; ${pickLabel(p)}`)).join("") || none;
+
+/* ---------------- passing-game role: route rate x targets per route ---------------- */
+const FILL_MARK = 0.2;   // hollow dot from this share of routes filled in
+function passPool() { const seen = new Set(); return [...(DATA.starters || []), ...ALL].filter(p => p.route_rate != null && p.tprr != null && !seen.has(p.id) && seen.add(p.id)); }
+const pteam = document.getElementById("pteam");
+if (pteam) {
+  [...new Set(passPool().map(p => p.team))].sort().forEach(t => pteam.add(new Option(t, t)));
+  pteam.addEventListener("change", () => drawPass());
+  const left = [...(DATA.starters || []), ...ALL].filter(p => p.routes != null && p.tprr == null).map(p => p.name);
+  const norows = [...(DATA.starters || []), ...ALL].filter(p => p.routes == null).map(p => p.name);
+  document.getElementById("pnote").innerHTML = `Routes: <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a>'s weekly counts through Week ${DATA.route_through}` +
+    ` (pulled ${new Date(DATA.route_at * 1000).toLocaleString("en-US", {month: "short", day: "numeric"})}), used with permission on this private board; please don't republish them. ` +
+    `HeatRadar leaves out some games, mostly ones with no target. A game it doesn't list gets his snaps × his own routes per snap in the games it does list. ` +
+    `Left off: under ${DATA.route_rules.min} routes, or more than half filled in` + (left.length ? ` (${left.join(", ")}).` : ".") +
+    (norows.length ? ` No HeatRadar rows: ${norows.join(", ")}.` : "");
+}
+function drawPass() {
+  const el = document.getElementById("pass"); if (!el) return;
+  el.innerHTML = "";
+  const irOn = document.getElementById("showir").checked, tm = pteam.value;
+  const pool = passPool(), pts = pool.filter(p => (irOn || !isIR(p)) && (!tm || p.team === tm));
+  if (!pool.length) { el.textContent = `No back has ${DATA.route_rules.min}+ counted routes yet this season.`; return; }
+  const W = Math.max(320, el.clientWidth), narrow = W < 640;
+  const H = Math.round(Math.min(560, Math.max(380, W * 0.5))), m = {t: 18, r: 18, b: 44, l: narrow ? 46 : 60};
+  const xd = DATA.route_rate_avg, yd = DATA.tprr_avg;
+  const xe = d3.extent(pool, p => p.route_rate), ye = d3.extent(pool, p => p.tprr);   // scales from everyone: a filter moves no dot
+  const x = d3.scaleLinear().domain([Math.max(0, xe[0] - 0.04), Math.min(1, xe[1] + 0.04)]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([Math.max(0, ye[0] - 0.02), ye[1] + 0.03]).range([H - m.b, m.t]);
+  const tpg = p => p.pass_games ? p.pass_targets / p.pass_games : 0;
+  const rr = d3.scaleSqrt().domain([0, d3.max(pool, tpg) || 1]).range([3.5, 11]);
+  const f2 = d3.format(".2f"), p1 = d3.format(".1%");
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Route rate versus targets per route run, every back");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", Math.max(0, x(xd) - m.l)).attr("height", Math.max(0, y(yd) - m.t)).attr("fill", "var(--q-hot)");
+  const xt = x.ticks(narrow ? 4 : 6), yt = y.ticks(5);
+  svg.append("g").selectAll("line").data(xt).join("line").attr("class", "gridline").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("line").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(pct).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat(f2).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 8).attr("text-anchor", "middle").text("Route rate: his routes ÷ team dropbacks in his games →");
+  svg.append("text").attr("transform", `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Targets per route run ↑");
+  svg.append("line").attr("class", "divider").attr("x1", x(xd)).attr("x2", x(xd)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("line").attr("class", "divider").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(yd)).attr("y2", y(yd));
+  const fs = narrow ? 10.5 : 13, placed = [];
+  const hi2 = narrow ? "Gets targets" : "Targeted when out there";   // two long labels meet in the middle at phone width
+  [["Few routes", hi2, m.l + 8, m.t + 14, "start"], ["Runs the routes", hi2, W - m.r - 6, m.t + 14, "end"],
+   ["Few routes", "Rarely targeted", m.l + 8, H - m.b - 22, "start"], ["Runs the routes", "Rarely targeted", W - m.r - 6, H - m.b - 22, "end"]].forEach(([l1, l2, qx, qy, a]) => {
+    const t = svg.append("text").attr("x", qx).attr("y", qy).attr("text-anchor", a);
+    t.append("tspan").attr("x", qx).attr("class", "qlabel").style("font-size", (fs + 1) + "px").text(l1);
+    t.append("tspan").attr("x", qx).attr("dy", fs + 3).style("font-size", fs + "px").style("fill", "var(--ink-2)").text(l2);
+    const w = Math.max(l1.length, l2.length) * fs * 0.58;
+    placed.push({x0: a === "end" ? qx - w : qx, x1: a === "end" ? qx : qx + w, y0: qy - fs - 2, y1: qy + fs + 6}); });
+  const nodes = pts.map(p => ({p, cx: x(p.route_rate), cy: y(p.tprr), r: rr(tpg(p))}));
+  nodes.forEach(n => placed.push({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r}));
+  const labels = [];
+  [...nodes].sort((a, b) => b.r - a.r).forEach(n => {
+    const txt = shortName(n.p.name) + (narrow ? "" : " " + n.p.team) + (isIR(n.p) ? " (IR)" : ""), w = txt.length * 5.9 + 4;
+    for (const [dx, dy, a] of [[n.r + 4, 4, "start"], [-n.r - 4, 4, "end"], [0, -n.r - 4, "middle"], [0, n.r + 12, "middle"]]) {
+      const lx = n.cx + dx, ly = n.cy + dy, l0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2, l1 = l0 + w, t0 = ly - 10, t1 = ly + 2;
+      if (l0 < m.l || l1 > W - 2 || t0 < m.t || t1 > H - m.b) continue;
+      if (placed.some(b => l0 < b.x1 && l1 > b.x0 && t0 < b.y1 && t1 > b.y0)) continue;
+      placed.push({x0: l0, x1: l1, y0: t0, y1: t1}); labels.push({lx, ly, a, txt}); return; } });
+  svg.append("g").selectAll("text").data(labels).join("text").attr("class", "lbl").attr("x", d => d.lx).attr("y", d => d.ly).attr("text-anchor", d => d.a).text(d => d.txt);
+  const col = p => p.role === "starter" ? "var(--s3)" : p.quad === "clear" ? "var(--s5)" : "var(--s4)", hollow = p => p.route_filled >= FILL_MARK;
+  const g = svg.append("g").selectAll("g").data(nodes).join("g").attr("class", "dot").attr("tabindex", 0)
+    .on("mousemove", (ev, d) => { const p = d.p; showTip(ev, `<b>${p.name}</b> <span class="k">${p.team} · ${p.role === "starter" ? "starter" : "behind " + p.lead}</span><br>` +
+      `<span class="k">Route rate</span> ${pct(p.route_rate)} <span class="k">of team dropbacks in his games</span><br>` +
+      `<span class="k">Targets per route</span> ${f2(p.tprr)} <span class="k">(${p.route_targets} targets, ${p.routes} routes)</span><br>` +
+      `<span class="k">Target share</span> ${p.tshare == null ? "n/a" : p1(p.tshare)} <span class="k">· ${fmt1(tpg(p))} targets a game</span><br>` +
+      `<span class="k">Routes counted in</span> ${p.route_games} of ${p.route_span} games` + (p.route_filled ? `; ${pct(p.route_filled)} of his routes filled in from snaps` : "") +
+      (p.inj ? `<br><span class="flag">${p.inj}</span>` : "") + (p.status ? `<br><span class="flag">${p.status}</span>` : "")); })
+    .on("mouseleave", hideTip).on("click", (ev, d) => { if (byId.has(d.p.id)) select(d.p.id); });
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", 13).attr("fill", "transparent");
+  g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r).attr("fill", d => hollow(d.p) ? "var(--surface)" : col(d.p))
+    .attr("stroke", d => hollow(d.p) ? col(d.p) : "var(--surface)").attr("stroke-width", d => hollow(d.p) ? 2 : 1.5);
+  if (tm && !pts.length) svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", (m.t + H - m.b) / 2).attr("text-anchor", "middle").text(`No ${tm} back has enough routes to place.`);
+}
+
+/* ---------------- table ---------------- */
+const ROLE = {committee: "Committee", injured_starter: "Injured starter", ir: "Injured reserve"};
+const roleWord = p => p.quad ? QNAME[p.quad] : ROLE[p.role] || (p.lead_out_now ? "Starter missed last game" : "");
+// the role in a row: blank for a ranked back while the table is grouped by role (the heading above says it), else a dot in the role's color and the word
+function roleCell(p) {
+  const w = roleWord(p); if (!w || (sortKey === "quad" && p.quad)) return "";
+  return `<span class="role">${p.quad ? `<i class="sw" style="background:var(${p.quad === "clear" ? "--s5" : "--s4"})"></i>` : ""}${w}</span>`;
+}
+const GROUP = [`Clear #2 (${pct(DATA.x_div)}+)`, "Splitting the role", "Not ranked"];   // short enough for a phone: the heading is pinned, so a long one could never be read to its end
+const COLS = [
+  {k: "name", t: "Player"}, {k: "team", t: "Team"}, {k: "lead", t: "Starter"},
+  {k: "quad", t: "Role", f: p => roleCell(p), s: p => ({clear: 0, split: 1})[p.quad] ?? 2},
+  {k: "x", t: "Non-starter share", num: 1, f: p => fshare(p.x)},
+  {k: "pick", t: "Draft pick", num: 1, f: p => p.udfa ? "UDFA" : p.pick},
+  {k: "tps", t: "Targets/snap", num: 1, f: p => p.tps == null ? "" : p.tps.toFixed(3)},
+  {k: "tshare", t: "Tgt share", num: 1, f: p => p.tshare == null ? "" : d3.format(".1%")(p.tshare)},
+  ...(DATA.route_source ? [{k: "route_rate", t: "Route rate", num: 1, f: p => p.route_rate == null ? "" : pct(p.route_rate)},
+                           {k: "tprr", t: "Tgt/route", num: 1, f: p => p.tprr == null ? "" : p.tprr.toFixed(2)}] : []),
+  {k: "fpoe_nt", t: "Over exp. (no TD)", num: 1, f: p => p.fpoe_nt == null ? "" : d3.format("+.2f")(p.fpoe_nt)},
+  {k: "earned", t: "Earns now (pts/G)", num: 1, f: p => p.earned == null ? "" : fmt1(p.earned)},
+  {k: "trend", t: "Share, starter playing", num: 1, f: p => p.share_h == null ? "" : pct(p.share_h) + (p.slope == null ? "" : p.slope > 0.01 ? " ↑" : p.slope < -0.01 ? " ↓" : ""), s: p => p.share_h},
+  {k: "snap_h", t: "Snaps, starter playing", num: 1, f: p => p.snap_h == null ? "" : Math.round(p.snap_h) + "%"},
+  {k: "carries", t: "Car", num: 1}, {k: "targets", t: "Tgt", num: 1},
+  {k: "lead_out_games", t: "Starter-out games", num: 1, f: p => p.lead_out_games ? `${p.lead_out_games} (${fmt1(p.lead_out_pts)} pts/G)` : "0"},
+  {k: "lead_age", t: "Starter age", num: 1, f: p => p.lead_age ?? ""},
+  {k: "lead_touch_pg", t: "Starter touches/G", num: 1},
+  ...(HAS_SCHED ? [{k: "po_soft", t: PO_T, num: 1, f: p => poCell(p.team, "RB")}] : []),
+  {k: "flags", t: "Flags", f: p => `<span class="flag">${flags(p)}</span>`, s: p => flags(p)},
+];
+let sortKey = "quad", sortDir = 1;
+const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
+thead.innerHTML = "<tr>" + COLS.map(c => `<th tabindex="0" data-k="${c.k}" class="${c.num ? "num" : ""}">${c.t}</th>`).join("") + "</tr>";
+thead.querySelectorAll("th").forEach(th => {
+  const go = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (COLS.find(c => c.k === k).num ? -1 : 1); sortKey = k; drawTable(); };
+  th.addEventListener("click", go); th.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+});
+function drawTable() {
+  const c = COLS.find(c => c.k === sortKey), val = c.s || (p => p[c.k]);
+  const rows = [...P].sort((a, b) => { const va = val(a), vb = val(b);
+    if (va == null) return 1; if (vb == null) return -1;
+    return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir || (b.x ?? 0) - (a.x ?? 0); });
+  const grouped = sortKey === "quad"; let last = null;   // sorted by role: one heading a role, not a pill on every row
+  tbody.innerHTML = rows.map(p => {
+    const g = val(p), head = grouped && g !== last ? `<tr class="grp"><td colspan="${COLS.length}"><span>${GROUP[g]} · ${rows.filter(q => val(q) === g).length}</span></td></tr>` : "";
+    last = g;
+    return head + `<tr tabindex="0" data-id="${p.id}" class="${p.id === selected ? "sel" : ""}">` +
+      COLS.map(c => `<td class="${c.num ? "num" : ""}">${c.f ? c.f(p) : (p[c.k] ?? "")}</td>`).join("") + "</tr>"; }).join("");
+  const wrap = tbody.closest(".tablewrap");
+  document.getElementById("t-q").textContent = `${P.length} backs. Click a column to sort, a row to select.` + (wrap.scrollWidth > wrap.clientWidth + 1 ? " Scroll sideways for more columns." : "");
+}
+tbody.addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (tr) select(tr.dataset.id); });   // not a heading row
+tbody.addEventListener("keydown", e => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") select(tr.dataset.id); });
+document.querySelectorAll("#leadout, #notbackup, #committee, #irlist").forEach(ul => ul.addEventListener("click", e => { const l = e.target.closest("li[data-id]"); if (l) select(l.dataset.id); }));
+
+/* ---------------- this week's read: the top of the board's own lists ---------------- */
+const ANS_N = 4;
+function drawAns() {
+  const mark = p => isIR(p) ? "IR" : p.played_last ? "" : "missed last game";   // what the ranking prints as (IR) and †
+  const row = (p, to, v) => `<li><span class="nm"><button type="button" data-id="${p.id}" data-to="${to}">${p.name}</button>${mark(p) ? `<span class="flag">${mark(p)}</span>` : ""}</span><span class="k">${p.team} · ${v}</span></li>`;
+  const open = P.filter(p => p.role === "backup" && p.lead_out_now).sort((a, b) => (b.x ?? 0) - (a.x ?? 0));
+  const clear = P.filter(p => p.quad === "clear").sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
+  const col = (h, sub, L, to, all, f) => `<div><h2>${h}</h2><p class="q">${sub}</p>` + (L.length ? `<ol>${L.slice(0, ANS_N).map(p => row(p, to, f(p))).join("")}</ol>` +
+    (L.length > ANS_N ? `<button type="button" class="lnk" data-to="${to}">All ${L.length} ${all}</button>` : "") : `<p class="q">None this week.</p>`) + `</div>`;
+  document.getElementById("ans").innerHTML =
+    col(`Starter missed Week ${DATA.through_week}`, "May already have the job. Check the starter's status.", open, "sec-status", "in the list", p => `behind ${shortName(p.lead || "")}` + (p.x == null ? "" : ` · ${fshare(p.x)}`)) +
+    col("Clear next man up", `${pct(DATA.x_div)}+ of the non-starter work, largest share first.`, clear, "sec-rank", "in the ranking", p => `${fshare(p.x)} · ${p.earned == null ? "–" : fmt1(p.earned)} pts/G now`);
+}
+const jumpTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); };
+document.getElementById("ans").addEventListener("click", e => { const b = e.target.closest("button[data-to]"); if (!b) return;
+  if (b.dataset.id && selected !== b.dataset.id) select(b.dataset.id);   // select, never toggle off
+  jumpTo(b.dataset.to); });
+document.getElementById("rk-read").textContent = `${pct(DATA.x_div)}+ = the clear next man up.`;
+/* ---------------- section bar ---------------- */
+const bar = document.querySelector(".bar"), jumps = [...document.querySelectorAll(".jump a")];
+const setBar = () => document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px");
+setBar(); addEventListener("resize", setBar);
+jumps.forEach(a => a.addEventListener("click", e => { e.preventDefault(); jumpTo(a.getAttribute("href").slice(1)); }));
+if ("IntersectionObserver" in window) {   // mark the section in view, and keep its tab in sight on a phone
+  const io = new IntersectionObserver(es => es.forEach(q => { if (!q.isIntersecting) return;
+    jumps.forEach(a => { const on = a.getAttribute("href") === "#" + q.target.id; a.setAttribute("aria-current", on);
+      if (on) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16; }); }), {rootMargin: "-25% 0px -50% 0px"});
+  jumps.forEach(a => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) io.observe(t); });
+}
+/* ---------------- linking ---------------- */
+function select(id) {
+  selected = selected === id ? null : id;
+  d3.selectAll("#matrix .selring, #quad .selring").attr("opacity", function () { return this.parentNode.dataset.id === selected ? 1 : 0; });
+  d3.selectAll("#matrix .lbl").style("font-weight", function () { return this.dataset.id === selected ? 700 : null; });
+  if (selected) drawStack(byId.get(selected).team);
+  styleSlope(); drawTable(); drawSched();
+}
+function drawAll() {
+  drawAns(); drawQuad(); drawPass(); drawMatrix(); drawSlope();
+  drawStack((drawAll.done && teamSel.value) || (P.filter(p => p.quad === "clear").sort((a, b) => (b.earned || 0) - (a.earned || 0))[0] || P[0]).team);
+  if (selected) { const s = selected; selected = null; select(s); }
+  drawAll.done = true;
+}
+document.getElementById("showir").addEventListener("change", e => {
+  P = e.target.checked ? ALL : ALL.filter(p => !isIR(p));
+  if (selected && !P.some(p => p.id === selected)) selected = null;
+  drawAll(); drawTable(); drawSched();
+});
+drawAll(); drawTable(); drawSched();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>

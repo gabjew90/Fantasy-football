@@ -68,3 +68,9 @@ reports/early_check.md
 exports/
 scratch_*
 props/calc/.cache/
+
+# boards/ (DECISIONS #256): fetched data and built pages never go in this public repo. The pages and their
+# JSON carry SumerSports and HeatRadar route numbers, allowed for a private board only.
+boards/src/data/
+boards/src/out/
+boards/backtest/data/

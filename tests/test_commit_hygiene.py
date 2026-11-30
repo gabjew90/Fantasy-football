@@ -90,3 +90,9 @@ def test_the_yahoo_export_is_state_too():
     assert offending(["data/yahoo/keefamania/meta.json", "data/yahoo/keefamania/roster.json"]) == ([], [])
     state, code = offending(["data/yahoo/keefamania/meta.json", "scripts/yahoo_export.py"])
     assert state == ["data/yahoo/keefamania/meta.json"] and code == ["scripts/yahoo_export.py"]
+
+
+def test_boards_code_counts_too():
+    state, code = offending(["data/yahoo/keefamania/roster.json", "boards/src/wr.py"])
+    assert state == ["data/yahoo/keefamania/roster.json"]
+    assert code == ["boards/src/wr.py"]
