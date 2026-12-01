@@ -174,11 +174,10 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Thumb",
    "bye_week": 6,
    "percent_owned": 57,
@@ -275,24 +274,6 @@
    "waiver_date": "2026-12-02"
   },
   {
-   "player_key": "470.p.30125",
-   "name": "Deshaun Watson",
-   "team": "Cle",
-   "position": "QB",
-   "eligible_positions": [
-    "QB",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Knee - ACL",
-   "bye_week": 11,
-   "percent_owned": 48,
-   "percent_owned_change": -4,
-   "availability": "waivers",
-   "waiver_date": "2026-12-02"
-  },
-  {
    "player_key": "470.p.26699",
    "name": "Keenan Allen",
    "team": "SF",
@@ -325,6 +306,24 @@
    "bye_week": 11,
    "percent_owned": 47,
    "percent_owned_change": 0,
+   "availability": "waivers",
+   "waiver_date": "2026-12-02"
+  },
+  {
+   "player_key": "470.p.30125",
+   "name": "Deshaun Watson",
+   "team": "Cle",
+   "position": "QB",
+   "eligible_positions": [
+    "QB",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Knee - ACL",
+   "bye_week": 11,
+   "percent_owned": 46,
+   "percent_owned_change": -6,
    "availability": "waivers",
    "waiver_date": "2026-12-02"
   },
@@ -377,8 +376,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 9,
-   "percent_owned": 44,
-   "percent_owned_change": 0,
+   "percent_owned": 45,
+   "percent_owned_change": 1,
    "availability": "waivers",
    "waiver_date": "2026-12-02"
   },
@@ -424,11 +423,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Hamstring",
    "bye_week": 8,
    "percent_owned": 43,
@@ -473,23 +471,6 @@
    "waiver_date": "2026-12-02"
   },
   {
-   "player_key": "470.p.100028",
-   "name": "Commanders",
-   "team": "Was",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 42,
-   "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2026-12-02"
-  },
-  {
    "player_key": "470.p.42669",
    "name": "Germie Bernard",
    "team": "Pit",
@@ -513,15 +494,31 @@
    "team": "LAC",
    "position": "QB",
    "eligible_positions": [
-    "QB",
-    "IR"
+    "QB"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Concussion",
    "bye_week": 7,
    "percent_owned": 42,
    "percent_owned_change": 0,
+   "availability": "waivers",
+   "waiver_date": "2026-12-02"
+  },
+  {
+   "player_key": "470.p.100028",
+   "name": "Commanders",
+   "team": "Was",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 41,
+   "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2026-12-02"
   },
@@ -1082,11 +1079,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 14,
    "percent_owned": 25,
@@ -1493,11 +1489,10 @@
    "position": "RB",
    "eligible_positions": [
     "RB",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 7,
    "percent_owned": 16,
@@ -1678,8 +1673,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 10,
-   "percent_owned": 10,
-   "percent_owned_change": 0,
+   "percent_owned": 11,
+   "percent_owned_change": 1,
    "availability": "waivers",
    "waiver_date": "2026-12-02"
   },
