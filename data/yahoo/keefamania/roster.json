@@ -1,5 +1,5 @@
 {
- "week": 12,
+ "week": 13,
  "team_key": "470.l.49649.t.3",
  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
  "players": [
@@ -35,9 +35,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.40962",
-   "name": "Blake Corum",
-   "team": "LAR",
+   "player_key": "470.p.33413",
+   "name": "Travis Etienne Jr.",
+   "team": "NO",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -46,7 +46,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 11,
+   "bye_week": 8,
    "slot": "RB",
    "starting": true
   },
@@ -99,6 +99,22 @@
    "starting": true
   },
   {
+   "player_key": "470.p.40962",
+   "name": "Blake Corum",
+   "team": "LAR",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "W/R/T",
+   "starting": true
+  },
+  {
    "player_key": "470.p.41922",
    "name": "Cam Skattebo",
    "team": "NYG",
@@ -111,8 +127,8 @@
    "status_full": "Questionable",
    "injury_note": "Calf",
    "bye_week": 8,
-   "slot": "W/R/T",
-   "starting": true
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.40084",
@@ -147,9 +163,9 @@
    "starting": false
   },
   {
-   "player_key": "470.p.33413",
-   "name": "Travis Etienne Jr.",
-   "team": "NO",
+   "player_key": "470.p.33996",
+   "name": "Kenneth Walker III",
+   "team": "KC",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -158,23 +174,6 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.33996",
-   "name": "Kenneth Walker III",
-   "team": "KC",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Groin",
    "bye_week": 5,
    "slot": "BN",
    "starting": false
