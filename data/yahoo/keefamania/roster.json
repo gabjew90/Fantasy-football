@@ -147,22 +147,6 @@
    "starting": false
   },
   {
-   "player_key": "470.p.42697",
-   "name": "Caleb Douglas",
-   "team": "Mia",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 6,
-   "slot": "BN",
-   "starting": false
-  },
-  {
    "player_key": "470.p.33996",
    "name": "Kenneth Walker III",
    "team": "KC",
@@ -207,6 +191,22 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 7,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.30295",
+   "name": "Aaron Jones Sr.",
+   "team": "Min",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 6,
    "slot": "BN",
    "starting": false
   },

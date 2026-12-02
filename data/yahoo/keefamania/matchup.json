@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 96.26,
-  "win_probability": 0.61
+  "projected_points": 99.12,
+  "win_probability": 0.44
  },
  "opponent": {
   "team_key": "470.l.49649.t.6",
-  "name": "Big PP",
+  "name": "Chubby Chubas",
   "points": 0.0,
-  "projected_points": 85.35,
-  "win_probability": 0.39,
+  "projected_points": 104.93,
+  "win_probability": 0.56,
   "players": [
    {
     "player_key": "470.p.40030",
@@ -36,22 +36,6 @@
     "starting": true
    },
    {
-    "player_key": "470.p.33991",
-    "name": "Breece Hall",
-    "team": "NYJ",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 13,
-    "slot": "RB",
-    "starting": true
-   },
-   {
     "player_key": "470.p.32705",
     "name": "D'Andre Swift",
     "team": "Chi",
@@ -64,6 +48,22 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 10,
+    "slot": "RB",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.33514",
+    "name": "Chuba Hubbard",
+    "team": "Car",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 5,
     "slot": "RB",
     "starting": true
    },
@@ -100,26 +100,41 @@
     "starting": true
    },
    {
-    "player_key": "470.p.41795",
-    "name": "Colston Loveland",
-    "team": "Chi",
+    "player_key": "470.p.34099",
+    "name": "Chig Okonkwo",
+    "team": "Was",
     "position": "TE",
     "eligible_positions": [
      "TE",
-     "W/R/T",
-     "IR"
+     "W/R/T"
     ],
-    "status": "O",
-    "status_full": "Out",
-    "injury_note": "Knee",
-    "bye_week": 10,
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
     "slot": "TE",
     "starting": true
    },
    {
-    "player_key": "470.p.33514",
-    "name": "Chuba Hubbard",
-    "team": "Car",
+    "player_key": "470.p.31896",
+    "name": "DK Metcalf",
+    "team": "Pit",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 9,
+    "slot": "W/R/T",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.33991",
+    "name": "Breece Hall",
+    "team": "NYJ",
     "position": "RB",
     "eligible_positions": [
      "RB",
@@ -128,9 +143,9 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 5,
-    "slot": "W/R/T",
-    "starting": true
+    "bye_week": 13,
+    "slot": "BN",
+    "starting": false
    },
    {
     "player_key": "470.p.25812",
@@ -144,22 +159,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 6,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.34099",
-    "name": "Chig Okonkwo",
-    "team": "Was",
-    "position": "TE",
-    "eligible_positions": [
-     "TE",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 7,
     "slot": "BN",
     "starting": false
    },
@@ -196,9 +195,25 @@
     "starting": false
    },
    {
-    "player_key": "470.p.31896",
-    "name": "DK Metcalf",
-    "team": "Pit",
+    "player_key": "470.p.30227",
+    "name": "Samaje Perine",
+    "team": "Cin",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 6,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.42642",
+    "name": "Makai Lemon",
+    "team": "Phi",
     "position": "WR",
     "eligible_positions": [
      "WR",
@@ -207,8 +222,25 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 9,
+    "bye_week": 10,
     "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41795",
+    "name": "Colston Loveland",
+    "team": "Chi",
+    "position": "TE",
+    "eligible_positions": [
+     "TE",
+     "W/R/T",
+     "IR"
+    ],
+    "status": "O",
+    "status_full": "Out",
+    "injury_note": "Knee",
+    "bye_week": 10,
+    "slot": "IR",
     "starting": false
    },
    {
@@ -243,21 +275,6 @@
     "starting": true
    },
    {
-    "player_key": "470.p.100030",
-    "name": "Jaguars",
-    "team": "Jax",
-    "position": "DEF",
-    "eligible_positions": [
-     "DEF"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 7,
-    "slot": "DEF",
-    "starting": true
-   },
-   {
     "player_key": "470.p.100027",
     "name": "Buccaneers",
     "team": "TB",
@@ -269,8 +286,8 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 10,
-    "slot": "BN",
-    "starting": false
+    "slot": "DEF",
+    "starting": true
    }
   ]
  }
