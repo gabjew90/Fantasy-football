@@ -19,8 +19,8 @@
    "starting": true
   },
   {
-   "player_key": "470.p.42796",
-   "name": "Emmett Johnson",
+   "player_key": "470.p.33996",
+   "name": "Kenneth Walker III",
    "team": "KC",
    "position": "RB",
    "eligible_positions": [
@@ -35,9 +35,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.33413",
-   "name": "Travis Etienne Jr.",
-   "team": "NO",
+   "player_key": "470.p.40962",
+   "name": "Blake Corum",
+   "team": "LAR",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -46,7 +46,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
+   "bye_week": 11,
    "slot": "RB",
    "starting": true
   },
@@ -99,9 +99,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.40962",
-   "name": "Blake Corum",
-   "team": "LAR",
+   "player_key": "470.p.33413",
+   "name": "Travis Etienne Jr.",
+   "team": "NO",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -110,9 +110,25 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 11,
+   "bye_week": 8,
    "slot": "W/R/T",
    "starting": true
+  },
+  {
+   "player_key": "470.p.42796",
+   "name": "Emmett Johnson",
+   "team": "KC",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.41922",
@@ -137,22 +153,6 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.33996",
-   "name": "Kenneth Walker III",
-   "team": "KC",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
     "W/R/T"
    ],
    "status": "",
