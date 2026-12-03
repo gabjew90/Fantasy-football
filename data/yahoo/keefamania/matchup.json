@@ -10,14 +10,14 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 107.75,
+  "projected_points": 108.29,
   "win_probability": 0.53
  },
  "opponent": {
   "team_key": "470.l.49649.t.6",
   "name": "Chubby Chubas",
   "points": 0.0,
-  "projected_points": 104.91,
+  "projected_points": 104.64,
   "win_probability": 0.47,
   "players": [
    {
@@ -116,6 +116,22 @@
     "starting": true
    },
    {
+    "player_key": "470.p.40231",
+    "name": "Chris Rodriguez Jr.",
+    "team": "Jax",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
+    "slot": "W/R/T",
+    "starting": true
+   },
+   {
     "player_key": "470.p.31896",
     "name": "DK Metcalf",
     "team": "Pit",
@@ -128,8 +144,8 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 9,
-    "slot": "W/R/T",
-    "starting": true
+    "slot": "BN",
+    "starting": false
    },
    {
     "player_key": "470.p.33991",
@@ -175,22 +191,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 13,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.40231",
-    "name": "Chris Rodriguez Jr.",
-    "team": "Jax",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 7,
     "slot": "BN",
     "starting": false
    },
