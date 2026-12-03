@@ -255,24 +255,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.34047",
-   "name": "Rachaad White",
-   "team": "Was",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 49,
-   "percent_owned_change": -6,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.31010",
    "name": "Courtland Sutton",
    "team": "Den",
@@ -287,6 +269,24 @@
    "bye_week": 10,
    "percent_owned": 48,
    "percent_owned_change": -3,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.34047",
+   "name": "Rachaad White",
+   "team": "Was",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 48,
+   "percent_owned_change": -7,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -325,25 +325,6 @@
    "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2026-12-05"
-  },
-  {
-   "player_key": "470.p.33538",
-   "name": "Kenny Gainwell",
-   "team": "TB",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "IR",
-   "status_full": "Injured Reserve",
-   "injury_note": "Shoulder",
-   "bye_week": 10,
-   "percent_owned": 45,
-   "percent_owned_change": -8,
-   "availability": "waivers",
-   "waiver_date": "2026-12-04"
   },
   {
    "player_key": "470.p.100009",
@@ -397,6 +378,25 @@
    "percent_owned_change": -4,
    "availability": "free agent",
    "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.33538",
+   "name": "Kenny Gainwell",
+   "team": "TB",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Shoulder",
+   "bye_week": 10,
+   "percent_owned": 44,
+   "percent_owned_change": -9,
+   "availability": "waivers",
+   "waiver_date": "2026-12-04"
   },
   {
    "player_key": "470.p.100008",
@@ -1362,24 +1362,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.30125",
-   "name": "Deshaun Watson",
-   "team": "Cle",
-   "position": "QB",
-   "eligible_positions": [
-    "QB",
-    "IR"
-   ],
-   "status": "IR",
-   "status_full": "Injured Reserve",
-   "injury_note": "Knee - ACL",
-   "bye_week": 11,
-   "percent_owned": 18,
-   "percent_owned_change": -34,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.41904",
    "name": "Elic Ayomanor",
    "team": "Ten",
@@ -1412,6 +1394,24 @@
    "bye_week": 8,
    "percent_owned": 18,
    "percent_owned_change": -6,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.30125",
+   "name": "Deshaun Watson",
+   "team": "Cle",
+   "position": "QB",
+   "eligible_positions": [
+    "QB",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Knee - ACL",
+   "bye_week": 11,
+   "percent_owned": 17,
+   "percent_owned_change": -35,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1540,24 +1540,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.34357",
-   "name": "Bam Knight",
-   "team": "Ari",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "D",
-   "status_full": "Doubtful",
-   "injury_note": "Back",
-   "bye_week": 14,
-   "percent_owned": 15,
-   "percent_owned_change": -4,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.31906",
    "name": "Devin Singletary",
    "team": "NYG",
@@ -1608,6 +1590,24 @@
    "bye_week": 10,
    "percent_owned": 15,
    "percent_owned_change": 15,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.34357",
+   "name": "Bam Knight",
+   "team": "Ari",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "D",
+   "status_full": "Doubtful",
+   "injury_note": "Back",
+   "bye_week": 14,
+   "percent_owned": 14,
+   "percent_owned_change": -5,
    "availability": "free agent",
    "waiver_date": ""
   },
