@@ -9,15 +9,15 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 0.0,
-  "projected_points": 108.29,
+  "points": 44.7,
+  "projected_points": 108.61,
   "win_probability": 0.53
  },
  "opponent": {
   "team_key": "470.l.49649.t.6",
   "name": "Chubby Chubas",
   "points": 0.0,
-  "projected_points": 104.65,
+  "projected_points": 103.96,
   "win_probability": 0.47,
   "players": [
    {
@@ -140,9 +140,9 @@
      "WR",
      "W/R/T"
     ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Groin",
     "bye_week": 9,
     "slot": "BN",
     "starting": false
@@ -160,21 +160,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 13,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.25812",
-    "name": "Kirk Cousins",
-    "team": "Min",
-    "position": "QB",
-    "eligible_positions": [
-     "QB"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 6,
     "slot": "BN",
     "starting": false
    },
@@ -223,6 +208,21 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 10,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.40029",
+    "name": "Bryce Young",
+    "team": "Car",
+    "position": "QB",
+    "eligible_positions": [
+     "QB"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 5,
     "slot": "BN",
     "starting": false
    },
