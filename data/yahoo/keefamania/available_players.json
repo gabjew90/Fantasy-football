@@ -75,25 +75,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.31883",
-   "name": "A.J. Brown",
-   "team": "NE",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "IR",
-   "status_full": "Injured Reserve",
-   "injury_note": "Hamstring",
-   "bye_week": 11,
-   "percent_owned": 66,
-   "percent_owned_change": -6,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40168",
    "name": "Puka Nacua",
    "team": "LAR",
@@ -111,6 +92,25 @@
    "percent_owned_change": -5,
    "availability": "waivers",
    "waiver_date": "2026-12-09"
+  },
+  {
+   "player_key": "470.p.31883",
+   "name": "A.J. Brown",
+   "team": "NE",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Hamstring",
+   "bye_week": 11,
+   "percent_owned": 65,
+   "percent_owned_change": -7,
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.40078",
@@ -1206,6 +1206,24 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.30423",
+   "name": "Austin Ekeler",
+   "team": "Was",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Knee",
+   "bye_week": 7,
+   "percent_owned": 20,
+   "percent_owned_change": 6,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.40971",
    "name": "MarShawn Lloyd",
    "team": "GB",
@@ -1256,24 +1274,6 @@
    "bye_week": 13,
    "percent_owned": 20,
    "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.30423",
-   "name": "Austin Ekeler",
-   "team": "Was",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Knee",
-   "bye_week": 7,
-   "percent_owned": 19,
-   "percent_owned_change": 5,
    "availability": "free agent",
    "waiver_date": ""
   },
