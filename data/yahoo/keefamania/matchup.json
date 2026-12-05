@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 44.7,
-  "projected_points": 108.61,
-  "win_probability": 0.53
+  "projected_points": 108.33,
+  "win_probability": 0.51
  },
  "opponent": {
   "team_key": "470.l.49649.t.6",
   "name": "Chubby Chubas",
   "points": 0.0,
-  "projected_points": 103.96,
-  "win_probability": 0.47,
+  "projected_points": 104.77,
+  "win_probability": 0.49,
   "players": [
    {
     "player_key": "470.p.40030",
@@ -140,9 +140,9 @@
      "WR",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Groin",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 9,
     "slot": "BN",
     "starting": false
