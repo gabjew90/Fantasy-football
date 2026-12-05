@@ -866,6 +866,24 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.31906",
+   "name": "Devin Singletary",
+   "team": "NYG",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "percent_owned": 29,
+   "percent_owned_change": 16,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.100028",
    "name": "Commanders",
    "team": "Was",
@@ -879,24 +897,6 @@
    "bye_week": 7,
    "percent_owned": 28,
    "percent_owned_change": -14,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.31906",
-   "name": "Devin Singletary",
-   "team": "NYG",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 8,
-   "percent_owned": 28,
-   "percent_owned_change": 15,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1316,23 +1316,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100006",
-   "name": "Cowboys",
-   "team": "Dal",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 14,
-   "percent_owned": 19,
-   "percent_owned_change": -12,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40889",
    "name": "Michael Penix Jr.",
    "team": "Atl",
@@ -1363,6 +1346,23 @@
    "bye_week": 7,
    "percent_owned": 18,
    "percent_owned_change": -7,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.100006",
+   "name": "Cowboys",
+   "team": "Dal",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 14,
+   "percent_owned": 18,
+   "percent_owned_change": -13,
    "availability": "free agent",
    "waiver_date": ""
   },
