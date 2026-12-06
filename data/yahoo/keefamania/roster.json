@@ -91,9 +91,9 @@
     "TE",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Concussion",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "TE",
    "starting": true
@@ -127,23 +127,6 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 5,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.41922",
-   "name": "Cam Skattebo",
-   "team": "NYG",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Calf",
-   "bye_week": 8,
    "slot": "BN",
    "starting": false
   },
@@ -212,6 +195,23 @@
    "starting": false
   },
   {
+   "player_key": "470.p.41922",
+   "name": "Cam Skattebo",
+   "team": "NYG",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Calf",
+   "bye_week": 8,
+   "slot": "IR",
+   "starting": false
+  },
+  {
    "player_key": "470.p.33537",
    "name": "Evan McPherson",
    "team": "Cin",
@@ -227,6 +227,21 @@
    "starting": true
   },
   {
+   "player_key": "470.p.100009",
+   "name": "Packers",
+   "team": "GB",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "DEF",
+   "starting": true
+  },
+  {
    "player_key": "470.p.100003",
    "name": "Bears",
    "team": "Chi",
@@ -238,8 +253,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 10,
-   "slot": "DEF",
-   "starting": true
+   "slot": "BN",
+   "starting": false
   }
  ]
 }
