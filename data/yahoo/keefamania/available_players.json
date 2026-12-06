@@ -1562,23 +1562,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100020",
-   "name": "Jets",
-   "team": "NYJ",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "percent_owned": 13,
-   "percent_owned_change": -22,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.33973",
    "name": "Treylon Burks",
    "team": "Was",
@@ -1630,6 +1613,41 @@
    "bye_week": 14,
    "percent_owned": 12,
    "percent_owned_change": -7,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.40707",
+   "name": "Emanuel Wilson",
+   "team": "Sea",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "percent_owned": 12,
+   "percent_owned_change": 4,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.100020",
+   "name": "Jets",
+   "team": "NYJ",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "percent_owned": 12,
+   "percent_owned_change": -23,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1724,43 +1742,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.40707",
-   "name": "Emanuel Wilson",
-   "team": "Sea",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "percent_owned": 11,
-   "percent_owned_change": 3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.42859",
-   "name": "Seth McGowan",
-   "team": "Ind",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Hamstring",
-   "bye_week": 13,
-   "percent_owned": 11,
-   "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.41930",
    "name": "Shedeur Sanders",
    "team": "Cle",
@@ -1793,6 +1774,25 @@
    "bye_week": 10,
    "percent_owned": 11,
    "percent_owned_change": 2,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.42859",
+   "name": "Seth McGowan",
+   "team": "Ind",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Hamstring",
+   "bye_week": 13,
+   "percent_owned": 10,
+   "percent_owned_change": -4,
    "availability": "free agent",
    "waiver_date": ""
   }
