@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 44.7,
-  "projected_points": 109.21,
-  "win_probability": 0.53
+  "points": 122.6,
+  "projected_points": 109.38,
+  "win_probability": 1.0
  },
  "opponent": {
   "team_key": "470.l.49649.t.6",
   "name": "Chubby Chubas",
-  "points": 0.0,
-  "projected_points": 104.29,
-  "win_probability": 0.47,
+  "points": 71.02,
+  "projected_points": 105.62,
+  "win_probability": 0.0,
   "players": [
    {
     "player_key": "470.p.40030",

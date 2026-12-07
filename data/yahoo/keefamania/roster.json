@@ -59,9 +59,9 @@
     "WR",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Ankle",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "WR",
    "starting": true
