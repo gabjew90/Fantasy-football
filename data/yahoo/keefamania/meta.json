@@ -1,14 +1,14 @@
 {
  "ok": true,
- "pulled_at_utc": "2026-12-07T13:00:02Z",
+ "pulled_at_utc": "2026-12-08T11:00:02Z",
  "league": "keefamania",
  "league_key": "470.l.49649",
  "team_key": "470.l.49649.t.3",
- "week": 13,
+ "week": 14,
  "counts": {
   "roster_players": 16,
   "available_players": 100,
-  "available_in_league": 1042
+  "available_in_league": 1041
  },
  "source": "Yahoo Fantasy Sports API, read-only"
 }
