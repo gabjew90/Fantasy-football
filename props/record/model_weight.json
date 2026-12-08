@@ -25,14 +25,14 @@
   "engine": "props-v1.67",
   "estimated": true,
   "gate_open": false,
-  "hi": 0.342,
+  "hi": 0.334,
   "level": 0.95,
-  "lo": -0.252,
+  "lo": -0.239,
   "model_id": "eec5280951ccd6d79ad81be4fa83cfb857196ce17afd726aecbac37513543d29",
-  "n_calls": 3234,
+  "n_calls": 3582,
   "next_review": 18,
   "review_week": 12,
-  "w_model": 0.02,
+  "w_model": 0.028,
   "weeks": [
    5,
    6,
@@ -41,7 +41,8 @@
    9,
    10,
    11,
-   12
+   12,
+   13
   ]
  },
  "engines": [
@@ -212,14 +213,14 @@
    "engine": "props-v1.67",
    "estimated": true,
    "gate_open": false,
-   "hi": 0.342,
+   "hi": 0.334,
    "level": 0.95,
-   "lo": -0.252,
+   "lo": -0.239,
    "model_id": "eec5280951ccd6d79ad81be4fa83cfb857196ce17afd726aecbac37513543d29",
-   "n_calls": 3234,
+   "n_calls": 3582,
    "next_review": 18,
    "review_week": 12,
-   "w_model": 0.02,
+   "w_model": 0.028,
    "weeks": [
     5,
     6,
@@ -228,7 +229,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
    ]
   }
  ],
@@ -257,13 +259,13 @@
   },
   "estimated": true,
   "gate_open": false,
-  "hi": 0.289,
+  "hi": 0.298,
   "level": 0.95,
-  "lo": -0.175,
-  "n_calls": 5569,
+  "lo": -0.166,
+  "n_calls": 5917,
   "next_review": 18,
   "review_week": 12,
-  "w_model": 0.043,
+  "w_model": 0.044,
   "weeks": [
    2,
    3,
@@ -275,10 +277,11 @@
    9,
    10,
    11,
-   12
+   12,
+   13
   ]
  },
  "rule": "decided only at the week 8, 12, 18 reviews, on the calls through that week: labels return only when the whole 98.3% interval of the model's weight is above zero AND the top-tier calls' net per $100 at Sleeper's recorded prices has its whole 98.3% interval above zero (3 looks share one 5%)",
  "season": 2026,
- "updated_utc": "2026-12-02T11:08:45Z"
+ "updated_utc": "2026-12-08T14:04:48Z"
 }
