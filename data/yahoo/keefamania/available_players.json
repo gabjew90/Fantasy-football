@@ -101,11 +101,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Shoulder",
    "bye_week": 10,
    "percent_owned": 63,
@@ -173,11 +172,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Concussion",
    "bye_week": 7,
    "percent_owned": 55,
@@ -901,24 +899,6 @@
    "waiver_date": "2026-12-09"
   },
   {
-   "player_key": "470.p.29344",
-   "name": "Tyler Higbee",
-   "team": "LAR",
-   "position": "TE",
-   "eligible_positions": [
-    "TE",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "percent_owned": 25,
-   "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2026-12-09"
-  },
-  {
    "player_key": "470.p.33998",
    "name": "Wan'Dale Robinson",
    "team": "Ten",
@@ -1005,6 +985,24 @@
    "bye_week": 8,
    "percent_owned": 24,
    "percent_owned_change": 0,
+   "availability": "waivers",
+   "waiver_date": "2026-12-09"
+  },
+  {
+   "player_key": "470.p.29344",
+   "name": "Tyler Higbee",
+   "team": "LAR",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "percent_owned": 24,
+   "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2026-12-09"
   },
@@ -1457,6 +1455,24 @@
    "waiver_date": "2026-12-09"
   },
   {
+   "player_key": "470.p.41860",
+   "name": "Pat Bryant",
+   "team": "Den",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "percent_owned": 15,
+   "percent_owned_change": 2,
+   "availability": "waivers",
+   "waiver_date": "2026-12-09"
+  },
+  {
    "player_key": "470.p.42838",
    "name": "Trey Smack",
    "team": "GB",
@@ -1563,24 +1579,6 @@
    "waiver_date": "2026-12-09"
   },
   {
-   "player_key": "470.p.41860",
-   "name": "Pat Bryant",
-   "team": "Den",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 10,
-   "percent_owned": 14,
-   "percent_owned_change": 1,
-   "availability": "waivers",
-   "waiver_date": "2026-12-09"
-  },
-  {
    "player_key": "470.p.33973",
    "name": "Treylon Burks",
    "team": "Was",
@@ -1611,8 +1609,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 7,
-   "percent_owned": 13,
-   "percent_owned_change": 1,
+   "percent_owned": 12,
+   "percent_owned_change": 0,
    "availability": "waivers",
    "waiver_date": "2026-12-09"
   },

@@ -201,11 +201,10 @@
    "position": "RB",
    "eligible_positions": [
     "RB",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Calf",
    "bye_week": 8,
    "slot": "IR",
