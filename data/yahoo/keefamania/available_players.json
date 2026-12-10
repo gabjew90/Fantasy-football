@@ -1579,23 +1579,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.30346",
-   "name": "Harrison Butker",
-   "team": "KC",
-   "position": "K",
-   "eligible_positions": [
-    "K"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "percent_owned": 14,
-   "percent_owned_change": -2,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40641",
    "name": "Keaton Mitchell",
    "team": "LAC",
@@ -1627,6 +1610,23 @@
    "bye_week": 13,
    "percent_owned": 13,
    "percent_owned_change": 5,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.30346",
+   "name": "Harrison Butker",
+   "team": "KC",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 13,
+   "percent_owned_change": -3,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1738,6 +1738,23 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.26534",
+   "name": "Justin Tucker",
+   "team": "KC",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 12,
+   "percent_owned_change": 5,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.34042",
    "name": "Malik Willis",
    "team": "Mia",
@@ -1770,24 +1787,6 @@
    "bye_week": 11,
    "percent_owned": 12,
    "percent_owned_change": -6,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.33973",
-   "name": "Treylon Burks",
-   "team": "Was",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 12,
-   "percent_owned_change": -2,
    "availability": "free agent",
    "waiver_date": ""
   }
