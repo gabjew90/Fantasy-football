@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 108.94,
-  "win_probability": 0.8
+  "projected_points": 114.93,
+  "win_probability": 0.67
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
   "points": 0.0,
-  "projected_points": 76.75,
-  "win_probability": 0.2,
+  "projected_points": 95.44,
+  "win_probability": 0.33,
   "players": [
    {
     "player_key": "470.p.9265",
@@ -28,9 +28,9 @@
     "eligible_positions": [
      "QB"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Shoulder",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 11,
     "slot": "QB",
     "starting": true
@@ -68,22 +68,6 @@
     "starting": true
    },
    {
-    "player_key": "470.p.42630",
-    "name": "Jordyn Tyson",
-    "team": "NO",
-    "position": "WR",
-    "eligible_positions": [
-     "WR",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 8,
-    "slot": "WR",
-    "starting": true
-   },
-   {
     "player_key": "470.p.41293",
     "name": "Jalen Coker",
     "team": "Car",
@@ -96,6 +80,22 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 5,
+    "slot": "WR",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.33989",
+    "name": "Christian Watson",
+    "team": "GB",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Ribs",
+    "bye_week": 11,
     "slot": "WR",
     "starting": true
    },
@@ -116,39 +116,6 @@
     "starting": true
    },
    {
-    "player_key": "470.p.34104",
-    "name": "Khalil Shakir",
-    "team": "Buf",
-    "position": "WR",
-    "eligible_positions": [
-     "WR",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 7,
-    "slot": "W/R/T",
-    "starting": true
-   },
-   {
-    "player_key": "470.p.42654",
-    "name": "Jadarian Price",
-    "team": "Sea",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T",
-     "IR"
-    ],
-    "status": "O",
-    "status_full": "Out",
-    "injury_note": "Knee - ACL",
-    "bye_week": 11,
-    "slot": "BN",
-    "starting": false
-   },
-   {
     "player_key": "470.p.40041",
     "name": "Jaxon Smith-Njigba",
     "team": "Sea",
@@ -161,13 +128,13 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 11,
-    "slot": "BN",
-    "starting": false
+    "slot": "W/R/T",
+    "starting": true
    },
    {
-    "player_key": "470.p.33989",
-    "name": "Christian Watson",
-    "team": "GB",
+    "player_key": "470.p.42630",
+    "name": "Jordyn Tyson",
+    "team": "NO",
     "position": "WR",
     "eligible_positions": [
      "WR",
@@ -176,6 +143,39 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
+    "bye_week": 8,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.34104",
+    "name": "Khalil Shakir",
+    "team": "Buf",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.42654",
+    "name": "Jadarian Price",
+    "team": "Sea",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T",
+     "IR"
+    ],
+    "status": "IR",
+    "status_full": "Injured Reserve",
+    "injury_note": "Knee - ACL",
     "bye_week": 11,
     "slot": "BN",
     "starting": false

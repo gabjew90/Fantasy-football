@@ -59,9 +59,9 @@
     "WR",
     "W/R/T"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Ankle",
    "bye_week": 11,
    "slot": "WR",
    "starting": true
@@ -91,9 +91,9 @@
     "TE",
     "W/R/T"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Groin",
    "bye_week": 11,
    "slot": "TE",
    "starting": true
@@ -163,22 +163,6 @@
    "starting": false
   },
   {
-   "player_key": "470.p.42813",
-   "name": "Josh Cameron",
-   "team": "Jax",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "slot": "BN",
-   "starting": false
-  },
-  {
    "player_key": "470.p.30295",
    "name": "Aaron Jones Sr.",
    "team": "Min",
@@ -207,7 +191,7 @@
    "status_full": "Questionable",
    "injury_note": "Calf",
    "bye_week": 8,
-   "slot": "IR",
+   "slot": "BN",
    "starting": false
   },
   {
@@ -226,21 +210,6 @@
    "starting": true
   },
   {
-   "player_key": "470.p.100009",
-   "name": "Packers",
-   "team": "GB",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "slot": "DEF",
-   "starting": true
-  },
-  {
    "player_key": "470.p.100003",
    "name": "Bears",
    "team": "Chi",
@@ -252,6 +221,21 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 10,
+   "slot": "DEF",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.100009",
+   "name": "Packers",
+   "team": "GB",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
    "slot": "BN",
    "starting": false
   }
