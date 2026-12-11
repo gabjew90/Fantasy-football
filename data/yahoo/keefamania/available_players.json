@@ -197,8 +197,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
-   "percent_owned": 60,
-   "percent_owned_change": -4,
+   "percent_owned": 59,
+   "percent_owned_change": -5,
    "availability": "waivers",
    "waiver_date": "2026-12-12"
   },
@@ -303,8 +303,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
-   "percent_owned": 53,
-   "percent_owned_change": -17,
+   "percent_owned": 52,
+   "percent_owned_change": -18,
    "availability": "waivers",
    "waiver_date": "2026-12-12"
   },
@@ -1152,6 +1152,23 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.100029",
+   "name": "Panthers",
+   "team": "Car",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 23,
+   "percent_owned_change": 14,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.31908",
    "name": "Terry McLaurin",
    "team": "Was",
@@ -1239,23 +1256,6 @@
    "bye_week": 14,
    "percent_owned": 22,
    "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.100029",
-   "name": "Panthers",
-   "team": "Car",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "percent_owned": 22,
-   "percent_owned_change": 13,
    "availability": "free agent",
    "waiver_date": ""
   },
