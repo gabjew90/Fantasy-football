@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 114.55,
-  "win_probability": 0.67
+  "projected_points": 114.83,
+  "win_probability": 0.69
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
   "points": 0.0,
-  "projected_points": 95.27,
-  "win_probability": 0.33,
+  "projected_points": 93.14,
+  "win_probability": 0.31,
   "players": [
    {
     "player_key": "470.p.9265",
@@ -44,9 +44,9 @@
      "RB",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Toe",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 11,
     "slot": "RB",
     "starting": true
@@ -92,9 +92,9 @@
      "WR",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Ribs",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 11,
     "slot": "WR",
     "starting": true

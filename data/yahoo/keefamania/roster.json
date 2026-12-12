@@ -59,9 +59,9 @@
     "WR",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Ankle",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "WR",
    "starting": true
@@ -91,9 +91,9 @@
     "TE",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Groin",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "TE",
    "starting": true
@@ -187,9 +187,9 @@
     "RB",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Calf",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 8,
    "slot": "BN",
    "starting": false
