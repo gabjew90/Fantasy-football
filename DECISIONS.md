@@ -9566,3 +9566,18 @@ one set of games.
   folder.
 - **Seen, not changed.** `build_wr.py` writes one small field (`tprr_avg`) with its two keys in an order
   that varies from run to run. The values are the same and the page reads by key.
+
+## 2026-12-13 (257) -- the Keefamania export carries the standings and the whole scoreboard (the user's request)
+
+- **The request.** Two more files on every run of #255's export: `standings.json` (every team's name,
+  manager, rank, W-L-T, points for, points against, streak) and `scoreboard.json` (every matchup of the
+  current week, both teams' scores and projections). Still read-only, credentials where they were.
+- **Managers are named now.** #255 left manager nicknames out because the repo is public. The user asked
+  for the manager by name, and the same ten nicknames were already public in state/keefamania/yahoo/, so
+  `standings.json` carries the nickname and nothing else of the manager record (Yahoo also sends a guid, a
+  photo link and, on the caller's own team, an email). The matchup files keep team names only and
+  share the `team_key`.
+- **One more Yahoo call a run.** The standings are a new call; the scoreboard was already read for
+  `matchup.json`, which is now taken from the same rows, so the two files cannot disagree.
+- **Failure.** Standings with no teams, or a scoreboard with no matchups, fail the pull like any other bad
+  answer: meta.json says so and nothing is pushed.
