@@ -310,6 +310,24 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.31056",
+   "name": "Mark Andrews",
+   "team": "Bal",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "percent_owned": 49,
+   "percent_owned_change": 1,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.30227",
    "name": "Samaje Perine",
    "team": "Cin",
@@ -324,24 +342,6 @@
    "bye_week": 6,
    "percent_owned": 49,
    "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.31056",
-   "name": "Mark Andrews",
-   "team": "Bal",
-   "position": "TE",
-   "eligible_positions": [
-    "TE",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "percent_owned": 48,
-   "percent_owned_change": 0,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1279,24 +1279,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.30423",
-   "name": "Austin Ekeler",
-   "team": "Was",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 20,
-   "percent_owned_change": -2,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.26662",
    "name": "Geno Smith",
    "team": "NYJ",
@@ -1345,6 +1327,24 @@
    "bye_week": 13,
    "percent_owned": 20,
    "percent_owned_change": -1,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.30423",
+   "name": "Austin Ekeler",
+   "team": "Was",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 19,
+   "percent_owned_change": -3,
    "availability": "free agent",
    "waiver_date": ""
   },
