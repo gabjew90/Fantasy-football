@@ -1,0 +1,120 @@
+{
+ "week": 14,
+ "matchups": [
+  {
+   "week_start": "2026-12-08",
+   "week_end": "2026-12-14",
+   "status": "midevent",
+   "is_playoffs": false,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.1",
+     "name": "QuAck Attack (Simon)",
+     "points": 38.78,
+     "projected_points": 116.33,
+     "win_probability": 0.28
+    },
+    {
+     "team_key": "470.l.49649.t.6",
+     "name": "Chubby Chubas",
+     "points": 74.0,
+     "projected_points": 112.81,
+     "win_probability": 0.72
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-08",
+   "week_end": "2026-12-14",
+   "status": "midevent",
+   "is_playoffs": false,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.2",
+     "name": "Mumpfield & Sons",
+     "points": 8.9,
+     "projected_points": 99.21,
+     "win_probability": 0.49
+    },
+    {
+     "team_key": "470.l.49649.t.4",
+     "name": "Angle Lockers (10-0-0)",
+     "points": 35.56,
+     "projected_points": 102.42,
+     "win_probability": 0.51
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-08",
+   "week_end": "2026-12-14",
+   "status": "midevent",
+   "is_playoffs": false,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.3",
+     "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
+     "points": 58.36,
+     "projected_points": 116.3,
+     "win_probability": 0.76
+    },
+    {
+     "team_key": "470.l.49649.t.10",
+     "name": "Beastmode",
+     "points": 4.4,
+     "projected_points": 94.41,
+     "win_probability": 0.24
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-08",
+   "week_end": "2026-12-14",
+   "status": "midevent",
+   "is_playoffs": false,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.5",
+     "name": "Off in Chapel",
+     "points": 43.6,
+     "projected_points": 95.69,
+     "win_probability": 0.38
+    },
+    {
+     "team_key": "470.l.49649.t.7",
+     "name": "WHISTLE/KEIBLER (STAN)",
+     "points": 26.8,
+     "projected_points": 112.16,
+     "win_probability": 0.62
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-08",
+   "week_end": "2026-12-14",
+   "status": "midevent",
+   "is_playoffs": false,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.8",
+     "name": "Kelvin's Frontline Penetration",
+     "points": 47.84,
+     "projected_points": 110.03,
+     "win_probability": 0.58
+    },
+    {
+     "team_key": "470.l.49649.t.9",
+     "name": "Endzone Zack",
+     "points": 56.4,
+     "projected_points": 125.12,
+     "win_probability": 0.42
+    }
+   ]
+  }
+ ]
+}
