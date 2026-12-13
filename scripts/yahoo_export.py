@@ -6,6 +6,8 @@ What it writes, into data/yahoo/<league>/ (overwritten each run, one file per it
   league.json             the league and its current week
   roster.json             my roster: every player's slot and injury status
   matchup.json            this week's matchup: both teams' points, projections, and the opponent's roster
+  standings.json          every team's manager, rank, record, points for and against, and streak
+  scoreboard.json         every matchup this week: both teams' points and projections
   available_players.json  the 100 most-rostered players nobody owns (free agents and players on waivers), from every page of the pool
   meta.json               when the pull ran (UTC) and whether it worked
 
@@ -46,9 +48,10 @@ sys.path.insert(0, str(ROOT))
 TOP_N = 100          # available players kept, by percent rostered
 PAGE = 25            # Yahoo returns at most 25 players a call
 MAX_PAGES = 80       # 2,000 players: about twice what a league's pool has held; a guard, not a setting
-DATA_FILES = ("league.json", "roster.json", "matchup.json", "available_players.json")
+DATA_FILES = ("league.json", "roster.json", "matchup.json", "standings.json", "scoreboard.json", "available_players.json")
 META = "meta.json"
 BENCH_SLOTS = ("BN", "IR", "IR+", "NA")
+HIDDEN = "--hidden--"                                       # what Yahoo sends for a field its owner keeps private
 
 
 class ExportError(RuntimeError):
@@ -122,12 +125,40 @@ def player_row(player: list) -> dict:
 def team_row(team: list) -> dict:
     """A team in a matchup: who it is and its score lines."""
     info, stats = flat(team[0]), flat(team[1:])
-    return {                                                # no manager nickname: the repo is public and the team name is enough
+    return {                                                # no manager nickname: standings.json has it, beside the same team_key
         "team_key": info.get("team_key"),
         "name": info.get("name"),
         "points": _num((stats.get("team_points") or {}).get("total")),
         "projected_points": _num((stats.get("team_projected_points") or {}).get("total")),
         "win_probability": _num(stats.get("win_probability")),
+    }
+
+
+def matchup_row(m: dict) -> dict:
+    """One matchup of the scoreboard: its dates, its state and both teams' score lines."""
+    return {"week_start": m.get("week_start"), "week_end": m.get("week_end"), "status": m.get("status"),
+            "is_playoffs": str(m.get("is_playoffs")) == "1", "is_consolation": str(m.get("is_consolation")) == "1",
+            "teams": [team_row(t) for t in items((m.get("0") or {}).get("teams"), "team")]}
+
+
+def standings_row(team: list) -> dict:
+    """One team in the standings. Of the manager only the nickname is taken (the user's call, DECISIONS #257): Yahoo's payload also
+    carries an email on the caller's own team, a guid and a photo link, and the repo is public."""
+    info, st = flat(team[0]), flat(team[1:]).get("team_standings") or {}
+    won = st.get("outcome_totals") or {}
+    wins, losses, ties = (_int(won.get(k)) or 0 for k in ("wins", "losses", "ties"))
+    streak = st.get("streak") or {}                         # absent before the first game
+    kind = {"win": "W", "loss": "L", "tie": "T"}.get(streak.get("type"), "")
+    names = [(m.get("manager") or {}).get("nickname") for m in info.get("managers") or [] if isinstance(m, dict)]
+    return {
+        "rank": _int(st.get("rank")),
+        "team_key": info.get("team_key"),
+        "name": info.get("name"),
+        "manager": ", ".join(n for n in names if n and n != HIDDEN),       # co-managers share a team
+        "record": f"{wins}-{losses}-{ties}", "wins": wins, "losses": losses, "ties": ties,
+        "points_for": _num(st.get("points_for")),
+        "points_against": _num(st.get("points_against")),
+        "streak": f"{kind}{_int(streak.get('value')) or 0}" if kind else "",
     }
 
 
@@ -166,18 +197,26 @@ def pull(cfg, get) -> dict[str, dict]:
 
     board = flat(get(f"league/{league_key}/scoreboard;week={week}")["fantasy_content"]["league"][1:]).get("scoreboard") or {}
     matchup = {"week": week, "found": False, "note": "No matchup for this team this week (a bye, or the season is over)."}
-    for m in items((board.get("0") or {}).get("matchups"), "matchup"):
-        teams = [team_row(t) for t in items((m.get("0") or {}).get("teams"), "team")]
-        mine = [t for t in teams if t["team_key"] == team_key]
+    every = [matchup_row(m) for m in items((board.get("0") or {}).get("matchups"), "matchup")]
+    if not every:                                           # the week is capped at the league's last, so there is always one
+        raise ExportError(f"Yahoo's scoreboard for week {week} came back with no matchups")
+    scoreboard = {"week": week, "matchups": every}
+    for m in every:
+        mine = [t for t in m["teams"] if t["team_key"] == team_key]
         if not mine:
             continue
-        opp = next((t for t in teams if t["team_key"] != team_key), None)
-        matchup = {"week": week, "found": True, "week_start": m.get("week_start"), "week_end": m.get("week_end"), "status": m.get("status"),
-                   "is_playoffs": str(m.get("is_playoffs")) == "1", "is_consolation": str(m.get("is_consolation")) == "1",
-                   "me": mine[0], "opponent": opp}
+        opp = next((t for t in m["teams"] if t["team_key"] != team_key), None)
+        matchup = {"week": week, "found": True, **{k: v for k, v in m.items() if k != "teams"}, "me": mine[0], "opponent": opp}
         if opp and opp.get("team_key"):
             matchup["opponent"] = dict(opp, players=roster_of(get, opp["team_key"], week)[1])
         break
+
+    table = flat(flat(get(f"league/{league_key}/standings")["fantasy_content"]["league"][1:]).get("standings"))
+    rows = [standings_row(t) for t in items(table.get("teams"), "team")]
+    if not rows:
+        raise ExportError("Yahoo's standings came back with no teams")
+    rows.sort(key=lambda r: r["rank"] or len(rows) + 1)     # Yahoo's order is kept for teams it has not ranked
+    standings = {"week": week, "note": "Finished weeks only; this week's live scores are in scoreboard.json.", "teams": rows}
 
     # everyone nobody owns (free agents and waivers together), then the most-rostered 100: Yahoo cannot sort by it
     pool, pages, complete = [], 0, False
@@ -199,7 +238,8 @@ def pull(cfg, get) -> dict[str, dict]:
                  "complete": complete, "players": uniq[:TOP_N]}
     if not complete:
         available["note"] = f"Stopped after {pages} pages: the list may miss a highly rostered player."
-    return {"league.json": league, "roster.json": roster, "matchup.json": matchup, "available_players.json": available}
+    return {"league.json": league, "roster.json": roster, "matchup.json": matchup, "standings.json": standings,
+            "scoreboard.json": scoreboard, "available_players.json": available}
 
 
 def retrying(call, on: tuple, tries: int = 3, pause: float = 2.0, sleep=time.sleep):
@@ -252,6 +292,8 @@ def run(cfg, get, out: Path, when: str) -> bool:
     dump(out / META, {"ok": True, "pulled_at_utc": when, "league": cfg.league_name, "league_key": files["league.json"]["league_key"],
                       "team_key": files["roster.json"]["team_key"], "week": files["league.json"]["current_week"],
                       "counts": {"roster_players": len(files["roster.json"]["players"]),
+                                 "standings_teams": len(files["standings.json"]["teams"]),
+                                 "matchups": len(files["scoreboard.json"]["matchups"]),
                                  "available_players": len(files["available_players.json"]["players"]),
                                  "available_in_league": files["available_players.json"]["available_in_league"]},
                       "source": "Yahoo Fantasy Sports API, read-only"})
@@ -347,6 +389,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[yahoo-export] {when} FAILED: {meta['error']}. Nothing pushed.")
         return 3
     print(f"[yahoo-export] {when} ok: week {meta['week']}, {meta['counts']['roster_players']} roster players, "
+          f"{meta['counts']['standings_teams']} teams, {meta['counts']['matchups']} matchups, "
           f"{meta['counts']['available_players']} of {meta['counts']['available_in_league']} available players -> {out}")
     if not args.push:
         return 0

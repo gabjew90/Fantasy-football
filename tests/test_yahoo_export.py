@@ -58,7 +58,21 @@ def roster_body(key, name, rows):
     return {"fantasy_content": {"team": [[{"team_key": key}, {"name": name}], {"roster": {"coverage_type": "week", "week": "12", "0": {"players": coll(rows)}}}]}}
 
 
-def fake_get(pool, matchups=None, calls=None, week="12", end_week="17"):
+def standing(key, name, managers, rank, w, l, t, pf, pa, streak):
+    """One team as Yahoo's standings send it (2026-12-13): counts as strings, ties and points against as numbers."""
+    st = {"rank": rank, "playoff_seed": rank, "outcome_totals": {"wins": w, "losses": l, "ties": t, "percentage": ".500"}, "points_for": pf, "points_against": pa}
+    if streak:
+        st["streak"] = {"type": streak[0], "value": streak[1]}
+    ms = [{"manager": {"manager_id": "1", "nickname": n, "guid": "GUID-X", "email": "x@example.com", "image_url": "https://photo"}} for n in managers]
+    return {"team": [[{"team_key": key}, {"team_id": key[-1]}, {"name": name}, [], {"managers": ms}, []],
+                     {"team_points": {"coverage_type": "season", "total": pf}}, {"team_standings": st}]}
+
+
+TABLE = [standing(ME, "JJ", ["Gabriel"], "2", "5", "8", 0, "1452.14", 1466.1399999999999, ("win", "1")),
+         standing(OPP, "QuAck Attack", ["Simon", "Sam"], "1", "11", "2", 1, "1642.28", 1425.96, ("loss", "6"))]
+
+
+def fake_get(pool, matchups=None, calls=None, week="12", end_week="17", table=None):
     """A stand-in for yahoo_api.get over a fixed league: `pool` is the available players in Yahoo's order."""
     matchups = [[team(OPP, "QuAck Attack", "Simon", "40.00", "111.65", 0.77), team(ME, "JJ", "Gabriel", "55.50", "98.10", 0.23)]] if matchups is None else matchups
 
@@ -77,6 +91,8 @@ def fake_get(pool, matchups=None, calls=None, week="12", end_week="17"):
             ms = coll([{"matchup": {"week": "12", "week_start": "2026-11-24", "week_end": "2026-11-30", "status": "midevent", "is_playoffs": "0",
                                     "is_consolation": "0", "0": {"teams": coll(m)}}} for m in matchups])
             return {"fantasy_content": {"league": [{"league_key": LK}, {"scoreboard": {"week": "12", "0": {"matchups": ms}}}]}}
+        if path == f"league/{LK}/standings":
+            return {"fantasy_content": {"league": [{"league_key": LK}, {"standings": [{"teams": coll(TABLE if table is None else table)}]}]}}
         m = __import__("re").fullmatch(rf"league/{LK}/players;status=A;sort=AR;start=(\d+);count=25;out=percent_owned,ownership", path)
         assert m, path
         page = pool[int(m.group(1)):int(m.group(1)) + 25]
@@ -116,6 +132,53 @@ def test_the_matchup_is_mine_whichever_side_yahoo_lists_me_on():
 def test_a_week_with_no_matchup_says_so_instead_of_failing():
     m = X.pull(Cfg(), fake_get(pool_of(1), matchups=[[team("470.l.49649.t.5", "A", "x", "1", "2", 0.5), team("470.l.49649.t.6", "B", "y", "3", "4", 0.5)]]))["matchup.json"]
     assert m["found"] is False and "No matchup" in m["note"]
+
+
+def test_the_standings_carry_every_team_in_rank_order():
+    s = X.pull(Cfg(), fake_get(pool_of(1)))["standings.json"]
+    assert s["week"] == 12 and [t["rank"] for t in s["teams"]] == [1, 2]                # Yahoo listed them the other way round here
+    assert s["teams"][1] == {"rank": 2, "team_key": ME, "name": "JJ", "manager": "Gabriel", "record": "5-8-0", "wins": 5, "losses": 8, "ties": 0,
+                             "points_for": 1452.14, "points_against": 1466.14, "streak": "W1"}
+    top = s["teams"][0]
+    assert (top["manager"], top["record"], top["streak"]) == ("Simon, Sam", "11-2-1", "L6")   # co-managers, a tie, a losing streak
+
+
+def test_the_standings_take_only_the_managers_nickname():
+    """The repo is public: Yahoo's payload also holds an email, a guid and a photo link."""
+    text = json.dumps(X.pull(Cfg(), fake_get(pool_of(1))))
+    assert "Simon" in text and not [w for w in ("GUID-X", "example.com", "photo", "guid", "email", "image_url") if w in text]
+
+
+def test_a_hidden_manager_is_left_blank():
+    table = [standing(ME, "JJ", ["--hidden--"], "1", "5", "8", 0, "1", 1, ("win", "1")), standing(OPP, "Q", ["--hidden--", "Sam"], "2", "5", "8", 0, "1", 1, ("tie", "2"))]
+    s = X.pull(Cfg(), fake_get(pool_of(1), table=table))["standings.json"]["teams"]
+    assert [(t["manager"], t["streak"]) for t in s] == [("", "W1"), ("Sam", "T2")]
+
+
+def test_standings_before_the_first_game_and_with_no_teams():
+    table = [standing(ME, "JJ", ["Gabriel"], "", "0", "0", 0, "0", 0, None), standing(OPP, "QuAck Attack", [], "", "0", "0", 0, "0", 0, None)]
+    s = X.pull(Cfg(), fake_get(pool_of(1), table=table))["standings.json"]["teams"]
+    assert [t["name"] for t in s] == ["JJ", "QuAck Attack"]                              # unranked: Yahoo's order
+    assert (s[0]["rank"], s[0]["record"], s[0]["streak"], s[0]["points_for"], s[1]["manager"]) == (None, "0-0-0", "", 0.0, "")
+    with pytest.raises(X.ExportError, match="no teams"):                                # an empty table is a bad answer, not a league without teams
+        X.pull(Cfg(), fake_get(pool_of(1), table=[]))
+
+
+def test_the_scoreboard_carries_every_matchup_from_one_call():
+    other = [team("470.l.49649.t.5", "A", "x", "1", "2", 0.5), team("470.l.49649.t.6", "B", "y", "3", "4", 0.5)]
+    mine = [team(OPP, "QuAck Attack", "Simon", "40.00", "111.65", 0.77), team(ME, "JJ", "Gabriel", "55.50", "98.10", 0.23)]
+    calls = []
+    out = X.pull(Cfg(), fake_get(pool_of(1), matchups=[other, mine], calls=calls))
+    b = out["scoreboard.json"]
+    assert b["week"] == 12 and [[t["name"] for t in m["teams"]] for m in b["matchups"]] == [["A", "B"], ["QuAck Attack", "JJ"]]
+    assert b["matchups"][0] == {"week_start": "2026-11-24", "week_end": "2026-11-30", "status": "midevent", "is_playoffs": False, "is_consolation": False,
+                                "teams": [{"team_key": "470.l.49649.t.5", "name": "A", "points": 1.0, "projected_points": 2.0, "win_probability": 0.5},
+                                          {"team_key": "470.l.49649.t.6", "name": "B", "points": 3.0, "projected_points": 4.0, "win_probability": 0.5}]}
+    assert out["matchup.json"]["me"] == b["matchups"][1]["teams"][1]                    # the two files cannot disagree
+    assert len([c for c in calls if "scoreboard" in c]) == 1
+    assert "players" not in json.dumps(b) and "Simon" not in json.dumps(b)               # score lines only, though matchup.json adds the opponent's roster
+    with pytest.raises(X.ExportError, match="week 12 came back with no matchups"):      # a bad answer must not replace the last good file
+        X.pull(Cfg(), fake_get(pool_of(1), matchups=[]))
 
 
 def test_available_players_are_the_100_most_rostered_of_the_whole_pool():
@@ -205,12 +268,13 @@ def test_a_repeated_player_across_pages_is_kept_once():
     assert a["available_in_league"] == 29 and len({p["player_key"] for p in a["players"]}) == 29
 
 
-def test_a_good_run_writes_five_files_and_meta_says_ok(tmp_path):
+def test_a_good_run_writes_every_file_and_meta_says_ok(tmp_path):
     assert X.run(Cfg(), fake_get(pool_of(3)), tmp_path, "2026-11-29T11:00:00Z") is True
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["available_players.json", "league.json", "matchup.json", "meta.json", "roster.json"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["available_players.json", "league.json", "matchup.json", "meta.json", "roster.json", "scoreboard.json",
+                                                          "standings.json"]
     meta = json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))
     assert meta["ok"] is True and meta["pulled_at_utc"] == "2026-11-29T11:00:00Z" and meta["week"] == 12
-    assert meta["counts"] == {"roster_players": 4, "available_players": 3, "available_in_league": 3}
+    assert meta["counts"] == {"roster_players": 4, "standings_teams": 2, "matchups": 1, "available_players": 3, "available_in_league": 3}
     assert b"\r" not in (tmp_path / "roster.json").read_bytes()                          # LF on every host: the blob is hashed as written
 
 
