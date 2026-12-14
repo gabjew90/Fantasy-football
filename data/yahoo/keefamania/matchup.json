@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 58.36,
-  "projected_points": 116.3,
-  "win_probability": 0.76
+  "points": 127.42,
+  "projected_points": 116.52,
+  "win_probability": 1.0
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
-  "points": 4.4,
-  "projected_points": 94.41,
-  "win_probability": 0.24,
+  "points": 90.74,
+  "projected_points": 94.36,
+  "win_probability": 0.0,
   "players": [
    {
     "player_key": "470.p.9265",
