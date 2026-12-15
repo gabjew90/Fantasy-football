@@ -109,7 +109,20 @@ h3.sub { font-size: 15px; margin: 18px 0 2px; }
 .wrap.head { padding-block: 28px 12px; }
 .wrap.head + .bar + .wrap { padding-block: 16px 56px; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--bg); border-bottom: 1px solid var(--ring); }
-.bar-in { max-width: 1240px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); min-width: 0; }
+.bar-in { max-width: 1240px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); min-width: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.bar-in > * { min-width: 0; max-width: 100%; }
+.ctl { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+#find { font: inherit; font-size: 14px; padding: 4px 8px; width: 190px; min-width: 0; flex: 1 1 110px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
+.findmsg { flex-basis: 100%; font-size: 12.5px; color: var(--warn-ink); text-align: right; }
+.findmsg:empty { display: none; }
+button.more { font: inherit; font-size: 13px; margin-top: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.more:focus-visible, #find:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 640px) {
+  .ctl { margin-left: 0; width: 100%; }
+  #find { width: auto; font-size: 16px; }
+  .findmsg { text-align: left; }
+}
 .jump { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }   /* eight sections: the strip scrolls sideways on a phone */
 .jump::-webkit-scrollbar { display: none; }
 .jump a { flex: none; padding: 4px 8px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
@@ -128,7 +141,7 @@ details.how[open] summary { margin-bottom: 8px; }
 .gk.bye { border: 1px dotted var(--muted); }
 .gk.left { border: 1px solid var(--ink-2); }
 /* this week's read: the top of the board's own lists */
-.ans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 28px; margin-top: 14px; max-width: 900px; }
+.ans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 28px; margin-top: 14px; }
 .wrap.head > div { min-width: 0; }   /* the strip's one-line rows must not set the page's width */
 .ans > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 6px; }
 .ans h2 { font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
@@ -191,10 +204,15 @@ details.how[open] summary { margin-bottom: 8px; }
     <label class="irtoggle"><input type="checkbox" id="showst"> Show starters (their own chart under the 2x2)</label>
   </div>
 </div>
-<nav class="bar" aria-label="Board sections"><div class="bar-in">
+<nav class="bar" aria-label="Board sections and team filter"><div class="bar-in">
   <div class="jump">
     <a href="#sec-chart">Chart</a><a href="#pass-sec" data-src="routes">Passing</a><a href="#sec-rank">Ranking</a><a href="#sec-weekly">Weekly</a><a href="#sec-teams">Teams</a><a href="#po-sec">Schedule</a><a href="#sec-table">Table</a><a href="#sec-method">Method</a>
   </div>
+  <div class="ctl">
+    <input type="search" id="find" list="find-list" placeholder="Find player" aria-label="Find a player" autocomplete="off"><datalist id="find-list"></datalist>
+    <select id="qteam" aria-label="Team"><option value="">All teams</option></select>
+  </div>
+  <div class="findmsg" id="findmsg" role="status"></div>
 </div></nav>
 <div class="wrap">
 
@@ -207,12 +225,13 @@ details.how[open] summary { margin-bottom: 8px; }
         <option value="tps">Targets per offensive snap (this season)</option>
         <option value="tshare">Target share (this season)</option>
         <option value="tprr" data-src="routes">Targets per route run (this season)</option>
-      </select></label>
-      <label class="q">Team <select id="qteam"><option value="">All teams</option></select></label></header>
+      </select></label></header>
     <div id="quad"></div>
     <div class="legend">
       <span><i class="sw" style="background:var(--s5)"></i>Clear #2</span>
       <span><i class="sw" style="background:var(--s4)"></i>Splitting the backup role</span>
+      <span><i class="sw" style="background:var(--s6)"></i>Starter missed last game</span>
+      <span><i class="sw" style="box-sizing:border-box;border:2px solid var(--s3)"></i>Even split with the starter</span>
       <span>Dot size = value of the touches he gets now · † did not play last game</span>
     </div>
     <p class="note" id="ynote"></p>
@@ -221,8 +240,7 @@ details.how[open] summary { margin-bottom: 8px; }
   </section>
 
   <section class="panel" id="pass-sec" aria-labelledby="p-h" data-src="routes">
-    <header><h2 id="p-h">Passing-game role</h2>
-      <label class="q">Team <select id="pteam"><option value="">All teams</option></select></label></header>
+    <header><h2 id="p-h">Passing-game role</h2></header>
     <p class="read"><b>Across:</b> how often he runs a route. <b>Up:</b> how often the ball goes to him when he does. Top left = few routes, but targeted on them.</p>
     <details class="how"><summary>How to read this</summary><div class="q">Every back on the board, starters included. <b>Across: how often he is out in a pass route</b> (his routes ÷ his team's dropbacks in the games he played). <b>Up: how often the ball goes to him when he is</b> (targets ÷ routes). Top left is the corner to look at for a backup: few routes, but targeted when he runs them, so his receiving work should grow if his snaps do. Lines = the average of every back with enough routes; the team and injured-reserve filters don't move them. This describes roles; it has not been tested as a predictor.</div></details>
     <div id="pass"></div>
@@ -233,6 +251,7 @@ details.how[open] summary { margin-bottom: 8px; }
       <span>Dot size = targets per game · hollow = a fifth or more of his routes are filled in from snaps</span>
     </div>
     <p class="note" id="pnote"></p>
+    <details class="how note" id="pleft-d"><summary id="pleft-s"></summary><div id="pleft"></div></details>
   </section>
 
   <section class="panel" id="sec-rank" aria-labelledby="m-h">
@@ -245,11 +264,12 @@ details.how[open] summary { margin-bottom: 8px; }
       <div><b>What it can't tell you.</b> Whether or when the starter misses time, or whether the team signs someone. Starters with lighter workloads lost full games more often in 2022–25; the starter's touches per game are in the table.</div>
     </div></details>
     <div id="matrix"></div>
+    <button class="more" id="rank-all" type="button"></button>
     <div class="legend">
       <span><i class="sw" style="background:var(--s5)"></i>Clear #2 (60%+)</span>
       <span><i class="sw" style="background:var(--s4)"></i>Splitting the backup role</span>
       <span>Dot size = value of the touches he gets now</span>
-      <span>† did not play his team's last game · (IR) moved to injured reserve after Week <span class="thru"></span></span>
+      <span id="rk-marks"></span>
     </div>
   </section>
 
@@ -262,8 +282,9 @@ details.how[open] summary { margin-bottom: 8px; }
         <option value="all">All backs</option>
       </select></label></header>
     <p class="read"><b>One bar a game:</b> his share of the team's running-back work. <b>Gold</b> = the starter missed that game, so the job was open. Dashed = his share with the starter playing.</p>
-    <details class="how"><summary>How to read this</summary><div class="q">Each bar is one game: his share of the team's RB expected points. <b>Gold bars = the starter missed that game</b>, so the job was open; those games don't count toward rising/falling. Rising/falling is the straight-line trend across games the starter played (needs 3). Dashed line = his share with the starter playing. A week with no bar has a mark on the baseline: solid = the team played and he didn't (out), dotted = the team's bye, outlined = he left early (under half his usual snaps and listed hurt for the next game; not counted). The word is printed once per run of weeks where it fits. Snap share (in the table and tooltips, games the starter played) is context for his passing-down role only: a snap-share trend failed the 2022–25 test, so it never sets rising or falling. Tap a card for points by game.</div></details>
+    <details class="how"><summary>How to read this</summary><div class="q">Each bar is one game: his share of the team's RB expected points. <b>Gold bars = the starter missed that game</b>, so the job was open; those games don't count toward rising/falling. Rising/falling is the straight-line trend across games the starter played (needs 3); a back whose last three of those games are 10+ points above his earlier ones is in Rising too, and the biggest such rise is listed first. Dashed line = his share with the starter playing. A week with no bar has a mark on the baseline: solid = the team played and he didn't (out), dotted = the team's bye, outlined = he left early (under half his usual snaps and listed hurt for the next game; not counted). The word is printed once per run of weeks where it fits. Snap share (in the table and tooltips, games the starter played) is context for his passing-down role only: a snap-share trend failed the 2022–25 test, so it never sets rising or falling. Tap a card for points by game.</div></details>
     <div id="slope" class="sm"></div>
+    <button class="more" id="slope-all" type="button"></button>
     <div class="legend">
       <span><i class="sq" style="background:var(--bar)"></i>Starter played</span>
       <span><i class="sq" style="background:var(--s6)"></i>Starter missed (job open)</span>
@@ -274,7 +295,7 @@ details.how[open] summary { margin-bottom: 8px; }
 
   <section class="panel" id="sec-teams" aria-labelledby="s-h">
     <header><h2 id="s-h">Who gets the work</h2>
-      <label class="q">Team <select id="team"></select></label></header>
+      <label class="q" id="team-l">Team <select id="team"></select></label></header>
     <div class="q" id="stack-q"></div>
     <div id="stack"></div>
     <div class="legend" id="stack-legend"></div>
@@ -282,7 +303,7 @@ details.how[open] summary { margin-bottom: 8px; }
 
   <div class="side-lists" id="sec-status">
     <section class="panel"><h2>Starter missed Week <span class="wk"></span></h2>
-      <div class="q">The starter did not play a full game last week, so these backs may already have the job. They sit outside the matrix, as they did in the 2022–25 test. Check the starter's status before acting.</div>
+      <div class="q">The starter did not play a full game last week, so these backs may already have the job. They are on the chart in gold but not in the ranking, as in the 2022–25 test. Check the starter's status before acting.</div>
       <ul class="plain" id="leadout"></ul></section>
     <section class="panel"><h2>Committee, not a backup</h2>
       <div class="q">In recent games with the starter playing, earned at least 85% of the starter's expected points. These backs already share the job.</div>
@@ -305,12 +326,15 @@ details.how[open] summary { margin-bottom: 8px; }
   </section>
 
   <section class="panel" id="sec-table" aria-labelledby="t-h">
-    <header><h2 id="t-h">Full universe</h2><span class="q" id="t-q"></span></header>
+    <header><h2 id="t-h">Every back</h2><span class="q" id="t-q"></span></header>
     <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <button class="more" id="t-all" type="button"></button>
   </section>
 
   <section class="panel card" id="sec-tested" aria-labelledby="c-h">
     <header><h2 id="c-h">What was tested</h2><span class="q">Rules written down before testing. Chosen on 2022–24, checked once on 2025.</span></header>
+    <p class="read">One measure held up in both checks: his share of the non-starter work. Draft pick, starter age, efficiency and the rest did not.</p>
+    <details class="how"><summary>Every measure and its result</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Measure</th><th>Question it answers</th><th class="num">Steady week to week? (r)</th><th class="num">2022–24: predicts pts when starter sat (ρ, wk5 / wk8)</th><th class="num">2025 check (ρ)</th><th>Result</th></tr></thead>
       <tbody>
@@ -337,17 +361,19 @@ details.how[open] summary { margin-bottom: 8px; }
       <p>AUC 0.5 = no better than a coin flip. Samples are small: 62 backups whose starter later sat in 2022–24 and 20 in 2025, so every number here is coarse. The 2025 correlations for the ranking have wide intervals (−0.07 to +0.71); its direction held, and the clear-#2 vs. splitting gap held (62% vs. 25%).</p>
       <p><b>Scoring per touch.</b> No measure tested here predicted how many points a backup scores <i>per touch</i> once he gets the job, including next-man-up share itself (ρ ≈ 0 for points per touch). Next man up predicts points per game because it predicts volume. With public data, per-touch scoring for backups looks mostly like touchdown luck and touch mix, not a measurable skill.</p>
       <p><b>Revisions.</b> Earlier versions misclassified some players (injured starters and committee backs counted as backups) and used draft pick as a second axis. Both were removed after audit and testing.</p>
-    </div>
+    </div></details>
   </section>
 
   <section class="panel note" id="sec-method" aria-labelledby="n-h">
     <h2 id="n-h">Method</h2>
+    <details class="how"><summary>Definitions and data</summary>
     <p><b>Who counts as a backup.</b> A full game means 25%+ of the team's offensive snaps. The <b>starter</b> is the healthy back with the most expected points per full game this season, among backs who played a full game in the team's last 3. Separated out, not ranked: <b>committee</b> backs (85%+ of the starter's expected points in recent games together), <b>injured starters</b>, players on <b>injured reserve</b>, and players who left the team. Floor: 15+ carries or 10+ targets. Fullbacks excluded.</p>
     <p><b>Expected points</b> value each carry or target at this season's league-average half-PPR points for its type and field zone (carry outside the 10, 6–10, 1–5; target outside or inside the 10). It measures the work, not what he did with it. <span id="means"></span></p>
     <p><b>Outcome used in testing.</b> The backup's half-PPR points per game in later regular-season games where the starter did not play a full game (injury, benching or departure) and the backup played. 12 pts/G is about RB20 level. The 60% line was set before testing.</p>
     <p><b>Data.</b> nflverse play-by-play, snap counts, weekly rosters and injury reports, through the week shown at the top. <span id="injnote"></span> The code passed 18 known-answer tests and four rounds of independent review, and a separate audit checked every team week by week in the original 2026 build.</p>
     <p><b>Passing-game role.</b> Target share = his targets ÷ his team's targets in the games he played. <span data-src="routes">Route rate = his routes ÷ his team's dropbacks in those games; targets per route = his targets ÷ his routes. Routes are HeatRadar's weekly counts. HeatRadar leaves out some games, mostly ones with no target: a game it doesn't list gets his snaps × his own routes per snap in the games it does list, at most the team's dropbacks. Its early-season rows that split a multi-week total evenly are used as a sum when their targets add up to nflverse's. Both numbers are blank under <span id="m-minr"></span> routes or with more than half of them filled in. Neither has been tested as a predictor.</span></p>
     <p><b>Schedule ahead.</b> <span id="m-sched"></span></p>
+    </details>
     <p>Sources: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse-data</a> via nflreadpy<span data-src="routes">; weekly routes from <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a>, used with permission on this private, non-commercial board. Please don't republish them</span>.</p>
   </section>
 </div>
@@ -450,7 +476,7 @@ function drawSchedList(pos, onTeam) {   // the softest and the hardest playoff-w
 }
 ALL.forEach(p => { const s = schedFor(p.team, "RB"); p.po_soft = s && s.rank != null ? schedRanked("RB") - s.rank : null; });   // higher = softer
 document.getElementById("m-sched").textContent = SCHED_ABOUT + " " + schedTest("RB");
-const drawSched = () => drawSchedList("RB", selected ? byId.get(selected).team : null);   // the selected back's team is marked in the list
+const drawSched = () => drawSchedList("RB", selected ? byId.get(selected).team : qteam.value || null);   // the selected back's team, or the filtered one, is marked in the list
 const isIR = p => p.status === "Reserve/IR";   // his current status (Sleeper, else the roster) (role "ir" can be stale after a return)
 let P = ALL;                            // the "Show players on injured reserve" box swaps in ALL without IR
 let selected = null;
@@ -463,7 +489,7 @@ document.getElementById("zr-s").textContent = zr("split");
 
 document.getElementById("asof").textContent =
   `${DATA.season} · through Week ${DATA.through_week} · half-PPR`;
-document.querySelectorAll(".thru").forEach(e => e.textContent = DATA.through_week);
+document.getElementById("rk-marks").textContent = `† did not play his team's last game · (IR) moved to injured reserve after Week ${DATA.through_week}`;
 document.getElementById("means").textContent = DATA.season + " values: " + Object.entries(DATA.means)
   .map(([k, v]) => `${k.replace("carry_", "carry ").replace("target_", "target ").replace("out10", "outside 10").replace("in10", "inside 10").replace("1_5", "1–5").replace("6_10", "6–10")} ${v.toFixed(2)}`).join(", ") + ".";
 document.getElementById("injnote").textContent = DATA.status_source === "sleeper"
@@ -505,6 +531,8 @@ function tipHtml(p) {
     `<span class="k">Carries / targets</span> ${p.carries} / ${p.targets}`,
   ];
   if (p.lead_out_games) lines.push(`<span class="k">Starter missed</span> ${p.lead_out_games} game(s); he scored ${fmt1(p.lead_out_pts)} pts/G`);
+  if (p.role === "committee") lines.push(`<span class="k">Even split</span> ${pct(p.committee_ratio)} of the starter's expected points in recent games`);
+  else if (!p.quad && p.lead_out_now) lines.push(`<span class="k">His starter missed last game:</span> he may already have the job`);
   if (p.quad) { const h = DATA.hist[p.quad]; lines.push(`<span class="k">History for ${QNAME[p.quad].toLowerCase()}s</span> ${pct(h.train.hit)} (2022–24), ${pct(h.holdout.hit)} (2025) reached 12+ pts/G when the starter sat`); }
   if (schedLine(p.team, "RB")) lines.push(schedLine(p.team, "RB"));
   if (schedChips(p.team, "RB", "pre", true)) lines.push(`<span class="k">Before then:</span> ${schedChips(p.team, "RB", "pre", true)}`);
@@ -538,34 +566,44 @@ const YM = {
 };
 const ysel = document.getElementById("ymetric");
 ysel.addEventListener("change", () => { drawQuad(); if (selected) { const s = selected; selected = null; select(s); } });
-// team filter for the 2x2 only; the scales stay set from everyone, so a dot keeps its place
-const qteam = document.getElementById("qteam");
-[...new Set([...ALL.filter(p => p.quad), ...(DATA.starters || [])].map(p => p.team))].sort().forEach(t => qteam.add(new Option(t, t)));   // backups and starters
-qteam.addEventListener("change", () => { drawQuad(); if (selected) { const s = selected; selected = null; select(s); } });
+// one team filter for the whole page; the charts' scales stay set from everyone, so a dot keeps its place
+const qteam = document.getElementById("qteam"), inTeamNow = p => !qteam.value || p.team === qteam.value;
+Object.keys(DATA.stacks).sort().forEach(t => qteam.add(new Option(t, t)));
+let showBeforeTeam = null;   // the weekly Show choice to put back when the team is cleared
+function onTeam() {
+  if (qteam.value) { if (showBeforeTeam == null) showBeforeTeam = trsel.value; trsel.value = "all"; }   // a team's own rising list is often empty
+  else if (showBeforeTeam != null) { trsel.value = showBeforeTeam; showBeforeTeam = null; }
+  if (selected && !inTeamNow(byId.get(selected))) selected = null;
+  drawLists(); drawAll(); drawTable(); drawSched();
+}
+qteam.addEventListener("change", onTeam);
+// the 2x2 also places two kinds of back the ranking leaves out: a starter who missed the last game, and an even split. They have no tested hit rate, so they get their own colors.
+const onQuad = p => p.x != null && (p.quad != null || ((p.role === "backup" || p.role === "committee") && !isIR(p)));
+const quadCol = p => p.quad === "clear" ? "var(--s5)" : p.quad ? "var(--s4)" : p.role === "committee" ? "var(--s3)" : "var(--s6)";
 let QY = null;   // the 2x2's vertical scale, shared with the starters chart
 function drawQuad() {
   const el = document.getElementById("quad"); el.innerHTML = "";
   const key = ysel.value, cfg = YM[key], ydiv = cfg.div ?? DATA[cfg.avg];
   const tm = qteam.value, inTeam = p => !tm || p.team === tm;
-  const out = P.filter(p => inTeam(p) && p.quad && p[key] != null && cfg.min && p[cfg.n] < cfg.min).map(p => p.name);
+  const out = P.filter(p => inTeam(p) && onQuad(p) && p[key] != null && cfg.min && p[cfg.n] < cfg.min).map(p => p.name);
   document.getElementById("ynote").textContent = cfg.note + (out.length ? ` Not shown (below the minimum): ${out.join(", ")}.` : "");
-  const pts = P.filter(p => inTeam(p) && p.quad && p[key] != null && !(cfg.min && p[cfg.n] < cfg.min)).map(p => Object.assign({}, p, {yv: p[key]}));
+  const pts = P.filter(p => inTeam(p) && onQuad(p) && p[key] != null && !(cfg.min && p[cfg.n] < cfg.min)).map(p => Object.assign({}, p, {yv: p[key]}));
   if (tm && !pts.length) document.getElementById("ynote").textContent += ` No ${tm} player is on this chart with these settings (check the injured-reserve box and the vertical axis).`;
   const W = Math.max(320, el.clientWidth), narrow = W < 640;
   const H = Math.round(Math.min(600, Math.max(400, W * 0.55))), m = {t: 18, r: 18, b: 44, l: narrow ? 46 : 60};
   // from 25%, or from just under the lowest share on the board, so no dot lands left of the axis (everyone: hiding IR moves no dot)
-  const xlo = Math.max(0, Math.min(0.25, (d3.min(ALL.filter(p => p.quad), p => p.x) ?? 0.25) - 0.04));
+  const xlo = Math.max(0, Math.min(0.25, (d3.min(ALL.filter(onQuad), p => p.x) ?? 0.25) - 0.04));
   const x = d3.scaleLinear().domain([xlo, 1.05]).range([m.l, W - m.r]);
   // scale to full-sample players; small-sample outliers are pinned to the edge with their value shown
   const small = p => cfg.min && p[cfg.n] < cfg.min;
-  const base = ALL.filter(p => p.quad && p[key] != null && !small(p)).map(p => p[key]).concat([ydiv]);   // everyone: hiding IR moves no dot
+  const base = ALL.filter(p => onQuad(p) && p[key] != null && !small(p)).map(p => p[key]).concat([ydiv]);   // everyone: hiding IR moves no dot
   const ext = d3.extent(base.length > 1 ? base : pts.map(p => p.yv).concat([ydiv]));
   const pad = (ext[1] - ext[0]) * 0.12 || 0.05;
   const lo = ext[0] - pad, hi = ext[1] + pad;
   const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
   QY = {lo, hi, ydiv, key};
   pts.forEach(p => { p.pinned = p.yv > hi ? "▲" : p.yv < lo ? "▼" : ""; p.yplot = Math.max(lo, Math.min(hi, p.yv)); });
-  const rr = d3.scaleSqrt().domain([0, d3.max(ALL, p => p.earned || 0)]).range([3.5, 11]);
+  const rr = d3.scaleSqrt().domain([0, d3.max(ALL, p => p.earned || 0)]).range(narrow ? [2.5, 7] : [3.5, 11]);   // smaller on a phone, where the dots pile up
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Share of non-starter work versus targets per snap");
   svg.append("rect").attr("x", x(DATA.x_div)).attr("y", m.t).attr("width", x.range()[1] - x(DATA.x_div)).attr("height", y(ydiv) - m.t).attr("fill", "var(--q-hot)");
   const xt = [0.2, 0.4, 0.6, 0.8, 1.0].filter(v => v > xlo), yt = y.ticks(5);
@@ -587,11 +625,11 @@ function drawQuad() {
     t.append("tspan").attr("x", qx).attr("dy", fs + 3).style("font-size", fs + "px").style("fill", "var(--ink-2)").text(l2);
     const w = Math.max(l1.length, l2.length) * fs * 0.58;
     placed.push({x0: a === "end" ? qx - w : qx, x1: a === "end" ? qx : qx + w, y0: qy - fs - 2, y1: qy + fs + 6}); });
-  const nodes = pts.map(p => ({p, cx: x(p.x), cy: y(p.yplot), r: rr(p.earned || 0)}));
+  const nodes = pts.map(p => ({p, cx: x(p.x), cy: y(p.yplot), r: rr(p.earned || 0)})), NUDGE = x(0.01) - x(0);   // at most a point of share: the chain of nudges once moved a dot by ten
   nodes.sort((a, b) => a.cx - b.cx || a.cy - b.cy);
   for (let i = 1; i < nodes.length; i++) for (let j = 0; j < i; j++) {
     const dx = nodes[i].cx - nodes[j].cx, dy = nodes[i].cy - nodes[j].cy, need = nodes[i].r + nodes[j].r + 1;
-    if (Math.abs(dx) < need && Math.abs(dy) < need) nodes[i].cx = Math.max(m.l + nodes[i].r + 1, nodes[j].cx - need); }   // nudged apart, never past the axis
+    if (Math.abs(dx) < need && Math.abs(dy) < need) nodes[i].cx = Math.max(m.l + nodes[i].r + 1, x(nodes[i].p.x) - NUDGE, nodes[j].cx - need); }   // nudged apart, never past the axis
   nodes.forEach(n => placed.push({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r}));
   const labels = [];
   [...nodes].sort((a, b) => (b.p.earned || 0) - (a.p.earned || 0)).forEach(n => {
@@ -607,8 +645,8 @@ function drawQuad() {
     .on("mouseleave", hideTip).on("click", (ev, d) => select(d.p.id));
   g.append("circle").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", 13).attr("fill", "transparent");
   g.append("circle").attr("class", "mark").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r)
-    .attr("fill", d => (cfg.min && d.p[cfg.n] < cfg.min) ? "var(--surface)" : (d.p.quad === "clear" ? "var(--s5)" : "var(--s4)"))
-    .attr("stroke", d => (cfg.min && d.p[cfg.n] < cfg.min) ? (d.p.quad === "clear" ? "var(--s5)" : "var(--s4)") : "var(--surface)").attr("stroke-width", d => (cfg.min && d.p[cfg.n] < cfg.min) ? 2 : 1.5);
+    .attr("fill", d => d.p.role === "committee" ? "var(--surface)" : quadCol(d.p))
+    .attr("stroke", d => d.p.role === "committee" ? quadCol(d.p) : "var(--surface)").attr("stroke-width", d => d.p.role === "committee" ? 2.5 : 1.5);
   g.append("circle").attr("class", "selring").attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r + 4).attr("fill", "none").attr("stroke", "var(--sel)").attr("stroke-width", 2.5).attr("opacity", 0);
   drawStarters();
 }
@@ -661,9 +699,22 @@ function drawStarters() {
 }
 
 /* ---------------- next man up (ranked rows) ---------------- */
+const RANK_N = 15;
+let rankAll = false, rankHeld = null;
+// the rows to draw: the first RANK_N, plus the selected back when he ranks below them
+function rankRows() {
+  const all = P.filter(p => p.quad && inTeamNow(p)).sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
+  if (rankAll || all.length <= RANK_N) return {all, rows: all, held: null};
+  const held = all.slice(RANK_N).find(p => p.id === selected) || null;
+  return {all, rows: [...all.slice(0, RANK_N), ...(held ? [held] : [])], held: held && held.id};
+}
+document.getElementById("rank-all").addEventListener("click", () => { rankAll = !rankAll; drawMatrix(); ring(); });
 function drawMatrix() {
   const el = document.getElementById("matrix"); el.innerHTML = "";
-  const rows = P.filter(p => p.quad).sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
+  const {all, rows, held} = rankRows(); rankHeld = held;
+  const btn = document.getElementById("rank-all");
+  btn.hidden = all.length <= RANK_N; btn.textContent = rankAll ? `Show the top ${RANK_N}` : `Show all ${all.length}`;
+  if (!rows.length) { el.innerHTML = `<p class="q">No ${qteam.value} back is in the ranking.</p>`; return; }
   const W = Math.max(320, el.clientWidth), narrow = W < 640;
   const rowH = 28, m = {t: 34, r: narrow ? 16 : 124, b: 30, l: narrow ? 128 : 220};   // room on the right for the label beside a dot at 100%
   const H = m.t + rows.length * rowH + m.b;
@@ -704,6 +755,7 @@ teams.forEach(t => { const o = document.createElement("option"); o.value = t; o.
 teamSel.addEventListener("change", () => drawStack(teamSel.value));
 function drawStack(team) {
   teamSel.value = team;
+  document.getElementById("team-l").hidden = !!qteam.value;   // the page's team filter decides
   const S = DATA.stacks[team], el = document.getElementById("stack"); el.innerHTML = "";
   document.getElementById("stack-q").textContent = `RB carries + targets per game. Starter: ${S.lead}. Hatched weeks: starter did not play a full game.`;
   const W = Math.max(300, el.clientWidth), H = 260, m = {t: 10, r: 8, b: 28, l: 34};
@@ -736,12 +788,20 @@ function drawStack(team) {
 function shortName(n) { const parts = n.split(" ").filter(w => !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w)); return parts[0][0] + ". " + parts.slice(1).join(" "); }
 /* ---------------- RB share by week ---------------- */
 const NW = DATA.through_week, trsel = document.getElementById("trshow");
-trsel.addEventListener("change", () => drawSlope());
+const CARDS_N = 12, RISE_MIN = 0.1;   // RISE_MIN: the header strip's Growing role, and always in the Rising list it links to
+let cardsAll = false;
+trsel.addEventListener("change", () => { cardsAll = false; showBeforeTeam = null; drawSlope(); });   // a choice made with a team set stays
+document.getElementById("slope-all").addEventListener("click", () => { cardsAll = !cardsAll; drawSlope(); });
 P.forEach(p => {
   const wk = p.weekly || [];
   const h = wk.filter(d => !d[3] && d[4] && !d[6] && d[2] > 0), ys = h.map(d => d[1] / d[2]), xs = h.map((d, i) => i);
   const mx = d3.mean(xs), my = d3.mean(ys), den = d3.sum(xs, x => (x - mx) ** 2);
   p.slope = h.length >= 3 && den ? d3.sum(xs, (x, i) => (x - mx) * (ys[i] - my)) / den : null;
+  // last three games with the starter playing against his earlier ones (3+). Describes recent use; a snap-share trend failed the 2022-25 test
+  const sh = g => d3.sum(g, d => d[1]) / d3.sum(g, d => d[2]);
+  p.sh3 = h.length >= 6 && p.played_last ? sh(h.slice(-3)) : null;
+  p.sh_before = p.sh3 == null ? null : sh(h.slice(0, -3));
+  p.rise = p.sh3 == null ? null : p.sh3 - p.sh_before;
   p.share_h = h.length ? d3.sum(h, d => d[1]) / d3.sum(h, d => d[2]) : null;   // share with starter playing
   const hs = h.filter(d => d[7] != null);
   p.snap_h = hs.length ? d3.mean(hs, d => d[7]) : null;   // snap share with starter playing: context only (its trend failed the 2022-25 test)
@@ -772,12 +832,15 @@ function gapMarks(svg, marks, x, y0) {   // marks: [week, kind] in week order
 }
 function drawSlope() {
   const el = document.getElementById("slope"); el.innerHTML = "";
-  let rows = P.filter(p => p.role !== "injured_starter" && p.weekly), mode = trsel.value;
-  if (mode === "up") rows = rows.filter(p => p.slope > 0).sort((a, b) => b.slope - a.slope);
+  let rows = P.filter(p => inTeamNow(p) && p.role !== "injured_starter" && p.weekly), mode = trsel.value;
+  if (mode === "up") rows = rows.filter(p => p.slope > 0 || p.rise >= RISE_MIN).sort((a, b) => (b.rise ?? -1) - (a.rise ?? -1) || b.slope - a.slope);   // the biggest recent rise first; too few games, or missed the last one, at the end
   if (mode === "down") rows = rows.filter(p => p.slope < 0).sort((a, b) => a.slope - b.slope);
   if (mode === "clear") rows = rows.filter(p => p.quad === "clear").sort((a, b) => b.x - a.x);
   if (mode === "all") rows = rows.slice().sort((a, b) => (b.share_h ?? 0) - (a.share_h ?? 0));
-  document.getElementById("trn").textContent = `${rows.length} backs shown. Same 0–100% scale on every card.`;
+  const total = rows.length, cBtn = document.getElementById("slope-all");
+  if (!cardsAll) rows = rows.slice(0, CARDS_N);
+  cBtn.hidden = total <= CARDS_N; cBtn.textContent = cardsAll ? `Show the first ${CARDS_N}` : `Show all ${total}`;
+  document.getElementById("trn").textContent = `${rows.length === total ? `${total} back${total === 1 ? "" : "s"}` : `${rows.length} of ${total} backs`} shown. Same 0–100% scale on every card.`;
   const W = 170, H = 92, m = {t: 14, r: 4, b: 16, l: 4};
   const x = d3.scaleBand().domain(d3.range(1, NW + 1)).range([m.l, W - m.r]).padding(0.22);
   const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
@@ -820,34 +883,37 @@ function styleSlope() {
 function li(p, extra) { return `<li data-id="${p.id}"><b>${p.name}</b> <span class="k">${p.team} · ${extra}</span></li>`; }
 document.querySelectorAll(".wk").forEach(e => e.textContent = DATA.through_week);
 const none = "<li class='k'>None</li>";
-document.getElementById("leadout").innerHTML = P.filter(p => p.role === "backup" && p.lead_out_now).map(p =>
+function drawLists() {   // everyone, or the page's team
+const L = ALL.filter(inTeamNow);
+document.getElementById("leadout").innerHTML = L.filter(p => p.role === "backup" && p.lead_out_now).map(p =>
   li(p, `behind ${p.lead}${p.lead_inj ? " (" + p.lead_inj + ")" : ""}; ${pct(p.x)} of non-starter work, ${pickLabel(p)}`)).join("") || none;
-document.getElementById("committee").innerHTML = P.filter(p => p.role === "committee").map(p =>
+document.getElementById("committee").innerHTML = L.filter(p => p.role === "committee").map(p =>
   li(p, `with ${p.lead}; ${pct(p.committee_ratio)} of his expected points${p.inj ? "; " + p.inj : ""}`)).join("") || none;
-document.getElementById("notbackup").innerHTML = P.filter(p => p.role === "injured_starter").map(p =>
+document.getElementById("notbackup").innerHTML = L.filter(p => p.role === "injured_starter").map(p =>
   li(p, `${p.team} starter now ${p.lead}${p.status ? "; " + p.status : ""}`)).join("") || none;
-document.getElementById("irlist").innerHTML = P.filter(p => p.role === "ir").map(p =>
+document.getElementById("irlist").innerHTML = L.filter(p => p.role === "ir").map(p =>
   li(p, `behind ${p.lead}; ${pickLabel(p)}`)).join("") || none;
+}
+drawLists();
 
 /* ---------------- passing-game role: route rate x targets per route ---------------- */
 const FILL_MARK = 0.2;   // hollow dot from this share of routes filled in
 function passPool() { const seen = new Set(); return [...(DATA.starters || []), ...ALL].filter(p => p.route_rate != null && p.tprr != null && !seen.has(p.id) && seen.add(p.id)); }
-const pteam = document.getElementById("pteam");
-if (pteam) {
-  [...new Set(passPool().map(p => p.team))].sort().forEach(t => pteam.add(new Option(t, t)));
-  pteam.addEventListener("change", () => drawPass());
+if (document.getElementById("pass")) {
   const left = [...(DATA.starters || []), ...ALL].filter(p => p.routes != null && p.tprr == null).map(p => p.name);
   const norows = [...(DATA.starters || []), ...ALL].filter(p => p.routes == null).map(p => p.name);
   document.getElementById("pnote").innerHTML = `Routes: <a href="https://heatradar.app/nfl/routes" target="_blank" rel="noopener">HeatRadar</a>'s weekly counts through Week ${DATA.route_through}` +
     ` (pulled ${new Date(DATA.route_at * 1000).toLocaleString("en-US", {month: "short", day: "numeric"})}), used with permission on this private board; please don't republish them. ` +
     `HeatRadar leaves out some games, mostly ones with no target. A game it doesn't list gets his snaps × his own routes per snap in the games it does list. ` +
-    `Left off: under ${DATA.route_rules.min} routes, or more than half filled in` + (left.length ? ` (${left.join(", ")}).` : ".") +
-    (norows.length ? ` No HeatRadar rows: ${norows.join(", ")}.` : "");
+    `Left off: under ${DATA.route_rules.min} routes, or more than half filled in.`;
+  document.getElementById("pleft").innerHTML = (left.length ? `<p>${left.join(", ")}.</p>` : "") + (norows.length ? `<p>No HeatRadar rows: ${norows.join(", ")}.</p>` : "");
+  document.getElementById("pleft-d").hidden = !left.length && !norows.length;
+  document.getElementById("pleft-s").textContent = `The ${left.length + norows.length} backs left off`;
 }
 function drawPass() {
   const el = document.getElementById("pass"); if (!el) return;
   el.innerHTML = "";
-  const irOn = document.getElementById("showir").checked, tm = pteam.value;
+  const irOn = document.getElementById("showir").checked, tm = qteam.value;
   const pool = passPool(), pts = pool.filter(p => (irOn || !isIR(p)) && (!tm || p.team === tm));
   if (!pool.length) { el.textContent = `No back has ${DATA.route_rules.min}+ counted routes yet this season.`; return; }
   const W = Math.max(320, el.clientWidth), narrow = W < 640;
@@ -941,19 +1007,25 @@ thead.querySelectorAll("th").forEach(th => {
   const go = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (COLS.find(c => c.k === k).num ? -1 : 1); sortKey = k; drawTable(); };
   th.addEventListener("click", go); th.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
 });
+const TABLE_N = 15;
+let tableAll = false;
+document.getElementById("t-all").addEventListener("click", () => { tableAll = !tableAll; drawTable(); });
 function drawTable() {
   const c = COLS.find(c => c.k === sortKey), val = c.s || (p => p[c.k]);
-  const rows = [...P].sort((a, b) => { const va = val(a), vb = val(b);
+  const all = P.filter(inTeamNow).sort((a, b) => { const va = val(a), vb = val(b);
     if (va == null) return 1; if (vb == null) return -1;
     return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir || (b.x ?? 0) - (a.x ?? 0); });
+  const top = tableAll ? all : all.slice(0, TABLE_N), held = top.some(p => p.id === selected) ? null : all.find(p => p.id === selected);   // a selected back stays in view
+  const rows = held ? [...top, held] : top, tBtn = document.getElementById("t-all");
+  tBtn.hidden = all.length <= TABLE_N; tBtn.textContent = tableAll ? `Show the first ${TABLE_N}` : `Show all ${all.length}`;
   const grouped = sortKey === "quad"; let last = null;   // sorted by role: one heading a role, not a pill on every row
   tbody.innerHTML = rows.map(p => {
-    const g = val(p), head = grouped && g !== last ? `<tr class="grp"><td colspan="${COLS.length}"><span>${GROUP[g]} · ${rows.filter(q => val(q) === g).length}</span></td></tr>` : "";
+    const g = val(p), head = grouped && g !== last ? `<tr class="grp"><td colspan="${COLS.length}"><span>${GROUP[g]} · ${all.filter(q => val(q) === g).length}</span></td></tr>` : "";
     last = g;
     return head + `<tr tabindex="0" data-id="${p.id}" class="${p.id === selected ? "sel" : ""}">` +
       COLS.map(c => `<td class="${c.num ? "num" : ""}">${c.f ? c.f(p) : (p[c.k] ?? "")}</td>`).join("") + "</tr>"; }).join("");
   const wrap = tbody.closest(".tablewrap");
-  document.getElementById("t-q").textContent = `${P.length} backs. Click a column to sort, a row to select.` + (wrap.scrollWidth > wrap.clientWidth + 1 ? " Scroll sideways for more columns." : "");
+  document.getElementById("t-q").textContent = `${all.length} back${all.length === 1 ? "" : "s"}. Click a column to sort, a row to select.` + (wrap.scrollWidth > wrap.clientWidth + 1 ? " Scroll sideways for more columns." : "");
 }
 tbody.addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (tr) select(tr.dataset.id); });   // not a heading row
 tbody.addEventListener("keydown", e => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") select(tr.dataset.id); });
@@ -964,16 +1036,23 @@ const ANS_N = 4;
 function drawAns() {
   const mark = p => isIR(p) ? "IR" : p.played_last ? "" : "missed last game";   // what the ranking prints as (IR) and †
   const row = (p, to, v) => `<li><span class="nm"><button type="button" data-id="${p.id}" data-to="${to}">${p.name}</button>${mark(p) ? `<span class="flag">${mark(p)}</span>` : ""}</span><span class="k">${p.team} · ${v}</span></li>`;
-  const open = P.filter(p => p.role === "backup" && p.lead_out_now).sort((a, b) => (b.x ?? 0) - (a.x ?? 0));
-  const clear = P.filter(p => p.quad === "clear").sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
+  const grow = P.filter(p => inTeamNow(p) && (p.role === "backup" || p.role === "committee") && !isIR(p) && p.rise >= RISE_MIN).sort((a, b) => b.rise - a.rise);
+  const open = P.filter(p => inTeamNow(p) && p.role === "backup" && p.lead_out_now).sort((a, b) => (b.x ?? 0) - (a.x ?? 0));
+  const clear = P.filter(p => inTeamNow(p) && p.quad === "clear").sort((a, b) => b.x - a.x || (b.earned || 0) - (a.earned || 0));
   const col = (h, sub, L, to, all, f) => `<div><h2>${h}</h2><p class="q">${sub}</p>` + (L.length ? `<ol>${L.slice(0, ANS_N).map(p => row(p, to, f(p))).join("")}</ol>` +
-    (L.length > ANS_N ? `<button type="button" class="lnk" data-to="${to}">All ${L.length} ${all}</button>` : "") : `<p class="q">None this week.</p>`) + `</div>`;
+    (L.length > ANS_N ? `<button type="button" class="lnk" data-to="${to}">${to === "sec-weekly" ? `See all ${L.length}` : `All ${L.length}`} ${all}</button>` : "") : `<p class="q">None${qteam.value ? ` on ${qteam.value}` : " this week"}.</p>`) + `</div>`;
   document.getElementById("ans").innerHTML =
+    col("Growing role", "Share of the backfield in his last 3 games with the starter playing, against his earlier ones. Not tested.", grow, "sec-weekly", "with a 10-point rise", p => `${pct(p.sh_before)} → ${pct(p.sh3)}`) +
     col(`Starter missed Week ${DATA.through_week}`, "May already have the job. Check the starter's status.", open, "sec-status", "in the list", p => `behind ${shortName(p.lead || "")}` + (p.x == null ? "" : ` · ${fshare(p.x)}`)) +
     col("Clear next man up", `${pct(DATA.x_div)}+ of the non-starter work, largest share first.`, clear, "sec-rank", "in the ranking", p => `${fshare(p.x)} · ${p.earned == null ? "–" : fmt1(p.earned)} pts/G now`);
 }
 const jumpTo = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); };
 document.getElementById("ans").addEventListener("click", e => { const b = e.target.closest("button[data-to]"); if (!b) return;
+  if (b.dataset.to === "sec-weekly") {   // the list he is in, and far enough down it to show his card
+    if (trsel.value !== "up" && !qteam.value) trsel.value = "up";
+    drawSlope();
+    if (b.dataset.id && !document.querySelector(`#slope .wc[data-id="${b.dataset.id}"]`)) { cardsAll = true; drawSlope(); }
+  }
   if (b.dataset.id && selected !== b.dataset.id) select(b.dataset.id);   // select, never toggle off
   jumpTo(b.dataset.to); });
 document.getElementById("rk-read").textContent = `${pct(DATA.x_div)}+ = the clear next man up.`;
@@ -989,16 +1068,20 @@ if ("IntersectionObserver" in window) {   // mark the section in view, and keep 
   jumps.forEach(a => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) io.observe(t); });
 }
 /* ---------------- linking ---------------- */
+function ring() {
+  d3.selectAll("#matrix .selring, #quad .selring").attr("opacity", function () { return this.parentNode.dataset.id === selected ? 1 : 0; });
+  d3.selectAll("#quad .lbl").style("font-weight", function () { return this.dataset.id === selected ? 700 : null; });
+}
 function select(id) {
   selected = selected === id ? null : id;
-  d3.selectAll("#matrix .selring, #quad .selring").attr("opacity", function () { return this.parentNode.dataset.id === selected ? 1 : 0; });
-  d3.selectAll("#matrix .lbl").style("font-weight", function () { return this.dataset.id === selected ? 700 : null; });
+  if (rankRows().held !== rankHeld) drawMatrix();   // a back below the first rows joins them while he is selected
+  ring();
   if (selected) drawStack(byId.get(selected).team);
   styleSlope(); drawTable(); drawSched();
 }
 function drawAll() {
   drawAns(); drawQuad(); drawPass(); drawMatrix(); drawSlope();
-  drawStack((drawAll.done && teamSel.value) || (P.filter(p => p.quad === "clear").sort((a, b) => (b.earned || 0) - (a.earned || 0))[0] || P[0]).team);
+  drawStack(qteam.value || (drawAll.done && teamSel.value) || (P.filter(p => p.quad === "clear").sort((a, b) => (b.earned || 0) - (a.earned || 0))[0] || P[0]).team);
   if (selected) { const s = selected; selected = null; select(s); }
   drawAll.done = true;
 }
@@ -1007,6 +1090,33 @@ document.getElementById("showir").addEventListener("change", e => {
   if (selected && !P.some(p => p.id === selected)) selected = null;
   drawAll(); drawTable(); drawSched();
 });
+/* ---------------- find a player ---------------- */
+const find = document.getElementById("find"), findMsg = document.getElementById("findmsg");
+document.getElementById("find-list").innerHTML = [...ALL].sort((a, b) => d3.ascending(a.name, b.name)).map(p => `<option value="${p.name} (${p.team})"></option>`).join("");
+function goTo(p) {   // whatever filter would hide him gives way; then his dot, or his table row when he isn't on the chart
+  const box = document.getElementById("showir");
+  if (isIR(p) && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change")); }
+  if (!inTeamNow(p)) { qteam.value = ""; onTeam(); }
+  if (selected !== p.id) select(p.id);
+  find.value = ""; findMsg.textContent = "";
+  const dot = document.querySelector(`#quad .dot[data-id="${p.id}"] .mark`), row = tbody.querySelector(`tr[data-id="${p.id}"]`);
+  if (!dot) { if (row) row.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); return; }
+  jumpTo("sec-chart");
+  setTimeout(() => { const r = dot.getBoundingClientRect(); if (selected === p.id) showTip({clientX: r.right, clientY: r.bottom}, tipHtml(p)); }, 600);   // once the scroll has settled
+  ["wheel", "touchmove"].forEach(t => addEventListener(t, () => hideTip(), {once: true, passive: true}));
+}
+function runFind() {
+  const q = find.value.trim().toLowerCase();
+  hideTip();   // the last search's box
+  if (!q) { findMsg.textContent = ""; return; }
+  const hits = ALL.filter(p => `${p.name} (${p.team})`.toLowerCase() === q), loose = hits.length ? hits : ALL.filter(p => p.name.toLowerCase().includes(q));
+  if (loose.length === 1) { goTo(loose[0]); return; }
+  const st = (DATA.starters || []).find(p => p.name.toLowerCase().includes(q));
+  findMsg.textContent = loose.length ? `${loose.length} backs match. Keep typing or pick from the list.` : st ? `${st.name} is ${st.team}'s starter; this board lists backups.` : `No back on the board matches "${find.value.trim()}".`;
+}
+find.addEventListener("change", runFind);
+find.addEventListener("input", () => { findMsg.textContent = ""; if (ALL.some(p => `${p.name} (${p.team})` === find.value)) runFind(); });   // picking from the list fills in the exact "Name (TEAM)"
+if ("ResizeObserver" in window) new ResizeObserver(setBar).observe(bar);   // a search message adds a row
 drawAll(); drawTable(); drawSched();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 </script>

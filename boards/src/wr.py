@@ -228,6 +228,7 @@ def last_full_weeks(weekly, n, skip=()):
 
 
 HURT_NOW = {"Out", "Doubtful", "Questionable", "IR"}
+NEW_ROLE_MIN = 0.40   # the same view, a player with under 3 full games before his last three: his last-3 WOPR itself (a stated cutoff, not tested)
 RISE_MIN = 0.15   # the "Rising, last 3" view: last-3 WOPR at least this much above his earlier games (a stated cutoff, not tuned; 0.10 let in 43 of 186)   # the listings the early-exit rule reads from the next game's report
 
 
