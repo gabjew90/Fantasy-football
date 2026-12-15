@@ -1,24 +1,24 @@
 {
- "week": 14,
+ "week": 15,
  "found": true,
- "week_start": "2026-12-08",
- "week_end": "2026-12-14",
+ "week_start": "2026-12-15",
+ "week_end": "2026-12-21",
  "status": "midevent",
- "is_playoffs": false,
+ "is_playoffs": true,
  "is_consolation": false,
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 127.42,
-  "projected_points": 116.52,
-  "win_probability": 1.0
+  "points": 0.0,
+  "projected_points": 119.36,
+  "win_probability": 0.62
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
-  "points": 90.74,
-  "projected_points": 94.36,
-  "win_probability": 0.0,
+  "points": 0.0,
+  "projected_points": 104.33,
+  "win_probability": 0.38,
   "players": [
    {
     "player_key": "470.p.9265",
