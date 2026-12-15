@@ -35,8 +35,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 10,
-   "percent_owned": 79,
-   "percent_owned_change": 0,
+   "percent_owned": 78,
+   "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2026-12-16"
   },
@@ -226,11 +226,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "D",
+   "status_full": "Doubtful",
    "injury_note": "Shoulder",
    "bye_week": 10,
    "percent_owned": 55,
@@ -269,8 +268,8 @@
    "status_full": "Out",
    "injury_note": "Lower Leg",
    "bye_week": 11,
-   "percent_owned": 52,
-   "percent_owned_change": 0,
+   "percent_owned": 51,
+   "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2026-12-16"
   },
@@ -318,9 +317,9 @@
     "RB",
     "W/R/T"
    ],
-   "status": "NA",
-   "status_full": "Inactive: Coach's Decision or Not on Roster",
-   "injury_note": "Coach's Decision",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 7,
    "percent_owned": 48,
    "percent_owned_change": -2,
@@ -807,25 +806,6 @@
    "waiver_date": "2026-12-16"
   },
   {
-   "player_key": "470.p.40121",
-   "name": "Michael Wilson",
-   "team": "Ari",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "IR",
-   "status_full": "Injured Reserve",
-   "injury_note": "Neck",
-   "bye_week": 14,
-   "percent_owned": 30,
-   "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2026-12-16"
-  },
-  {
    "player_key": "470.p.29344",
    "name": "Tyler Higbee",
    "team": "LAR",
@@ -856,6 +836,25 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
+   "percent_owned": 29,
+   "percent_owned_change": -1,
+   "availability": "waivers",
+   "waiver_date": "2026-12-16"
+  },
+  {
+   "player_key": "470.p.40121",
+   "name": "Michael Wilson",
+   "team": "Ari",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Neck",
+   "bye_week": 14,
    "percent_owned": 29,
    "percent_owned_change": -1,
    "availability": "waivers",
@@ -1082,11 +1081,10 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee - Meniscus",
    "bye_week": 7,
    "percent_owned": 24,
@@ -1101,11 +1099,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 5,
    "percent_owned": 24,
@@ -1232,11 +1229,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee - MCL",
    "bye_week": 14,
    "percent_owned": 22,

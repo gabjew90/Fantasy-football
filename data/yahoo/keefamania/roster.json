@@ -99,6 +99,22 @@
    "starting": true
   },
   {
+   "player_key": "470.p.40084",
+   "name": "Rashee Rice",
+   "team": "KC",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "W/R/T",
+   "starting": true
+  },
+  {
    "player_key": "470.p.33413",
    "name": "Travis Etienne Jr.",
    "team": "NO",
@@ -111,8 +127,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
-   "slot": "W/R/T",
-   "starting": true
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.42796",
@@ -121,22 +137,6 @@
    "position": "RB",
    "eligible_positions": [
     "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.40084",
-   "name": "Rashee Rice",
-   "team": "KC",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
     "W/R/T"
    ],
    "status": "",
@@ -210,21 +210,6 @@
    "starting": true
   },
   {
-   "player_key": "470.p.100003",
-   "name": "Bears",
-   "team": "Chi",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 10,
-   "slot": "DEF",
-   "starting": true
-  },
-  {
    "player_key": "470.p.100009",
    "name": "Packers",
    "team": "GB",
@@ -236,6 +221,21 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
+   "slot": "DEF",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.100003",
+   "name": "Bears",
+   "team": "Chi",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
    "slot": "BN",
    "starting": false
   }
