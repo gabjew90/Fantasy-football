@@ -9581,3 +9581,26 @@ one set of games.
   `matchup.json`, which is now taken from the same rows, so the two files cannot disagree.
 - **Failure.** Standings with no teams, or a scoreboard with no matchups, fail the pull like any other bad
   answer: meta.json says so and nothing is pushed.
+
+## 2026-12-15 (258) -- the two boards are polished, not redesigned (the user's call)
+
+- **The call.** A cards-first redesign was mocked up and turned down: too simple, and the 2x2 charts were
+  useful. The boards keep their sections; this makes them shorter and easier to filter.
+- **Running backs.** One team filter and a player search in the bar drive the whole page, in place of three
+  team menus. The header strip gains "Growing role": his share of the backfield in his last 3 games with the
+  starter playing against his earlier ones (3+), from a 10-point rise. Not tested, and labelled so.
+- **Backs the 2x2 left off.** It drew only ranked backs, so an even split with the starter (Corum, Mason,
+  Marks in week 13) and a back whose starter missed the last game were missing from it. They are drawn now
+  in their own colors. The ranking still leaves them out, as the 2022-25 test did.
+- **A drawing fault on the live board.** Dots that overlap are nudged left, one after another, with no limit.
+  Measured on the week 13 page: up to 23.5 points of share from the true value on a phone (Trevor Etienne;
+  Mike Washington Jr. 22.5) and 3.1 on a wide screen. The nudge is now at most one point.
+- **Rising could not see a new role.** It needs 3 full games before the last three, so Harrison Wallace III
+  (out until week 9, then 7, 5 and 10 targets) had no change to rank. A player with fewer earlier games now
+  counts when his last-3 WOPR is 0.40 or more (`NEW_ROLE_MIN`, a stated cutoff, not tested) and is listed
+  first as new. Through week 13 he is the only one it adds.
+- **Receivers and tight ends.** The 2x2 moves from the bottom to the top, carries the quick views, and can
+  show the last 3 games across. The finder shows five more columns on a wide screen.
+- **Length.** Long lists open on their first rows with a Show all button, and the running-back test tables
+  and method are folded. Nothing was removed. Phone length, week 13: running backs 14,651 to 7,684 px,
+  receivers and tight ends 10,117 to 8,512 px.

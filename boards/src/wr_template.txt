@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Layout: scouting-sheet board. The week's read and the target finder on top, then weekly cards, team view, the whole-position chart and the method.
+/* Layout: scouting-sheet board. The week's read and the role x production chart on top, then the target finder, weekly cards, team view and the method.
    Color: blue / orange mean more / less than usual and nothing else (--s1 / --s2, and the --p1..--p4 steps from well under to well over); focus rings are ink.
    Shares are gray, a team whose quarterback changed is --s5, the selection is ink. */
 :root {
@@ -57,7 +57,7 @@ svg text { fill: var(--ink-2); font-family: var(--body); font-size: 11px; }
 .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .panel header label { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-#ymetric { max-width: 100%; min-width: 0; }
+#ymetric, #xmetric { max-width: 100%; min-width: 0; }
 select { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); }
 .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
   box-shadow: 0 4px 16px rgba(0,0,0,0.14); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; max-width: 260px; }
@@ -100,7 +100,8 @@ tbody tr.sel { background: color-mix(in srgb, var(--sel) 14%, transparent); }
 @media (max-width: 420px) { .sm { grid-template-columns: 1fr 1fr; gap: 8px; } }
 button.more { font: inherit; font-size: 13px; margin-top: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
 h3.sub { font-size: 15px; margin: 18px 0 2px; }
-#absences li { cursor: pointer; padding: 4px 0; border-bottom: 1px solid var(--axis); }
+#absences { display: block; columns: 3 330px; column-gap: 28px; }
+#absences li { cursor: pointer; padding: 6px 0; border-bottom: 1px solid var(--axis); break-inside: avoid; }
 #absences li.on { background: color-mix(in srgb, var(--sel) 6%, transparent); }
 .note { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
 .note p { margin: 6px 0; }
@@ -311,7 +312,7 @@ details.how[open] summary { margin-bottom: 8px; }
   <div>
     <div class="eyebrow" id="asof"></div>
     <h1 id="board-h">Wide Receiver Target Board</h1>
-    <p class="lede">Who should score more from here? Below is the top of three finder views; the finder ranks everyone by <b>Vs usual</b>. Receivers and tight ends with <span id="minT"></span>+ targets.</p>
+    <p class="lede">Who should score more from here? Here is the top of three views; the finder ranks everyone by <b>Vs usual</b>. Receivers and tight ends with <span id="minT"></span>+ targets.</p>
     <div class="ans" id="ans"></div>
     <div class="topctl">
       <label class="irtoggle"><input type="checkbox" id="showir" checked> Show players on injured reserve</label>
@@ -320,17 +321,39 @@ details.how[open] summary { margin-bottom: 8px; }
 </div>
 <nav class="bar" aria-label="Board sections and filters"><div class="bar-in">
   <div class="jump">
-    <a href="#sec-find">Finder</a><a href="#sec-weekly">Weekly</a><a href="#sec-teams">Teams</a><a href="#sec-chart">Chart</a><a href="#sec-method">Method</a>
+    <a href="#sec-chart">Chart</a><a href="#sec-find">Finder</a><a href="#sec-weekly">Weekly</a><a href="#sec-teams">Teams</a><a href="#sec-method">Method</a>
   </div>
   <div class="ctl">
     <input type="search" id="find" list="find-list" placeholder="Find player" aria-label="Find a player" autocomplete="off"><datalist id="find-list"></datalist>
-    <select id="pos" aria-label="Position"><option value="ALL">Receivers + tight ends</option><option value="WR">Receivers</option><option value="TE">Tight ends</option></select>
+    <select id="pos" aria-label="Position"><option value="ALL">WR + TE</option><option value="WR">Receivers</option><option value="TE">Tight ends</option></select>
     <select id="qteam" aria-label="Team"><option value="">All teams</option></select>
   </div>
   <div class="findmsg" id="findmsg" role="status"></div>
 </div></nav>
 <aside class="pp" id="pp" aria-label="Selected player" hidden></aside>
 <div class="wrap">
+  <section class="panel" id="sec-chart" aria-labelledby="q-h">
+    <header><h2 id="q-h">Role × production</h2>
+      <label class="q" id="qpos-l">Position <select id="qpos"><option value="WR">Receivers</option><option value="TE">Tight ends</option></select></label>
+      <label class="q">Across <select id="xmetric"><option value="wopr">WOPR, season (targets + air yards)</option><option value="wopr_l3">WOPR, last 3 games</option></select></label>
+      <label class="q">Up <select id="ymetric">
+        <option value="yprr">Yards per route run, estimated (this season)</option>
+        <option value="fpoe_career_nt">Pts over expected per target, no TDs (career)</option>
+      </select></label></header>
+    <p class="read" id="qread"></p>
+    <div class="views" id="qviews" role="group" aria-label="Quick views, on the chart and in the finder"></div>
+    <details class="how"><summary>How to read this</summary><div class="howto">
+      <div><b>Across: does he get the ball?</b> <span id="xexp"></span></div>
+      <div><b>Up: <span id="yq"></span></b> <span id="yexp"></span></div>
+      <div><b>Dot size: is he on the field for the passing plays?</b> <span id="sexp"></span> <b>Color: is he scoring more or less than his targets should?</b> Half-PPR points per target above or below what an average pass catcher would score on the same targets, touchdowns included. Blue is above, orange is below. An orange dot top right has the role and the rate but has scored less than expected so far, which on few targets can be a touchdown or two.</div>
+      <div><b>How to read the corners:</b> top right has a big role and produces on it; bottom right has a big role but produces less on it (volume carries his scoring); top left produces on a small role: a small dot is a part-timer who could earn more snaps, a big dot already plays full time and just isn't getting the targets; bottom left is neither.</div>
+    </div></details>
+    <div id="quad"></div>
+    <div class="legend" id="qlegend"></div>
+    <p class="note"><span id="ynote"></span><span data-src="sumer"> Routes: <a class="rlink" href="https://sumersports.com/players/wide-receiver/" target="_blank" rel="noopener">SumerSports</a> (updated <span class="rupd"></span>), used with permission.</span></p>
+    <details class="how note" id="qout-d"><summary id="qout-s"></summary><div id="qout"></div></details>
+  </section>
+
   <section class="panel" id="sec-find" aria-labelledby="t-h">
     <header><h2 id="t-h">Target finder</h2><button class="more" id="t-cols" type="button"></button></header>
     <p class="read" id="t-read"></p>
@@ -388,33 +411,13 @@ details.how[open] summary { margin-bottom: 8px; }
     </div>
   </section>
 
-  <section class="panel" id="sec-chart" aria-labelledby="q-h">
-    <header><h2 id="q-h">The whole position</h2>
-      <label class="q" id="qpos-l">Position <select id="qpos"><option value="WR">Receivers</option><option value="TE">Tight ends</option></select></label>
-      <span class="q">Across: WOPR (targets + air yards)</span>
-      <label class="q">Up <select id="ymetric">
-        <option value="yprr">Yards per route run, estimated (this season)</option>
-        <option value="fpoe_career_nt">Pts over expected per target, no TDs (career)</option>
-      </select></label></header>
-    <p class="read" id="qread"></p>
-    <details class="how"><summary>How to read this</summary><div class="howto">
-      <div><b>Across: does he get the ball?</b> <span id="xexp"></span></div>
-      <div><b>Up: <span id="yq"></span></b> <span id="yexp"></span></div>
-      <div><b>Dot size: is he on the field for the passing plays?</b> <span id="sexp"></span> <b>Color: is he scoring more or less than his targets should?</b> Half-PPR points per target above or below what an average pass catcher would score on the same targets, touchdowns included. Blue is above, orange is below. An orange dot top right has the role and the rate but has scored less than expected so far, which on few targets can be a touchdown or two.</div>
-      <div><b>How to read the corners:</b> top right has a big role and produces on it; bottom right has a big role but produces less on it (volume carries his scoring); top left produces on a small role: a small dot is a part-timer who could earn more snaps, a big dot already plays full time and just isn't getting the targets; bottom left is neither.</div>
-    </div></details>
-    <div id="quad"></div>
-    <div class="legend" id="qlegend"></div>
-    <p class="note"><span id="ynote"></span><span data-src="sumer"> Routes: <a class="rlink" href="https://sumersports.com/players/wide-receiver/" target="_blank" rel="noopener">SumerSports</a> (updated <span class="rupd"></span>), used with permission.</span></p>
-  </section>
-
   <section class="panel note" id="sec-method" aria-labelledby="n-h">
     <h2 id="n-h">Method</h2>
     <details class="how"><summary>Definitions</summary><dl class="gloss">
       <dt>Target share</dt><dd>His targets ÷ his team's targets, in games he played. Games he left early don't count.</dd>
       <dt>Left early</dt><dd>Under half his usual snap share and listed Out, Doubtful, Questionable or IR for the next game. Shown on the cards, left out of his shares.</dd>
       <dt>WOPR</dt><dd>1.5 × target share + 0.7 × air-yards share (his air yards ÷ his team's on all pass attempts).</dd>
-      <dt>WOPR, last 3</dt><dd>WOPR over his last three full games, shown from 4 full games. * = a top-three target earner was out or limited in one of them. Gray = not his team's latest games, or his latest game is left out because he played under half his usual snaps and Sleeper lists him hurt now. Describes recent use; not tested. The Rising view lists players whose last-3 WOPR is at least <span id="m-rise"></span> above their 3+ earlier full games, with the three games within five weeks, not Out or on IR.</dd>
+      <dt>WOPR, last 3</dt><dd>WOPR over his last three full games, shown from 4 full games. * = a top-three target earner was out or limited in one of them. Gray = not his team's latest games, or his latest game is left out because he played under half his usual snaps and Sleeper lists him hurt now. Describes recent use; not tested. The Rising view lists players whose last-3 WOPR is at least <span id="m-rise"></span> above their 3+ earlier full games, or <span id="m-new"></span>+ with fewer than 3 earlier full games (a new role), with the three games within five weeks, not Out or on IR.</dd>
       <dt>Teammate back</dt><dd id="m-back"></dd>
       <dt>Usual, Vs usual</dt><dd>Usual = the points per game his WOPR and yards per route usually score (one straight-line fit per position this season). Vs usual = his points per game minus that. <span id="m-test"></span> Gray = under <span id="m-small"></span> targets.</dd>
       <dt data-src="sumer">Yards per route, Route %</dt><dd data-src="sumer">SumerSports routes: his yards ÷ routes (blank under <span class="rr" data-rr="min"></span> routes) and routes ÷ his team's dropbacks. A tight end who stays in to block gets no route.</dd>
@@ -576,6 +579,8 @@ const XM = {
     wr: {div: 0.50, exp: `0.50 (the vertical line) is a strong number-two receiver or better; the average lead receiver is about ${DATA.ref.WR.wopr.toFixed(2)}.`, line: "WOPR 0.50, a strong number-two receiver or better"},
     te: {div: DATA.ref.TE.wopr, exp: `${TW} (the vertical line) is the average lead tight end.`, line: `WOPR ${TW}, the average lead tight end`}},
 };
+XM.wopr_l3 = {...XM.wopr, label: "WOPR, last 3 full games →", base: XM.wopr.base + "Here over his last three full games. "};
+const xsel = document.getElementById("xmetric");
 const RR = DATA.route_rules, SUMER = DATA.route_source === "sumer", EST = SUMER ? "" : "estimated ", ESTS = SUMER ? "" : " (est.)";
 const RW = DATA.route_weekly_source === "heatradar";
 // with weekly routes the solid line is route % and snap share is a thin dashed line on every card
@@ -630,11 +635,16 @@ const VIEWS = {
     test: (p, x, y) => p.wopr >= x && p.yprr < y},
   stash: {t: "Stashes", d: () => `Low WOPR and above-average yards per route, running routes on under ${pct(RR.stash_pct)} of team dropbacks: producing in a part-time role.` + viewPast("stash") + " As a group these are not buy-lows: one pays off only if his role grows.",
     test: (p, x, y) => p.wopr < x && p.yprr >= y && p.route_pct < RR.stash_pct},
-  rise: {t: "Rising, last 3", own: true, d: () => `WOPR in his last three full games (within five weeks) at least ${DATA.rise_min.toFixed(2)} above his 3+ earlier games; not listed Out or on IR. Rises with a teammate out (*) sort after the rest. Three games, not tested.`,
-    test: p => p.l3_change != null && p.l3_change >= DATA.rise_min && p.l3_weeks.at(-1) - p.l3_weeks[0] <= 4 && !p.out && !p.ir && !l3Old(p)},
+  rise: {t: "Rising, last 3", own: true, d: () => `WOPR in his last three full games (within five weeks) at least ${DATA.rise_min.toFixed(2)} above his 3+ earlier games, or ${DATA.new_role_min.toFixed(2)}+ for a player with fewer than 3 earlier full games (new, listed first); not listed Out or on IR. Rises with a teammate out (*) sort after the rest. Three games, not tested.`,
+    test: p => isRise(p)},
   back: {t: "Teammate back", own: true, d: () => `One of his team's main target earners is due back or returned within the last ${BK.recent} games, and his season or last-3 WOPR is at least ${BK.min_over.toFixed(2)} above his WOPR in games with that teammate. Often two or three games each way, and other things changed in them too. Not tested.` + DUE_NOTE,
     test: p => p.back_over != null && !p.out && !p.ir},
 };
+// a new role: under 3 full games before his last three, so there is no earlier number to rise from; his last-3 WOPR has to be big on its own
+const freshL3 = p => p.l3_weeks.length > 0 && p.l3_weeks.at(-1) - p.l3_weeks[0] <= 4 && !p.out && !p.ir && !l3Old(p);
+const isNew = p => p.l3_change == null && p.wopr_l3 != null && p.wopr_l3 >= DATA.new_role_min && freshL3(p);
+const isRise = p => isNew(p) || (p.l3_change != null && p.l3_change >= DATA.rise_min && freshL3(p));
+const riseTier = p => isNew(p) ? -1 : p.l3_mate.length ? 1 : 0;   // new roles, then clean rises, then teammate-out ones
 let view = "all";
 const viewHit = (p, v = view) => {
   if (v === "all") return true;
@@ -645,25 +655,27 @@ const viewHit = (p, v = view) => {
 };
 const inTeamNow = p => !qteam.value || p.team === qteam.value;
 function drawViews() {
-  document.getElementById("views").innerHTML = Object.entries(VIEWS).map(([k, v]) =>
+  document.getElementById("views").innerHTML = document.getElementById("qviews").innerHTML = Object.entries(VIEWS).map(([k, v]) =>
     `<button type="button" data-view="${k}" aria-pressed="${k === view}">${v.t} (${P.filter(p => inTeamNow(p) && viewHit(p, k)).length})</button>`).join("");
   const cp = chartPos(), onChart = P.filter(p => inTeamNow(p) && p.pos === cp && viewHit(p)).length;
   document.getElementById("vnote").textContent = view === "all" ? "" : VIEWS[view].d() +
+    (xsel.value === "wopr_l3" && !VIEWS[view].own ? " Picked on season WOPR, so on the last-3 axis some sit across the line." : "") +
     (posSel.value === "ALL" ? ` The chart shows ${POS_WORD[cp]} only (${onChart}); its Position switch shows the other.` : "");
   drawAns();   // the same views, on the same players
 }
-document.getElementById("views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return;
+["views", "qviews"].forEach(id => document.getElementById(id).addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return;
   view = b.dataset.view;
   if (view === "rise") { sortKey = "l3_change"; sortDir = -1; } else if (view === "back") { sortKey = "back_over"; sortDir = -1; } else if (sortKey === "l3_change") { sortKey = "gap"; sortDir = 1; }
   if (view !== "all") ysel.value = "yprr";   // the views are corners of this chart
   drawQuad(); drawTable(); restyle();
-  const again = document.querySelector(`#views [data-view="${view}"]`); if (again) again.focus({preventScroll: true}); });
+  const again = document.querySelector(`#${id} [data-view="${view}"]`); if (again) again.focus({preventScroll: true}); }));
 const ysel = document.getElementById("ymetric");
 // one team filter for the whole page; the 2x2's scales stay set from everyone, so a dot keeps its place
 const qteam = document.getElementById("qteam");
 [...new Set(ALL.map(p => p.team))].sort().forEach(t => qteam.add(new Option(t, t)));
 ysel.addEventListener("change", () => { const was = view; view = "all"; drawQuad(); if (was !== "all") drawTable(); restyle(); });
 qpos.addEventListener("change", () => { drawQuad(); restyle(); });
+xsel.addEventListener("change", () => { drawQuad(); restyle(); });
 // targets per route run with real route counts; targets per snap only when they aren't available
 function tgtRate(p) {
   if (SUMER) return p.tprr == null ? "" : `Targets per route ${p.tprr.toFixed(2)}` + (DATA.tprr_avg && DATA.tprr_avg[p.pos] != null ? ` (${p.pos} average ${DATA.tprr_avg[p.pos].toFixed(2)})` : "");
@@ -687,7 +699,7 @@ function drawQuad() {
   drawViews();
   const cp = chartPos(), te = cp === "TE";
   document.getElementById("qpos-l").hidden = posSel.value !== "ALL";
-  const xk = "wopr", yk = ysel.value, yc = YM[yk], xc = {...XM[xk], ...XM[xk][te ? "te" : "wr"]};
+  const xk = xsel.value, l3x = xk === "wopr_l3", yk = ysel.value, yc = YM[yk], xc = {...XM[xk], ...XM[xk][te ? "te" : "wr"]};
   document.getElementById("xexp").textContent = xc.base + xc.exp;
   document.getElementById("xline").textContent = xc.line;
   // the horizontal line: 0 for points over expected; for yards per route, the position's average
@@ -695,13 +707,16 @@ function drawQuad() {
   const yName = te ? "tight end" : "wide receiver";
   document.querySelectorAll(".rlink").forEach(a => { a.href = `https://sumersports.com/players/${te ? "tight-end" : "wide-receiver"}/`; });
   document.getElementById("yq").textContent = yc.q;
-  document.getElementById("qread").textContent = `Right = bigger role. Up = ${yc.up}. Bigger dot = more routes. Blue = scoring above his targets, orange = below.`;
+  document.getElementById("qread").textContent = `Right = bigger role. Up = ${yc.up}. Bigger dot = more routes. Blue = scoring above his targets, orange = below.` + (l3x ? " Line = how far his role moved from his season number." : "");
   document.getElementById("yexp").textContent = yc.exp + (yAvg == null ? "" : ` ${yf(yAvg)} (the horizontal line) is the average ${yName} with ${RR.avg_min}+ ${EST}routes.`);
   document.getElementById("yline").textContent = yc.avg ? (yAvg == null ? "no average yet" : `${yf(yAvg)} yards per route, the average ${yName} with ${RR.avg_min}+ ${EST}routes`) : "0 (exactly average)";
   const tm = qteam.value, inTeam = p => (!tm || p.team === tm) && p.pos === cp;
-  const shown = p => p[yk] != null && p[xk] != null && !(yc.min && p[yc.n] < yc.min) && (p.route_pct == null || p.route_pct >= RR.min_pct);
+  const shown = p => p[yk] != null && p[xk] != null && !(l3x && (l3Old(p) || p.ir)) && !(yc.min && p[yc.n] < yc.min) && (p.route_pct == null || p.route_pct >= RR.min_pct);
   const out = P.filter(p => inTeam(p) && !shown(p)).map(p => p.name);
-  document.getElementById("ynote").textContent = yc.note + (out.length ? ` Not shown: ${out.join(", ")}.` : "");
+  document.getElementById("ynote").textContent = yc.note + (l3x ? " Last 3: also left off with under 4 full games, or when he has missed his team's latest game." : "");
+  document.getElementById("qout-d").hidden = !out.length;
+  document.getElementById("qout-s").textContent = `The ${out.length} ${POS_WORD[cp]} not shown`;
+  document.getElementById("qout").textContent = out.join(", ") + ".";
   const pts = P.filter(p => shown(p) && inTeam(p)), sc = ALL.filter(p => p.pos === cp && shown(p));   // scales from everyone at the position: hiding IR or a team moves no dot
   if (tm && !pts.length) document.getElementById("ynote").textContent += ` No ${tm} ${POS_WORD[cp].slice(0, -1)} is on this chart with these settings (check the position, the injured-reserve box and the vertical axis).`;
   const W = Math.max(320, el.clientWidth), narrow = W < 640, dotR = dotScale(narrow);
@@ -738,6 +753,8 @@ function drawQuad() {
   const nodes = pts.map(p => { const pin = p[yk] > hi ? "▲" : p[yk] < lo ? "▼" : "";
     return {p, pin, cx: x(p[xk]), cy: y(Math.max(lo, Math.min(hi, p[yk]))), r: dotR(p.route_pct ?? RR.min_pct)}; });   // no route estimate: the smallest dot
   nodes.filter(n => viewHit(n.p)).forEach(n => placed.push({x0: n.cx - n.r, x1: n.cx + n.r, y0: n.cy - n.r, y1: n.cy + n.r}));
+  if (l3x) svg.append("g").selectAll("line").data(nodes.filter(n => n.p.wopr != null && Math.abs(n.p.wopr_l3 - n.p.wopr) >= 0.1 && (view === "all" ? n.p.id === selected || isRise(n.p) : viewHit(n.p)))).join("line")
+    .attr("x1", n => Math.max(m.l, Math.min(W - m.r, x(n.p.wopr)))).attr("x2", n => n.cx).attr("y1", n => n.cy).attr("y2", n => n.cy).attr("stroke", "var(--ink-2)").attr("stroke-width", 1.5).attr("stroke-opacity", 0.55);
   const labels = [];
   const buyLow = p => p.ppg != null && p.ppg < DATA.buy_ppg && p[xk] >= xc.div && p[yk] >= yDiv;   // top right on few points: named first
   nodes.filter(n => viewHit(n.p)).sort((a, b) => buyLow(b.p) - buyLow(a.p) || b.p.tpg - a.p.tpg).forEach(n => {
@@ -954,14 +971,19 @@ document.getElementById("absences").innerHTML = ABS_MISSED.map(a => `<li data-te
   `<li id="abs-also" hidden>Also due back or just back, outside the top three: ` + Object.entries(ST).flatMap(([team, S]) => (S.returning_also || []).map(m => `<span data-team="${team}">${bare(m.name)} (${team}, ${backShort(m)})</span>`)).join("") + `</li>` +
   `<li id="abs-none" class="k" hidden></li>`;
 // with no team set, everyone out right now and the shown team; with a team set, that team; every miss behind a button
-let absAll = false;
+let absAll = false, absMore = false;   // absMore: every current absence, not only the first ABS_N
+const ABS_N = 9;
 const absBtn = document.createElement("button"); absBtn.className = "more"; absBtn.type = "button";
 document.getElementById("absences").after(absBtn);
-absBtn.addEventListener("click", () => { absAll = !absAll; drawAbs(); });
+absBtn.addEventListener("click", () => {
+  const more = ABS_MISSED.filter(a => a.out_now || a.back_recent).length > ABS_N;
+  if (absAll) absAll = absMore = false; else if (qteam.value || absMore || !more) absAll = true; else absMore = true;
+  drawAbs(); });
 function drawAbs() {
   const items = [...document.querySelectorAll("#absences li[data-team]")];
   const tm = qteam.value, shows = li => tm ? li.dataset.team === tm : li.dataset.now === "1" || li.dataset.team === stackTeam;
-  items.forEach(li => { li.hidden = !absAll && !shows(li); li.classList.toggle("on", li.dataset.team === stackTeam); });
+  const now = items.filter(li => li.dataset.now === "1"), first = new Set(now.slice(0, ABS_N));   // out right now first, then by share
+  items.forEach(li => { li.hidden = !absAll && (!shows(li) || (!tm && !absMore && !first.has(li) && li.dataset.team !== stackTeam)); li.classList.toggle("on", li.dataset.team === stackTeam); });
   const nm = [...document.querySelectorAll("#abs-nomiss span[data-team]")], nmShown = nm.filter(x => absAll || shows(x));   // one line, same filter
   nm.forEach(x => { x.hidden = !nmShown.includes(x); });
   [...document.querySelectorAll("#abs-nomiss span[data-team]:not([hidden])")].forEach((x, i, arr) => { x.dataset.sep = i < arr.length - 1 ? "1" : ""; });
@@ -975,7 +997,8 @@ function drawAbs() {
   none.textContent = `${tm}: no top target earner is out or has missed a game.`;
   document.getElementById("abs-h").textContent = absAll ? "Every top target who missed" : tm ? `${tm}: top targets out or missed` : "Top targets out now, due back or just back";
   document.getElementById("abs-q").textContent = `Each team's top three target earners. Boxes = weeks he missed. Dots: a teammate's share with him (open) → without him (filled), often one or two games. Due back or back within ${BK.recent} games: read the dots right to left.`;
-  absBtn.textContent = absAll ? (tm ? `Show only ${tm}` : "Show out, due back and just back") : `Show all ${items.length}`;
+  absBtn.textContent = absAll ? (tm ? `Show only ${tm}` : now.length > ABS_N ? `Show the first ${ABS_N}` : "Show out, due back and just back")
+    : !tm && !absMore && now.length > ABS_N ? `Show all ${now.length} out, due back or just back` : `Show every top target who missed (${items.length})`;
   absBtn.hidden = !items.length;
 }
 document.getElementById("absences").addEventListener("click", e => { const l = e.target.closest("li[data-team]"); if (!l) return;
@@ -1013,31 +1036,32 @@ const COLS = [   // core: shown by default; the rest are behind More columns. g:
   {k: "back_with", g: "Teammate back", t: "Without → with", h: "His WOPR in full games without the teammate, then with him; below it, the games each way", sortName: "WOPR with the teammate", num: 1, f: p => { const m = p.back[0]; return `${m.wopr_without.toFixed(2)} → <b>${m.wopr_with.toFixed(2)}</b><span class="sub">${m.n_without} and ${m.n_with} games</span>`; }},
   {k: "back_over", g: "Teammate back", t: "Over", h: "The larger of his season WOPR (on this team) and his last-3 WOPR, minus his WOPR with the teammate", sortName: "WOPR over his games with the teammate", num: 1, f: p => d3.format("+.2f")(p.back_over)},
   {k: "gap", g: "Scoring", t: "Vs usual", h: `Points per game minus what his role usually scores (bar to ${VU_MAX}); below it, his points of the usual. Gray = under ${DATA.small_sample} targets`, core: 1, num: 1, asc: 1, td: p => p.targets < DATA.small_sample ? "thin" : "", f: vuCell},
-  {k: "ppg", g: "Scoring", t: "Pts/G", num: 1, f: p => p.ppg == null ? "" : p.ppg.toFixed(1)},
+  {k: "ppg", wide: 1, g: "Scoring", t: "Pts/G", num: 1, f: p => p.ppg == null ? "" : p.ppg.toFixed(1)},
   {k: "usual", g: "Scoring", t: "Usual", h: "Points per game his WOPR and yards per route usually score at his position", num: 1, f: p => p.usual == null ? "" : p.usual.toFixed(1)},
   ...(HAS_SCHED ? [{k: "po_soft", g: "Schedule", t: PO_T, h: `His team's ${PO_T} opponents, and whether that schedule is Soft, Neutral or Hard for his position (the softest and the hardest ${TIER_SHARE} of teams). Opponent color: blue = allows more than usual, orange = less. Gray = the check on past seasons found no reliable link for that position. Sorted by rank within the position; hover for the numbers`, sortName: "softest playoff weeks", num: 1, f: p => poCell(p.team, p.pos)}] : []),
   {k: "status", t: "Status", f: p => `<span class="flag">${p.status}</span>`},
   {k: "team", t: "Team"}, {k: "pos", t: "Pos"},
-  {k: "tgt_trend", t: "Tgt share by week", h: "His share of team targets each game. Dot = didn't play, outline = left early", sortName: "target share trend", f: spark},
+  {k: "tgt_trend", wide: 1, t: "Tgt share by week", h: "His share of team targets each game. Dot = didn't play, outline = left early", sortName: "target share trend", f: spark},
   {k: "wopr", g: "Role", t: "WOPR → last 3", h: "Season WOPR (1.5 x target share + 0.7 x air-yards share), then over his last three full games. * = a teammate was out; gray = older games", sortName: "season WOPR", core: 1, num: 1, f: woprPair},
   {k: "wopr_before", g: "Role", t: "WOPR, earlier", h: "WOPR in his full games before the last three", num: 1, f: p => p.wopr_before == null ? "" : p.wopr_before.toFixed(2)},
-  {k: "l3_change", g: "Role", t: "Change", h: "Last-3 WOPR minus his WOPR in earlier games", num: 1, f: p => p.l3_change == null ? "" : d3.format("+.2f")(p.l3_change)},
+  {k: "l3_change", g: "Role", t: "Change", h: "Last-3 WOPR minus his WOPR in earlier games", num: 1, f: p => p.l3_change == null ? (isNew(p) ? "new" : "") : d3.format("+.2f")(p.l3_change)},
   {k: "wopr_l3", g: "Role", t: "WOPR, last 3", h: "WOPR over his last three full games (from 4 full games). Describes recent use, untested", num: 1, f: p => p.wopr_l3 == null ? "" : l3Text(p, true)},
   {k: "route_pct", g: "Role", t: `Route %${ESTS}`, h: "Share of his team's dropbacks he ran a route on", core: 1, num: 1, f: p => p.route_pct == null ? "" : pct(p.route_pct)},
   SUMER ? {k: "tprr", g: "Role", t: "Tgt/route", h: `Targets per route run, this season (blank under ${RR.min} routes)`, num: 1, f: p => p.tprr == null ? "" : p.tprr.toFixed(2)}
     : {k: "tps", g: "Role", t: "Tgt/snap", h: "Targets per offensive snap (route counts aren't available)", num: 1, f: p => p.tps == null ? "" : p.tps.toFixed(3)},
   {k: "targets", g: "Role", t: "Tgt", num: 1}, {k: "tpg", g: "Role", t: "Tgt/G", num: 1, f: p => p.tpg.toFixed(1)},
-  {k: "last2", g: "Role", t: "Tgt/G, last 2", num: 1, f: p => p.last2 == null ? "" : p.last2.toFixed(1)},
-  {k: "share", g: "Role", t: "Tgt share", num: 1, f: p => pct(p.share)},
+  {k: "last2", wide: 1, g: "Role", t: "Tgt/G, last 2", num: 1, f: p => p.last2 == null ? "" : p.last2.toFixed(1)},
+  {k: "share", wide: 1, g: "Role", t: "Tgt share", num: 1, f: p => pct(p.share)},
   {k: "air_share", g: "Role", t: "Air share", num: 1, f: p => p.air_share == null ? "" : pct(p.air_share)},
   {k: "routes", g: "Role", t: `Routes${ESTS}`, num: 1, f: p => p.routes ?? ""},
   {k: "group", g: "Role", t: "Snaps vs targets", f: p => p.group || ""},
-  {k: "yprr", g: "Efficiency", t: `Yds/route${ESTS}`, h: "Receiving yards per route run, this season", num: 1, f: p => p.yprr == null ? "" : p.yprr.toFixed(2)},
+  {k: "yprr", wide: 1, g: "Efficiency", t: `Yds/route${ESTS}`, h: "Receiving yards per route run, this season", num: 1, f: p => p.yprr == null ? "" : p.yprr.toFixed(2)},
   {k: "fpoe_nt", g: "Efficiency", t: "Over exp. (no TD)", num: 1, f: p => fmt2(p.fpoe_nt)},
   {k: "fpoe", g: "Efficiency", t: "Over exp. (TD)", num: 1, f: p => fmt2(p.fpoe)},
   {k: "fpoe_career_nt", g: "Efficiency", t: "Career (no TD)", num: 1, f: p => p.fpoe_career_nt == null ? `<span class="k">&lt;50 tgt</span>` : fmt2(p.fpoe_career_nt)},
 ];
-const TOP_N = 25;
+const TOP_N = 15;
+const wideNow = () => innerWidth >= 1000;   // room for a few more columns without asking
 // WOPR over his last three full games; * = a top-three target earner was out or limited in one of them
 // gray when those games aren't his team's latest (he has missed time since)
 const l3Old = p => !(p.l3_skip || []).length && p.l3_weeks.length > 0 && p.l3_weeks.at(-1) < d3.max(teamWeeks[p.team] || [0]);
@@ -1062,6 +1086,7 @@ function drawFinderText() {
   document.getElementById("t-l3").textContent = "Vs usual bar: orange = scoring under his role, blue = over. WOPR → last 3: * = a teammate was out · gray = older games or his latest game left out (hover for weeks).";
   document.getElementById("m-small").textContent = DATA.small_sample;
   document.getElementById("m-rise").textContent = DATA.rise_min.toFixed(2);
+  document.getElementById("m-new").textContent = DATA.new_role_min.toFixed(2);
   document.getElementById("m-back").textContent = `A main target earner: ${pct(BK.min_share)}+ of his team's targets over ${BK.min_full}+ full games, out or under 25% of snaps for ${BK.min_missed}+ of its games. Due back = he missed the latest game on the injury report and isn't listed out or doubtful now. Back = his current run of full games started within the team's last ${BK.recent} games; a player who first played for the team mid-season counts the same way. The view lists a teammate whose season or last-3 WOPR (the last-3 only when the returning player missed one of those games) is at least ${BK.min_over.toFixed(2)} above his WOPR in games with him, with ${BK.min_games}+ full games each way. A game the returning player left early is on neither side, and a player who changed teams is measured on this team's games only. It describes a few games in which other things changed too; not tested.` + DUE_NOTE;
   document.getElementById("t-start-l").textContent = `Only roles that usually score ${DATA.usual_start}+`;
 }
@@ -1073,17 +1098,17 @@ const cols = () => COLS.filter(c => RISE_ONLY.has(c.k) ? view === "rise" : BACK_
   : c.k === "wopr" && view === "rise" ? false
   : c.k === "wopr_l3" && view === "rise" ? true
   : view === "back" && !moreCols ? c.k === "name" || c.k === "wopr"
-  : moreCols || c.core);   // team and position sit under his name
+  : moreCols || c.core || (c.wide && wideNow()));   // team and position sit under his name
 function sortBy(k) { const c = COLS.find(q => q.k === k); sortDir = sortKey === k ? -sortDir : (c.asc ? 1 : c.num ? -1 : 1); sortKey = k; drawTable(); }
 function drawTable() {
   if ((view !== "rise" && RISE_ONLY.has(sortKey)) || (view !== "back" && BACK_ONLY.has(sortKey))) { sortKey = "gap"; sortDir = 1; }   // those columns exist only in their own view
-  document.getElementById("tbl").classList.toggle("narrow", !moreCols);
+  document.getElementById("tbl").classList.toggle("narrow", !moreCols && !wideNow());
   const cs = cols(), grp = [];   // group labels over runs of columns
   cs.forEach(c => { const g = c.g || ""; if (grp.length && grp.at(-1).g === g) grp.at(-1).n++; else grp.push({g, n: 1}); });
   thead.innerHTML = (moreCols ? `<tr class="grp" aria-hidden="true">${grp.map(x => `<th colspan="${x.n}" class="${x.g ? "g" : ""}">${x.g}</th>`).join("")}</tr>` : "") + "<tr>" + cs.map(c => `<th tabindex="0" data-k="${c.k}" class="${c.num ? "num" : ""}" title="${c.h || ""}" aria-sort="${c.k === sortKey ? (sortDir < 0 ? "descending" : "ascending") : "none"}">${c.t}${c.k === sortKey ? (sortDir < 0 ? " ▼" : " ▲") : ""}</th>`).join("") + "</tr>";
   drawFinderText();
   const all = P.filter(p => inTeamNow(p) && viewHit(p) && startHit(p))
-    .sort((a, b) => { const tier = p => view === "rise" && sortKey === "l3_change" && p.l3_mate.length ? 1 : 0;   // Rising: clean rises before teammate-out ones
+    .sort((a, b) => { const tier = p => view === "rise" && sortKey === "l3_change" ? riseTier(p) : 0;   // Rising: new roles, clean rises, then teammate-out ones
       if (tier(a) !== tier(b)) return tier(a) - tier(b);
       const va = a[sortKey], vb = b[sortKey]; if (va == null) return 1; if (vb == null) return -1; return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir; });
   let rows = showAllRows ? all : all.slice(0, TOP_N);
@@ -1092,7 +1117,7 @@ function drawTable() {
   tbody.innerHTML = rows.map(p => `<tr tabindex="0" data-id="${p.id}" class="${p.id === selected ? "sel" : ""}">` + cols().map(c => `<td class="${c.num ? "num" : ""} ${c.td ? c.td(p) : ""}">${c.f ? c.f(p) : (p[c.k] ?? "")}</td>`).join("") + "</tr>").join("");
   const sc = COLS.find(c => c.k === sortKey), name = sc.sortName || sc.t;
   document.getElementById("t-q").textContent = `${view === "all" ? "" : VIEWS[view].t + ": "}${all.length > TOP_N && !showAllRows ? `Top ${TOP_N} of ${all.length}` : `${all.length} player${all.length === 1 ? "" : "s"}`} by ${name}. Click a row for his summary.`;
-  document.getElementById("t-cols").textContent = moreCols ? "Fewer columns" : `More columns (${COLS.filter(c => !c.core && !VIEW_ONLY(c.k) && c.k !== "wopr_l3").length})`;
+  document.getElementById("t-cols").textContent = moreCols ? "Fewer columns" : `More columns (${COLS.filter(c => !c.core && !(c.wide && wideNow()) && !VIEW_ONLY(c.k) && c.k !== "wopr_l3").length})`;
   const btn = document.getElementById("t-all");
   btn.hidden = all.length <= TOP_N;
   btn.textContent = showAllRows ? `Show top ${TOP_N}` : `Show all ${all.length}`;
@@ -1100,7 +1125,7 @@ function drawTable() {
 thead.addEventListener("click", e => { const th = e.target.closest("th[data-k]"); if (th) sortBy(th.dataset.k); });
 thead.addEventListener("keydown", e => { const th = e.target.closest("th[data-k]"); if (!th || e.key !== "Enter") return;
   const k = th.dataset.k; sortBy(k); thead.querySelector(`th[data-k="${k}"]`).focus(); });
-document.getElementById("t-cols").addEventListener("click", () => { moreCols = !moreCols; if (!moreCols && !COLS.find(c => c.k === sortKey).core && !VIEW_ONLY(sortKey)) { sortKey = "gap"; sortDir = 1; } drawTable(); });
+document.getElementById("t-cols").addEventListener("click", () => { moreCols = !moreCols; if (!moreCols && !VIEW_ONLY(sortKey) && !cols().some(c => c.k === sortKey)) { sortKey = "gap"; sortDir = 1; } drawTable(); });
 document.getElementById("t-start").addEventListener("change", e => { onlyStart = e.target.checked; drawTable(); });
 document.getElementById("t-all").addEventListener("click", () => { showAllRows = !showAllRows; drawTable(); });
 tbody.addEventListener("click", e => { const b = e.target.closest("[data-cmp]"); if (b) { toggleCmp(b.dataset.cmp); return; } const tr = e.target.closest("tr"); if (tr) select(tr.dataset.id); });
@@ -1108,9 +1133,9 @@ tbody.addEventListener("keydown", e => { if (e.target.closest("[data-cmp]")) ret
 /* ---------------- this week's read: the top of three finder views ---------------- */
 // [view, the number shown beside his name, the order]; each is the view's own rule and the finder's own order for it
 const ANS = [["buy", p => p.gap == null ? "" : `${sgn1(p.gap)} vs usual`, (a, b) => (a.gap ?? 99) - (b.gap ?? 99)],
-  ["rise", p => `WOPR ${d3.format("+.2f")(p.l3_change)}${p.l3_mate.length ? " *" : ""}`, (a, b) => (a.l3_mate.length ? 1 : 0) - (b.l3_mate.length ? 1 : 0) || b.l3_change - a.l3_change],
+  ["rise", p => isNew(p) ? `new role, WOPR ${p.wopr_l3.toFixed(2)}${p.l3_mate.length ? " *" : ""}` : `WOPR ${d3.format("+.2f")(p.l3_change)}${p.l3_mate.length ? " *" : ""}`, (a, b) => riseTier(a) - riseTier(b) || (b.l3_change ?? b.wopr_l3) - (a.l3_change ?? a.wopr_l3)],
   ["back", p => `${shortName(bare(p.back[0].name))} ${backShort(p.back[0])}`, (a, b) => b.back_over - a.back_over]];
-const ANS_N = 3;
+const ANS_N = 4;
 function drawAns() {
   document.getElementById("ans").innerHTML = ANS.map(([k, f, by]) => {
     const L = P.filter(p => inTeamNow(p) && viewHit(p, k)).sort(by);
@@ -1376,5 +1401,7 @@ function refilter() {
 document.getElementById("showir").addEventListener("change", e => { showIR = e.target.checked; refilter(); });
 posSel.addEventListener("change", refilter);
 refilter(); drawStack(ABS.length ? ABS[0].team : Object.keys(ST).sort()[0]); drawEnv();
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawQuad(); drawTrend(); drawEnv(); restyle(); }, 150); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawQuad(); drawTrend(); drawEnv();
+  if (!moreCols && !VIEW_ONLY(sortKey) && !cols().some(c => c.k === sortKey)) { sortKey = "gap"; sortDir = 1; }   // the column went with the width
+  drawTable(); restyle(); }, 150); });
 </script>
