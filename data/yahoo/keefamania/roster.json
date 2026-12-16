@@ -147,38 +147,6 @@
    "starting": false
   },
   {
-   "player_key": "470.p.31945",
-   "name": "Justice Hill",
-   "team": "Bal",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.30295",
-   "name": "Aaron Jones Sr.",
-   "team": "Min",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 6,
-   "slot": "BN",
-   "starting": false
-  },
-  {
    "player_key": "470.p.41922",
    "name": "Cam Skattebo",
    "team": "NYG",
@@ -191,6 +159,37 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.30973",
+   "name": "Sam Darnold",
+   "team": "Sea",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.42979",
+   "name": "Harrison Wallace III",
+   "team": "Ari",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 14,
    "slot": "BN",
    "starting": false
   },

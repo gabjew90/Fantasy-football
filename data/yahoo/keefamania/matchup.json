@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 124.59,
-  "win_probability": 0.64
+  "projected_points": 120.72,
+  "win_probability": 0.63
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
   "points": 0.0,
-  "projected_points": 107.13,
-  "win_probability": 0.36,
+  "projected_points": 104.11,
+  "win_probability": 0.37,
   "players": [
    {
     "player_key": "470.p.9265",
@@ -48,22 +48,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 11,
-    "slot": "RB",
-    "starting": true
-   },
-   {
-    "player_key": "470.p.31906",
-    "name": "Devin Singletary",
-    "team": "NYG",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 8,
     "slot": "RB",
     "starting": true
    },
@@ -203,6 +187,22 @@
     "position": "TE",
     "eligible_positions": [
      "TE",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 11,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.42139",
+    "name": "Raheim Sanders",
+    "team": "Cle",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
      "W/R/T"
     ],
     "status": "",
