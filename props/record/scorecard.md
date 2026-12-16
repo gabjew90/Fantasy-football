@@ -1,6 +1,6 @@
 # Props scorecard — 2026
 
-7590 calls (9831 priced lines graded, so 2241 superseded by a later line).
+8072 calls (10498 priced lines graded, so 2426 superseded by a later line).
 
 **11 pricing models in the record (props-v1.3, props-v1.26, props-v1.0, props-v1.1, props-v1.31, props-v1.25, props-v1.7, props-v1.18, props-v1.28, props-v1.55, props-v1.67); they are not pooled.** Pass `--pool` to pool them explicitly.
 
@@ -20,21 +20,21 @@ The research board shows no bet labels. The gate is decided only at the reviews 
 | props-v1.18 | 292 | 3-3 | not estimated below 300 calls | none yet (first after week 8) | — | — | closed |
 | props-v1.28 | 395 | 4-4 | +0.520 (-0.215, +1.143) | none yet (first after week 8) | — | — | closed |
 | props-v1.55 | 305 | 5-5 | -0.015 (-0.950, +1.223) | none yet (first after week 8) | — | — | closed |
-| props-v1.67 (current) | 3582 | 5-13 | +0.028 (-0.239, +0.334) | week 12 (3234 calls) | +0.020 (-0.315, +0.397) | -5.8 (-15.5, +3.7), 850 bets | closed |
-| all models, pooled (context only) | 5917 | 2-13 | +0.044 (-0.166, +0.298) | week 12 (5569 calls) | +0.043 (-0.236, +0.342) | -9.4 (-17.0, -1.9), 1434 bets | closed |
+| props-v1.67 (current) | 3974 | 5-14 | -0.019 (-0.270, +0.250) | week 12 (3234 calls) | +0.020 (-0.315, +0.397) | -5.8 (-15.5, +3.7), 850 bets | closed |
+| all models, pooled (context only) | 6309 | 2-14 | +0.012 (-0.191, +0.229) | week 12 (5569 calls) | +0.043 (-0.236, +0.342) | -9.4 (-17.0, -1.9), 1434 bets | closed |
 
 ## Sleeper against DraftKings/FanDuel
 
 Not the model: when Sleeper's line or price, quoted at the time of the DraftKings/FanDuel snapshot (within 15 minutes), sits off their consensus, the side the consensus favours, bet at Sleeper's price (reports/sleeper_vs_books.md; same-time since DECISIONS #252).
 
-Coverage: 4796 player-markets with a DraftKings/FanDuel consensus; 2978 with a Sleeper quote within 15 minutes of it; 2361 of those with a settled result (the engine priced the player).
+Coverage: 5304 player-markets with a DraftKings/FanDuel consensus; 3381 with a Sleeper quote within 15 minutes of it; 2651 of those with a settled result (the engine priced the player).
 
 | Discrepancy | Bets | Won | Win rate | Break-even | Net per $100 (95% CI) |
 |---|---|---|---|---|---|
-| line off | 122 | 80 | 65.6% | 64.9% | +1.1 (-12.2, +11.7) |
-| both, pooled | 122 | 80 | 65.6% | 64.9% | +1.1 (-12.0, +13.8) |
+| line off | 135 | 89 | 65.9% | 65.0% | +1.4 (-11.1, +13.8) |
+| both, pooled | 135 | 89 | 65.9% | 65.0% | +1.4 (-11.5, +13.8) |
 
-122 graded discrepancies: no verdict yet: the rule needs 200+ bets and an interval above zero.
+135 graded discrepancies: no verdict yet: the rule needs 200+ bets and an interval above zero.
 
 ## Engine props-v1.3
 
@@ -827,18 +827,18 @@ No out-of-sample check yet: it holds out one week at a time and needs at least t
 
 ## Engine props-v1.67
 
-4514 settled calls, 2213 winners (49.0%), net -39292 per $100 flat-staked.
+4996 settled calls, 2450 winners (49.0%), net -43752 per $100 flat-staked.
 
 ### Calibration: does the model's probability mean anything?
 
 | Model prob | Calls | Hit rate | Stated | Diff | Net/$100 |
 |---|---|---|---|---|---|
-| 50%-55% | 1186 | 52.1% | 52.5% | -0.4% | -7307 |
-| 55%-60% | 938 | 54.3% | 57.4% | -3.1% | -4134 |
-| 60%-65% | 633 | 55.3% | 62.2% | -6.9% | -3142 |
-| 65%-70% | 337 | 52.8% | 67.2% | -14.4% | -3365 |
-| 70%-80% | 243 | 55.1% | 73.8% | -18.7% | -1483 |
-| 80%-101% | 58 | 60.3% | 85.9% | -25.6% | +4 |
+| 50%-55% | 1300 | 52.1% | 52.5% | -0.5% | -8239 |
+| 55%-60% | 1051 | 54.4% | 57.4% | -3.0% | -4338 |
+| 60%-65% | 707 | 55.7% | 62.3% | -6.5% | -2811 |
+| 65%-70% | 372 | 51.9% | 67.2% | -15.3% | -4289 |
+| 70%-80% | 271 | 55.0% | 73.8% | -18.9% | -1868 |
+| 80%-101% | 65 | 55.4% | 85.9% | -30.5% | -545 |
 
 A bucket needs roughly 50 calls before its hit rate says anything; below that the difference is noise.
 
@@ -846,11 +846,11 @@ A bucket needs roughly 50 calls before its hit rate says anything; below that th
 
 | Tier | Calls | Hit rate | Model said | Book said | Net/$100 |
 |---|---|---|---|---|---|
-| STRONG | 942 | 53.1% | 59.4% | 49.8% | -4754 |
-| MODERATE | 166 | 49.4% | 59.7% | 49.5% | -1884 |
-| LEAN | 629 | 52.1% | 53.7% | 49.2% | -3363 |
-| WEAK | 1030 | 52.7% | 64.6% | 49.6% | -6050 |
-| UNTIERED | 1747 | 43.5% | 41.0% | 43.5% | -23240 |
+| STRONG | 1062 | 53.5% | 59.5% | 49.8% | -4808 |
+| MODERATE | 176 | 47.7% | 59.7% | 49.5% | -2525 |
+| LEAN | 693 | 52.2% | 53.7% | 49.2% | -3665 |
+| WEAK | 1141 | 52.1% | 64.7% | 49.6% | -8173 |
+| UNTIERED | 1924 | 43.8% | 41.0% | 43.5% | -24580 |
 
 WEAK exists on the assumption the book is right when it disagrees sharply. If WEAK hits nearer the model column than the book column, that assumption is costing money and the tier rule should change.
 
@@ -861,12 +861,12 @@ WEAK exists on the assumption the book is right when it disagrees sharply. If WE
 | Market | Calls | Hit rate | Model said | Net/$100 |
 |---|---|---|---|---|
 | player_anytime_td [anytime_td_v0] | 8 | 37.5% | 38.1% | -291 |
-| player_anytime_td [anytime_td_v1] | 932 | 35.0% | 30.9% | -16768 |
-| player_pass_yds | 247 | 47.4% | 57.2% | -3874 |
-| player_reception_yds | 1275 | 53.6% | 57.5% | -5900 |
-| player_receptions | 1312 | 55.0% | 58.3% | -2992 |
-| player_rush_reception_yds | 319 | 50.5% | 59.8% | -3212 |
-| player_rush_yds | 429 | 47.6% | 60.6% | -6545 |
+| player_anytime_td [anytime_td_v1] | 1022 | 35.5% | 30.9% | -17253 |
+| player_pass_yds | 275 | 49.1% | 57.3% | -3467 |
+| player_reception_yds | 1417 | 53.4% | 57.4% | -6945 |
+| player_receptions | 1455 | 54.4% | 58.3% | -5374 |
+| player_rush_reception_yds | 354 | 50.0% | 60.0% | -3868 |
+| player_rush_yds | 473 | 48.0% | 60.8% | -6846 |
 
 Receptions and receiving yards are the only backtested markets; rushing and anytime TD have no backtest at all, so their rows here are the first evidence either way.
 
@@ -874,8 +874,8 @@ Receptions and receiving yards are the only backtested markets; rushing and anyt
 
 | Teammate Questionable at pricing | Calls | Hit rate | Model said | Net/$100 |
 |---|---|---|---|---|
-| yes | 1634 | 49.4% | 52.1% | -12050 |
-| no | 2880 | 48.8% | 53.0% | -27242 |
+| yes | 1815 | 49.6% | 52.2% | -13053 |
+| no | 3181 | 48.7% | 53.1% | -30699 |
 
 Those rows assume the teammate played. When he sat, they graded against a line priced on the wrong roster; if 'yes' runs apart from 'no', that is the cost.
 
@@ -892,10 +892,11 @@ Those rows assume the teammate played. When he sat, they graded against a line p
 | 11 | 485 | 46.0% | -8010 |
 | 12 | 559 | 50.8% | -3471 |
 | 13 | 431 | 47.8% | -4601 |
+| 14 | 482 | 49.2% | -4460 |
 
 ### Closing line value
 
-2392 calls have both snapshots. The line moved toward the call 8.5% of the time (mean move +0.06).
+2783 calls have both snapshots. The line moved toward the call 8.8% of the time (mean move +0.06).
 
 Beating the close consistently is the signal that survives small samples. Winning without it is variance.
 
@@ -905,28 +906,28 @@ Receiving calls whose target share the rule raised, lowered, or left alone. If t
 
 | Market | Rule | Calls | Hit rate | Model said | Book said | Mean miss |
 |---|---|---|---|---|---|---|
-| catches | raised | 611 | 54.7% | 57.6% | 49.9% | -0.28 |
-| catches | lowered | 411 | 56.0% | 58.6% | 49.7% | +0.09 |
-| catches | not moved | 290 | 54.5% | 59.3% | 49.7% | -0.03 |
-| receiving yards | raised | 595 | 52.8% | 56.6% | 50.0% | -2.96 |
-| receiving yards | lowered | 395 | 54.7% | 58.0% | 50.0% | +3.42 |
-| receiving yards | not moved | 285 | 53.7% | 58.6% | 50.0% | +1.79 |
+| catches | raised | 680 | 54.0% | 57.7% | 50.0% | -0.21 |
+| catches | lowered | 450 | 55.6% | 58.7% | 49.8% | +0.14 |
+| catches | not moved | 325 | 53.5% | 59.1% | 49.7% | -0.03 |
+| receiving yards | raised | 664 | 53.0% | 56.6% | 50.0% | -2.56 |
+| receiving yards | lowered | 432 | 53.5% | 58.0% | 50.0% | +4.26 |
+| receiving yards | not moved | 321 | 54.2% | 58.5% | 50.0% | +1.70 |
 
 A group needs about 50 calls before its numbers say anything.
 
 ## Round 39 reversal check: rushing yards with market carries vs without
 
-429 settled lines, 126 games. Board minus shadow, positive = the shadow is better:
-- Log loss: board 0.7516, shadow 0.7611; difference -0.0095 (95% CI -0.0163 to -0.0024)
-- Brier score: board 0.2742, shadow 0.2786; difference -0.0044 (95% CI -0.0076 to -0.0011)
+473 settled lines, 140 games. Board minus shadow, positive = the shadow is better:
+- Log loss: board 0.7535, shadow 0.7621; difference -0.0086 (95% CI -0.0154 to -0.0018)
+- Brier score: board 0.2749, shadow 0.2789; difference -0.0040 (95% CI -0.0073 to -0.0008)
 
 The board's number stays the price until a pre-set review says otherwise.
 
 ## Round 34 reversal check: receiving at target spread 60 vs 40
 
-2587 settled lines, 126 games. Board minus shadow, positive = the shadow is better:
-- Log loss: board 0.6928, shadow 0.6924; difference +0.0004 (95% CI -0.0006 to +0.0015)
-- Brier score: board 0.2490, shadow 0.2488; difference +0.0001 (95% CI -0.0004 to +0.0007)
+2872 settled lines, 140 games. Board minus shadow, positive = the shadow is better:
+- Log loss: board 0.6946, shadow 0.6945; difference +0.0001 (95% CI -0.0009 to +0.0011)
+- Brier score: board 0.2497, shadow 0.2497; difference -0.0000 (95% CI -0.0005 to +0.0004)
 
 The board's number stays the price until a pre-set review says otherwise.
 
@@ -936,25 +937,25 @@ No marked line has been graded yet.
 
 ### Market blend (shadow: nothing priced from it)
 
-932 settled anytime_td_v1 calls; books sleeper (an intercept per book; the intercept row below is sleeper's).
+1022 settled anytime_td_v1 calls; books sleeper (an intercept per book; the intercept row below is sleeper's).
 
 | term | weight | 95% CI (game-clustered) |
 |---|---|---|
-| intercept | +0.142 | (-0.116, +0.389) |
-| logit(model) | +0.396 | (-0.103, +0.913) |
-| logit(market) | +0.813 | (+0.219, +1.444) |
+| intercept | +0.153 | (-0.080, +0.415) |
+| logit(model) | +0.283 | (-0.188, +0.733) |
+| logit(market) | +0.960 | (+0.421, +1.573) |
 
-Leave-one-week-out log loss on the same calls: model 0.6180, market 0.6130, blend 0.6151 (932 calls).
+Leave-one-week-out log loss on the same calls: model 0.6232, market 0.6144, blend 0.6167 (1022 calls).
 
-3582 settled yardage calls (receptions, receiving, rushing and QB passing yards); books sleeper (an intercept per book and per market; the intercept row below is sleeper's).
+3974 settled yardage calls (receptions, receiving, rushing and QB passing yards); books sleeper (an intercept per book and per market; the intercept row below is sleeper's).
 
 | term | weight | 95% CI (game-clustered) |
 |---|---|---|
-| intercept | -0.113 | (-0.386, +0.153) |
-| logit(model) | +0.028 | (-0.239, +0.334) |
-| logit(market) | +1.369 | (+0.863, +1.834) |
+| intercept | -0.030 | (-0.267, +0.211) |
+| logit(model) | -0.019 | (-0.270, +0.250) |
+| logit(market) | +1.484 | (+1.041, +1.941) |
 
-Leave-one-week-out log loss on the same calls: model 0.7068, market 0.6885, blend 0.6877 (3582 calls).
+Leave-one-week-out log loss on the same calls: model 0.7084, market 0.6880, blend 0.6875 (3974 calls).
 
 ## Bet journal
 
