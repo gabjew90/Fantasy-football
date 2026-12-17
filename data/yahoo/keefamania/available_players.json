@@ -275,24 +275,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.40881",
-   "name": "Drake Maye",
-   "team": "NE",
-   "position": "QB",
-   "eligible_positions": [
-    "QB",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Lower Leg",
-   "bye_week": 11,
-   "percent_owned": 51,
-   "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.42697",
    "name": "Caleb Douglas",
    "team": "Mia",
@@ -305,6 +287,24 @@
    "status_full": "Questionable",
    "injury_note": "Quadriceps",
    "bye_week": 6,
+   "percent_owned": 50,
+   "percent_owned_change": -2,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.40881",
+   "name": "Drake Maye",
+   "team": "NE",
+   "position": "QB",
+   "eligible_positions": [
+    "QB",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Lower Leg",
+   "bye_week": 11,
    "percent_owned": 50,
    "percent_owned_change": -2,
    "availability": "free agent",
@@ -524,6 +524,23 @@
    "waiver_date": "2026-12-19"
   },
   {
+   "player_key": "470.p.40040",
+   "name": "Anthony Richardson Sr.",
+   "team": "Ind",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "percent_owned": 38,
+   "percent_owned_change": 22,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.42712",
    "name": "Kaelon Black",
    "team": "SF",
@@ -540,23 +557,6 @@
    "percent_owned_change": 1,
    "availability": "waivers",
    "waiver_date": "2026-12-19"
-  },
-  {
-   "player_key": "470.p.40040",
-   "name": "Anthony Richardson Sr.",
-   "team": "Ind",
-   "position": "QB",
-   "eligible_positions": [
-    "QB"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "percent_owned": 37,
-   "percent_owned_change": 21,
-   "availability": "free agent",
-   "waiver_date": ""
   },
   {
    "player_key": "470.p.33113",
