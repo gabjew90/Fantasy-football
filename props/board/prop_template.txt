@@ -1,0 +1,458 @@
+<title>Prop Leg Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one leg at a time. Leg tabs, then the workload ladder and the workload x rate chart side by side, then the calculator's card as printed. Same tokens as the RB and WR boards. */
+:root {
+  --bg: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #9a9893; --s5: #8a5cc7;
+  --q-hot: rgba(42,120,214,0.06); --warn-ink: #8a5a00; --tab: #eeede8;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc;
+  --q-hot: rgba(57,135,229,0.10); --warn-ink: #e0a73a; --tab: #232322; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #6f6e69; --s5: #9d74dc;
+  --q-hot: rgba(57,135,229,0.10); --warn-ink: #e0a73a; --tab: #232322; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.02; text-transform: uppercase; }
+h2 { font-size: 22px; text-transform: uppercase; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.lede { max-width: 75ch; color: var(--ink-2); margin: 6px 0 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button { font: inherit; font-size: 14px; text-align: left; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--axis);
+  background: var(--surface); color: var(--ink); cursor: pointer; line-height: 1.25; }
+.tabs button small { display: block; color: var(--ink-2); font-size: 12px; }
+.tabs button[aria-selected="true"] { border-color: var(--s1); box-shadow: 0 0 0 1px var(--s1); background: var(--q-hot); }
+.tabs button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.head { display: grid; gap: 4px; }
+.bet { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; text-transform: uppercase; line-height: 1.05; }
+.rel { font-size: 13.5px; color: var(--warn-ink); font-weight: 600; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--ink-2); }
+.facts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px 16px 12px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.panel .q { font-size: 13px; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.legend i.ln { height: 0; border-top: 2px solid; border-radius: 0; width: 16px; vertical-align: 3px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink-2); font-family: var(--body); font-size: 11px; }
+.gridline { stroke: var(--grid); }
+.axis line, .axis path { stroke: var(--axis); }
+.qlabel { font-family: var(--display); font-size: 13px; font-weight: 700; text-transform: uppercase; fill: var(--muted); }
+.card { font-size: 14.5px; max-width: 78ch; }
+.card table { border-collapse: collapse; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.card th, .card td { border-bottom: 1px solid var(--grid); padding: 4px 14px 4px 0; text-align: left; }
+.card th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+.card p { margin: 6px 0; }
+.card em { color: var(--ink-2); }
+.tablewrap { overflow-x: auto; }
+.summary { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.35; max-width: 70ch; margin: 4px 0 0; text-wrap: pretty; }
+.summary b { font-variant-numeric: tabular-nums; }
+.sub2 { font-size: 14.5px; color: var(--ink-2); max-width: 75ch; margin: 0; }
+.sub2 b { color: var(--ink); }
+.toggle { font-size: 13.5px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.stack { display: grid; gap: 20px; min-width: 0; }
+.mxhead { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.mxtitle { font-size: 14.5px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink); white-space: nowrap; }
+.chip.out { border-color: var(--s2); color: var(--s2); font-weight: 600; }
+.chip.q { border-style: dashed; color: var(--ink-2); }
+.chip.grade b { font-variant-numeric: tabular-nums; }
+.flags { font-size: 13px; color: var(--ink-2); margin: 0; padding-left: 0; list-style: none; }
+details.how summary { cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 700; text-transform: uppercase; }
+details.how[open] summary { margin-bottom: 8px; }
+.note { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+.notready { color: var(--warn-ink); }
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--axis);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; max-width: 280px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.tip .k { color: var(--ink-2); }
+.tip.sheet { left: 0 !important; right: 0; bottom: 0; top: auto !important; max-width: none; border-radius: 12px 12px 0 0;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.jo { margin-top: 6px; }
+.jo-note { margin-top: 12px; }
+.jo-h { font-size: 13.5px; margin: 6px 0 2px; color: var(--ink-2); }
+.jo-h b { color: var(--ink); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="asof"></div>
+    <h1>Prop leg board</h1>
+    <p class="lede">Each leg from the parlay-leg calculator, in plain history: what the price asks for, and what he has done. No chance, no pick.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Legs"></nav>
+
+  <section class="head" id="head"></section>
+
+  <div class="grid2">
+    <section class="panel" aria-labelledby="o-h">
+      <h2 id="o-h">His games against the line</h2>
+      <div class="q" id="o-q"></div>
+      <div id="outcome"></div>
+      <ul class="flags" id="o-flags"></ul>
+      <label class="toggle"><input type="checkbox" id="lastseason"> Include last season</label>
+    </section>
+    <div class="stack">
+      <section class="panel" aria-labelledby="w-h">
+        <h2 id="w-h">Does he get the work?</h2>
+        <div class="q" id="w-q"></div>
+        <div id="strip"></div>
+        <div id="jobopen"></div>
+      </section>
+      <section class="panel" aria-labelledby="r-h">
+        <h2 id="r-h">Does he have the rate?</h2>
+        <div class="q" id="r-q"></div>
+        <div id="ratestrip"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="x-h">
+    <header class="mxhead"><h2 id="x-h">Matchup</h2><div class="chips" id="chips"></div></header>
+    <div class="mxtitle" id="mxtitle"></div>
+    <div id="mx"></div>
+  </section>
+
+  <details class="panel how">
+    <summary>The calculator's card (full text)</summary>
+    <div class="card tablewrap" id="card"></div>
+  </details>
+
+  <details class="panel how" id="how">
+    <summary>How the price becomes a workload</summary>
+    <div class="q" id="h-q"></div>
+    <div id="curve"></div>
+  </details>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const DATA = __DATA__;
+const LEGS = DATA.legs;
+const first = LEGS.find(l => l.ready) || {};
+document.getElementById("asof").textContent = `${first.season || ""} · Week ${first.week ?? ""} · lines captured ${DATA.generated}`;
+const f1 = d3.format(".1f");
+const num = v => (Math.abs(v - Math.round(v)) < 1e-9 ? d3.format(",.0f")(v) : f1(v));
+const tip = document.getElementById("tip");
+let lastPointer = "mouse";
+addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; }, true);
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.hidden = false;
+  if (innerWidth < 640 || lastPointer === "touch") { tip.classList.add("sheet"); return; }
+  tip.classList.remove("sheet");
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { if (lastPointer !== "touch") tip.hidden = true; }
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".gm, .tip")) tip.hidden = true; });
+
+const SIDE = {over: "Over", under: "Under"};
+const ABBR = {carries: "car", targets: "tgt", completions: "comp"};
+const fmtPrice = p => p == null ? "" : (p > 0 ? "+" + p : "" + p);
+let cur = Math.max(0, LEGS.findIndex(l => l.ready));
+const lastBox = document.getElementById("lastseason");
+lastBox.addEventListener("change", () => draw());
+
+const tabs = document.getElementById("tabs");
+LEGS.forEach((L, i) => {
+  const b = document.createElement("button");
+  b.role = "tab"; b.id = "tab" + i;
+  b.innerHTML = L.ready ? `${L.player} <small>${SIDE[L.side]} ${L.line} ${L.bet}</small>` : `${L.name} <small>not available</small>`;
+  b.addEventListener("click", () => { cur = i; draw(); });
+  tabs.appendChild(b);
+});
+
+// how he got there, one short line per game
+function how(L, g) {
+  const a = ABBR[L.unit[1]] || L.unit[1];
+  if (L.market === "receptions") return `${num(g.stat)} of ${g.work} ${a}`;
+  return g.work ? `${g.work} ${a} × ${f1(g.rate)}` : `0 ${a}`;
+}
+const label = (L, g) => (g.season === L.season ? "Wk " : `'${String(g.season).slice(2)} Wk `) + g.week;
+const beat = (L, g) => g.push ? "Landed on the line" : g.cleared ? `Beat the ${SIDE[L.side]} ${L.line}` : `Missed the ${SIDE[L.side]} ${L.line}`;
+function tipHtml(L, g) {
+  return `<b>${label(L, g)}</b> <span class="k">${g.game.replaceAll("_", " ")}</span><br>${num(g.stat)} ${L.bet}: ${beat(L, g)}` +
+    `<br>${g.work} ${L.unit[1]}` + (g.rate == null ? "" : `, ${f1(g.rate)} ${L.rate_unit}`) +
+    (g.snap_pct != null ? `<br><span class="k">${Math.round(g.snap_pct * 100)}% of snaps</span>` : "") + (g.marked ? `<br><span class="k">* ${g.why}</span>` : "");
+}
+
+function drawHead(L) {
+  const h = document.getElementById("head");
+  if (!L.ready) { h.innerHTML = `<div class="bet">${L.name}</div><div class="notready">${L.source}</div>`; return; }
+  const over = L.side === "over", u = L.unit[1], season = L.games.filter(g => g.season === L.season);
+  const n = L.season_count_n, hit = n == null ? 0 : season.filter(g => over ? g.work >= n : g.work <= n).length;
+  let s;
+  if (L.bar_side === "ok") {
+    s = over ? `Needs about <b>${L.bar_shown} ${u}</b>.` : `Works at about <b>${L.bar_shown} ${u} or fewer</b>.`;
+    if (L.usual != null) s += ` He's averaging <b>${f1(L.usual)}</b> over his last ${L.usual_games}.`;
+    s += ` He had <b>${n}${over ? "+" : " or fewer"}</b> in <b>${hit} of ${season.length}</b> games this season.`;
+  } else {
+    s = L.bar_side === "always" ? `Any workload up to ${num(L.curve.at(-1).w)} ${u} meets this price.` : `No workload in range meets this price.`;
+  }
+  const rn = L.rate_needed && L.rate_needed.value != null ? L.rate_needed.value : null;
+  const rate = rn == null || L.usual == null ? "" :
+    `<p class="sub2">At ${f1(L.usual)} ${u}, the price needs <b>${f1(rn)} ${L.rate_unit}</b>${over ? "" : " or less"}. ` +
+    `His longer-run rate is ${f1(L.rate_assumed)}` + (L.rate_season != null ? `, this season ${f1(L.rate_season)}` : "") +
+    (L.opp_row?.value != null ? `; ${L.opp} has allowed ${f1(L.opp_row.value)}${L.opp_row.who || ""}` : "") + `.</p>`;
+  const gl = L.game_lines || {};
+  const rateLine = "";
+  h.innerHTML = `<div class="eyebrow">${L.team} vs ${L.opp} · Week ${L.week}${gl.favorite ? ` · ${gl.favorite} favored by ${gl.points}` : ""}${gl.total ? ` · total ${gl.total}` : ""}</div>
+    <div class="bet">${L.player} · ${SIDE[L.side]} ${L.line} ${L.bet} (${fmtPrice(L.side_price)})</div>
+    <div class="rel">${L.reliability}</div>
+    <p class="summary">${s}</p>`;
+}
+
+function games(L) { return L.games.filter(g => lastBox.checked || g.season === L.season); }
+
+function drawOutcome(L) {
+  const el = document.getElementById("outcome"); el.innerHTML = "";
+  const G = games(L), over = L.side === "over";
+  const won = G.filter(g => g.cleared).length;
+  document.getElementById("o-q").textContent = `${over ? "Over" : "Under"} ${L.line}: ${won} of ${G.length} games.`;
+  const W = Math.max(300, el.clientWidth), narrow = W < 520, H = 282, m = {t: 20, r: 54, b: 58, l: 40};
+  const x = d3.scaleBand().domain(G.map((g, i) => i)).range([m.l, W - m.r]).padding(G.length > 8 ? 0.2 : 0.32);
+  const y = d3.scaleLinear().domain([0, d3.max([...G.map(g => g.stat), L.line]) * 1.12]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", `${L.player} ${L.bet} by game against the line ${L.line}: ` + G.map(g => `${label(L, g)} ${num(g.stat)}`).join(", "));
+  svg.append("g").selectAll("line").data(y.ticks(5)).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+  const g = svg.append("g").selectAll("g").data(G).join("g").attr("class", "gm").style("cursor", "pointer")
+    .on("mousemove click", (ev, d) => showTip(ev, tipHtml(L, d))).on("mouseleave", hideTip);
+  g.append("rect").attr("x", (d, i) => x(i)).attr("width", x.bandwidth()).attr("y", d => y(d.stat)).attr("height", d => Math.max(1, y(0) - y(d.stat))).attr("rx", 2)
+    .attr("fill", d => d.cleared ? "var(--s1)" : "var(--surface)").attr("stroke", d => d.cleared ? "var(--s1)" : "var(--s4)").attr("stroke-width", 1.5);
+  const clash = d => Math.abs(y(d.stat) - 9 - y(L.line)) < 9;   // value label would sit on the line: put it inside the bar
+  g.append("text").attr("x", (d, i) => x(i) + x.bandwidth() / 2).attr("y", d => clash(d) ? y(d.stat) + 15 : y(d.stat) - 5).attr("text-anchor", "middle")
+    .style("fill", d => clash(d) && d.cleared ? "#fff" : "var(--ink)").style("font-size", "12px").style("font-weight", 600).text(d => num(d.stat) + (d.marked ? "*" : ""));
+  const small = x.bandwidth() < 46;
+  g.append("text").attr("x", (d, i) => x(i) + x.bandwidth() / 2).attr("y", H - m.b + 15).attr("text-anchor", "middle").style("fill", "var(--ink)").text(d => small ? "W" + d.week : label(L, d));
+  if (!small || G.length <= 6) {      // narrow bars: workload on one line, rate on the next
+    const two = x.bandwidth() + x.step() * x.padding() < 78;
+    g.each(function (d, i) {
+      const t = how(L, d), parts = two ? (t.includes(" × ") ? [t.split(" × ")[0], "× " + t.split(" × ")[1]] : [t.split(" of ")[0], "of " + t.split(" of ")[1]]) : [t];
+      parts.forEach((p, j) => d3.select(this).append("text").attr("x", x(i) + x.bandwidth() / 2).attr("y", H - m.b + 29 + j * 12).attr("text-anchor", "middle")
+        .style("font-size", narrow ? "10px" : "11px").text(p));
+    });
+  }
+  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(L.line)).attr("y2", y(L.line)).attr("stroke", "var(--s2)").attr("stroke-width", 2);
+  svg.append("text").attr("x", W - m.r + 4).attr("y", y(L.line) + 4).style("fill", "var(--s2)").style("font-weight", 700).text(L.line);
+  const fl = G.filter(d => d.marked);
+  document.getElementById("o-flags").innerHTML = fl.map(d => `<li>* ${label(L, d)}: ${d.why}</li>`).join("");
+}
+
+function drawStrip(L) {
+  const el = document.getElementById("strip"); el.innerHTML = "";
+  const G = games(L), u = L.unit[1], over = L.side === "over";
+  const W = Math.max(300, el.clientWidth), H = 150, m = {t: 34, r: 20, b: 34, l: 16};
+  document.getElementById("w-q").textContent = `${u[0].toUpperCase() + u.slice(1)} per game. Dots are his games, numbered by week.`;
+  const xmax = stripMax(L);
+  const x = d3.scaleLinear().domain([0, xmax]).nice().range([m.l, W - m.r]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", `${L.player} ${u} by game: ` + G.map(g => `${label(L, g)} ${g.work}`).join(", "));
+  const base = H - m.b;
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${base})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").text(u + " in the game");
+  if (L.bar_side === "ok") {
+    const bx = x(L.bar_shown);
+    svg.append("rect").attr("x", over ? bx : m.l).attr("width", over ? W - m.r - bx : bx - m.l).attr("y", m.t - 8).attr("height", base - m.t + 8).attr("fill", "var(--q-hot)");
+    svg.append("line").attr("x1", bx).attr("x2", bx).attr("y1", m.t - 12).attr("y2", base).attr("stroke", "var(--s2)").attr("stroke-width", 2);
+    const lab = `Needs ~${L.bar_shown}${over ? "" : " or fewer"}`;
+    svg.append("text").attr("x", bx).attr("y", m.t - 16).attr("text-anchor", bx > W - m.r - 3.2 * lab.length ? "end" : "middle").style("fill", "var(--s2)").style("font-weight", 700).text(lab);
+  }
+  // stack games with the same workload
+  const placed = [];                   // dodge: a dot moves up a row while it would touch one already placed
+  const pts = [...G].sort((a, b) => a.work - b.work).map(g => { let lvl = 0;
+    while (placed.some(p => p.lvl === lvl && Math.abs(x(p.g.work) - x(g.work)) < 17)) lvl++;
+    const p = {g, lvl}; placed.push(p); return p; });
+  const d = svg.append("g").selectAll("g").data(pts).join("g").attr("class", "gm").style("cursor", "pointer")
+    .attr("transform", p => `translate(${x(p.g.work)},${base - 14 - p.lvl * 20})`)
+    .on("mousemove click", (ev, p) => showTip(ev, tipHtml(L, p.g))).on("mouseleave", hideTip);
+  d.append("circle").attr("r", 8).attr("fill", p => p.g.season === L.season ? "var(--s1)" : "color-mix(in srgb, var(--s1) 40%, var(--surface))").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  d.append("text").attr("y", 3.5).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "#fff").style("font-weight", 700).text(p => p.g.week);
+  if (L.usual != null) {
+    const ux = x(L.usual);
+    svg.append("path").attr("d", `M${ux},${base + 2} l-5,9 h10 z`).attr("fill", "var(--ink)");
+    svg.append("text").attr("x", ux).attr("y", m.t - 16 + (L.bar_side === "ok" && Math.abs(ux - x(L.bar_shown)) < 90 ? 14 : 0)).attr("text-anchor", "middle")
+      .style("fill", "var(--ink)").text(`Last ${L.usual_games} avg ${f1(L.usual)} ▾`).attr("y", base - 14 - (d3.max(pts, p => p.lvl) + 1) * 20 - 4);
+  }
+}
+
+// the rate side: his rate in each game (dots), what the price needs at his recent workload (orange),
+// his longer-run rate and what the opponent allows (markers under the axis)
+function drawRate(L) {
+  const el = document.getElementById("ratestrip"); el.innerHTML = "";
+  const G = games(L).filter(g => g.work > 0 && g.rate != null), over = L.side === "over";
+  const need = L.rate_needed && L.rate_needed.value != null ? L.rate_needed.value : null;
+  const marks = [["His longer-run", L.rate_assumed, "var(--ink)"]];
+  if (L.opp_row?.value != null) marks.push([`${L.opp} allows`, L.opp_row.value, "var(--s5)"]);
+  const vals = [...G.map(g => g.rate), ...marks.map(m => m[1]), need].filter(v => v != null);
+  const RU = L.rate_unit, ru = RU[0].toUpperCase() + RU.slice(1);
+  const short = {"yards a carry": "yds/carry", "yards a target": "yds/target", "catches per 10 targets": "catches per 10", "% catch rate": "catch %", "yards a completion": "yds/completion"}[RU] || RU;
+  document.getElementById("r-q").textContent = `${ru} in each game, i.e. his ${L.bet} divided by his ${L.unit[1]}. Dots are his games, numbered by week.`;
+  const W = Math.max(300, el.clientWidth), H = 164, m = {t: 34, r: 20, b: 60, l: 16};
+  const x = d3.scaleLinear().domain([0, d3.max(vals) * 1.1]).nice().range([m.l, W - m.r]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", `${L.player} ${L.rate_unit} by game`);
+  const base = H - m.b;
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${base})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+  if (need != null) {
+    const nx = x(need);
+    svg.append("rect").attr("x", over ? nx : m.l).attr("width", over ? W - m.r - nx : nx - m.l).attr("y", m.t - 8).attr("height", base - m.t + 8).attr("fill", "var(--q-hot)");
+    svg.append("line").attr("x1", nx).attr("x2", nx).attr("y1", m.t - 12).attr("y2", base).attr("stroke", "var(--s2)").attr("stroke-width", 2);
+    const lab = `Needs ${f1(need)} ${short}${over ? "" : " or less"}` + (W < 520 ? "" : ` (at ${f1(L.usual)} ${L.unit[1]})`);
+    const anc = nx > W - m.r - 3.2 * lab.length ? "end" : nx < m.l + 3.2 * lab.length ? "start" : "middle";
+    svg.append("text").attr("x", nx).attr("y", m.t - 16).attr("text-anchor", anc).style("fill", "var(--s2)").style("font-weight", 700).text(lab);
+  } else {
+    svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", m.t - 16).attr("text-anchor", "middle").style("fill", "var(--s2)").style("font-weight", 700)
+      .text(L.usual == null ? "" : `No rate clears it at ${f1(L.usual)} ${L.unit[1]}`);
+  }
+  const placed = [];
+  const pts = [...G].sort((a, b) => a.rate - b.rate).map(g => { let lvl = 0;
+    while (placed.some(p => p.lvl === lvl && Math.abs(x(p.g.rate) - x(g.rate)) < 17)) lvl++;
+    const p = {g, lvl}; placed.push(p); return p; });
+  const d = svg.append("g").selectAll("g").data(pts).join("g").attr("class", "gm").style("cursor", "pointer")
+    .attr("transform", p => `translate(${x(p.g.rate)},${base - 14 - p.lvl * 20})`)
+    .on("mousemove click", (ev, p) => showTip(ev, tipHtml(L, p.g))).on("mouseleave", hideTip);
+  d.append("circle").attr("r", 8).attr("fill", p => p.g.season === L.season ? "var(--s1)" : "color-mix(in srgb, var(--s1) 40%, var(--surface))").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+  d.append("text").attr("y", 3.5).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "#fff").style("font-weight", 700).text(p => p.g.week);
+  // markers below the axis; labels step down when two sit close together
+  let lastX = -999, row = 0;
+  marks.sort((a, b) => a[1] - b[1]).forEach(([lab, v, col]) => {
+    const mx = x(v); row = mx - lastX < 110 ? row + 1 : 0; lastX = mx;
+    svg.append("path").attr("d", `M${mx},${base + 2} l-5,9 h10 z`).attr("fill", col);
+    svg.append("text").attr("x", mx).attr("y", base + 24 + row * 13).attr("text-anchor", "middle").style("fill", col).text(`${lab} ${f1(v)}`);
+  });
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").text(`${RU} in the game`);
+}
+
+// what the opponent allows to his position, game by game
+function drawMatchup(L) {
+  const M = L.matchup, el = document.getElementById("mx"); el.innerHTML = "";
+  const chips = document.getElementById("chips");
+  const kind = L.market === "rush_yds" ? "run" : "pass";
+  const g = L.grades || {};
+  const ord = n => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
+  chips.innerHTML = (g.off ? `<span class="chip grade">${L.team} ${kind} offense <b>${g.off}</b></span>` : "") +
+    (g.def ? `<span class="chip grade">${L.opp} ${kind} defense <b>${g.def}</b></span>` : "") +
+    (M ? M.injuries.filter(i => L.market === "rush_yds" ? !["CB", "S", "SS", "FS", "DB"].includes(i.pos) : !["DE", "DT", "NT", "DL"].includes(i.pos)).map(i => `<span class="chip ${i.status === "Out" ? "out" : "q"}">${i.name} ${i.pos} · ${i.status}</span>`).join("") : "");
+  document.getElementById("mxtitle").textContent = "";
+  if (!M || !M.games.length) { el.innerHTML = `<p class="q">No games to show for ${L.opp} yet.</p>`; return; }
+  const W = Math.max(300, el.clientWidth), narrow = W < 520, H = 210, m = {t: 20, r: narrow ? 58 : 70, b: 46, l: 44};
+  const G = M.games, x = d3.scaleBand().domain(G.map(d => d.week)).range([m.l, W - m.r]).padding(0.35);
+  const y = d3.scaleLinear().domain([0, d3.max([...G.map(d => d.stat), M.league_avg]) * 1.15]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", `${M.stat_name} ${L.opp} allowed to ${M.pos}s by game: ` + G.map(d => `week ${d.week} vs ${d.vs} ${num(d.stat)}`).join(", "));
+  const fmtS = v => M.stat_name === "catches" ? num(v) : d3.format(",.0f")(v);
+  document.getElementById("mxtitle").textContent = (`${M.stat_name[0].toUpperCase() + M.stat_name.slice(1)} ${L.opp} allowed to ${M.pos}s: ${fmtS(M.avg)} a game, ${M.rank === 1 ? "the most" : M.rank === M.of ? "the fewest" : ord(M.rank) + " most"} of ${M.of} (${G.length} games)`);
+  svg.append("g").selectAll("line").data(y.ticks(4)).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", W - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSizeOuter(0));
+  const b = svg.append("g").selectAll("g").data(G).join("g").attr("class", "gm")
+    .on("mousemove click", (ev, d) => showTip(ev, `<b>Week ${d.week}: ${L.opp} vs ${d.vs}</b><br>${M.pos}s: ${fmtS(d.stat)} ${M.stat_name} on ${d.work} ${M.work_name}`)).on("mouseleave", hideTip);
+  b.append("rect").attr("x", d => x(d.week)).attr("width", x.bandwidth()).attr("y", d => y(d.stat)).attr("height", d => y(0) - y(d.stat)).attr("rx", 2).attr("fill", "var(--s5)");
+  b.append("text").attr("x", d => x(d.week) + x.bandwidth() / 2).attr("y", d => y(d.stat) - 5).attr("text-anchor", "middle").style("fill", "var(--ink)").style("font-weight", 600).text(d => fmtS(d.stat));
+  b.append("text").attr("x", d => x(d.week) + x.bandwidth() / 2).attr("y", H - m.b + 15).attr("text-anchor", "middle").style("fill", "var(--ink)").text(d => narrow ? d.vs : `vs ${d.vs}`);
+  b.append("text").attr("x", d => x(d.week) + x.bandwidth() / 2).attr("y", H - m.b + 29).attr("text-anchor", "middle").text(d => `${d.work} ${narrow ? M.work_name.slice(0, 3) : M.work_name}`);
+  svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(M.league_avg)).attr("y2", y(M.league_avg)).attr("stroke", "var(--ink)").attr("stroke-dasharray", "4 3");
+  svg.append("text").attr("x", W - m.r + 4).attr("y", y(M.league_avg) + 4).style("fill", "var(--ink)").text(`NFL avg ${fmtS(M.league_avg)}`);
+}
+
+function drawCurve(L) {
+  const el = document.getElementById("curve"); el.innerHTML = "";
+  if (!document.getElementById("how").open) return;
+  const over = L.side === "over", G = games(L).filter(g => g.work > 0 && g.rate != null);
+  document.getElementById("h-q").textContent = `The calculator turns the price into a workload by simulating his games. The curve is the ${L.rate_unit} the price needs at each workload; ` +
+    `the bar (~${L.bar_shown}) is where the curve meets his longer-run rate (${f1(L.rate_assumed)}). Dots are his games.`;
+  const W = Math.max(300, el.clientWidth), H = 260, m = {t: 12, r: 16, b: 36, l: 40};
+  const C = L.curve.filter(c => c.rate != null);
+  const rates = [...G.map(g => g.rate), L.rate_assumed].filter(v => v != null);
+  const x = d3.scaleLinear().domain([0, d3.max([...G.map(g => g.work), L.bar_shown || 0]) * 1.15]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([Math.max(0, d3.min(rates) * 0.7), d3.max(rates) * 1.25]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Rate this price needs at each workload");
+  svg.append("defs").append("clipPath").attr("id", "cp").append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 3).attr("text-anchor", "middle").text(`${L.unit[1]} → · ${L.rate_unit} ↑`);
+  svg.append("path").attr("clip-path", "url(#cp)").attr("d", d3.line().x(c => x(c.w)).y(c => y(c.rate)).curve(d3.curveMonotoneX)(C)).attr("fill", "none").attr("stroke", "var(--s2)").attr("stroke-width", 2.5);
+  svg.append("g").selectAll("circle").data(G).join("circle").attr("class", "gm").attr("cx", g => x(g.work)).attr("cy", g => y(Math.min(y.domain()[1], g.rate))).attr("r", 5)
+    .attr("fill", g => g.season === L.season ? "var(--s1)" : "color-mix(in srgb, var(--s1) 40%, var(--surface))").style("cursor", "pointer")
+    .on("mousemove click", (ev, g) => showTip(ev, tipHtml(L, g))).on("mouseleave", hideTip);
+}
+// when a main teammate is out today: his games without him, on the same scale as the workload strip
+function stripMax(L) {
+  const jo = Array.isArray(L.job_open) ? L.job_open.flatMap(e => shownJob(L, e).map(g => g.work)) : [];
+  return d3.max([...games(L).map(g => g.work), ...jo, L.bar_shown || 0]) * 1.12;
+}
+const shownJob = (L, e) => e.games.filter(g => lastBox.checked || g.season === L.season);   // same toggle as the strip
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const surname = n => n.split(" ").filter(w => !/^(Jr\.?|Sr\.?|II|III|IV|V)$/.test(w)).pop();
+function drawJobOpen(L) {
+  const el = document.getElementById("jobopen"); el.innerHTML = "";
+  const J = L.job_open;
+  if (L.job_open_note) d3.select(el).append("div").attr("class", "q jo-note").text(L.job_open_note);
+  if (!J || (Array.isArray(J) && !J.length)) return;
+  if (J.error) { d3.select(el).append("p").attr("class", "jo-h").text(`Teammate history not available (${J.error}).`); return; }
+  const u = L.unit[1];
+  d3.select(el).append("div").attr("class", "q jo-note").text(`Teammates out today: his games without them${lastBox.checked ? ", this season and last" : " this season"}. History, not from the calculator.`);
+  J.forEach(e => {
+    const sur = esc(surname(e.name)), nm = esc(e.name), G = shownJob(L, e);
+    const who = e.status === "Questionable" ? `If ${nm} sits (Questionable)` : `Without ${nm} (${e.status})`;
+    const WG = (e.with_games || []).filter(g => lastBox.checked || g.season === L.season), wavg = WG.length ? d3.mean(WG, g => g.work) : null;
+    const withTxt = wavg == null ? "" : ` With ${sur}: ${f1(wavg)} ${u} a game over ${WG.length} game${WG.length === 1 ? "" : "s"}.`;
+    const div = d3.select(el).append("div").attr("class", "jo");
+    if (!G.length) { div.append("p").attr("class", "jo-h").html(`<b>${who}:</b> no games without him while they were teammates (${lastBox.checked ? "this season and last" : "this season"}).${withTxt}`); return; }
+    const list = G.map(g => `${g.work} ${ABBR[u] || u} in ${label(L, g)}` + (g.how === "left early" ? ` (${sur} left early, ${g.mate_pct}% of snaps)` : "")).join("; ");
+    div.append("p").attr("class", "jo-h").html(`<b>${who}:</b> ${list}.${withTxt}`);
+    const W = Math.max(300, el.clientWidth), m = {t: 8, r: 20, b: 18, l: 16};
+    const x = d3.scaleLinear().domain([0, stripMax(L)]).nice().range([m.l, W - m.r]);
+    const placed = [];
+    const pts = [...G].sort((a, b) => a.work - b.work).map(g => { let lvl = 0;
+      while (placed.some(q => q.lvl === lvl && Math.abs(x(q.g.work) - x(g.work)) < 17)) lvl++;
+      const q = {g, lvl}; placed.push(q); return q; });
+    const H = m.t + m.b + 20 * (d3.max(pts, q => q.lvl) + 1) + 4, base = H - m.b;
+    const svg = div.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `${L.player} ${u} in games without ${e.name}: ` + G.map(g => `${label(L, g)} ${g.work}`).join(", "));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${base})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+    if (L.bar_side === "ok") svg.append("line").attr("x1", x(L.bar_shown)).attr("x2", x(L.bar_shown)).attr("y1", m.t - 6).attr("y2", base)
+      .attr("stroke", "var(--s2)").attr("stroke-width", 2);
+    if (wavg != null) svg.append("path").attr("d", `M${x(wavg)},${base + 2} l-5,9 h10 z`).attr("fill", "var(--ink-2)");
+    const d = svg.append("g").selectAll("g").data(pts).join("g").attr("class", "gm").style("cursor", "pointer")
+      .attr("transform", q => `translate(${x(q.g.work)},${base - 12 - q.lvl * 20})`)
+      .on("mousemove click", (ev, q) => showTip(ev, `<b>${label(L, q.g)}</b>, without ${nm}<br>${q.g.work} ${u}, ${num(q.g.stat)} ${L.bet}` +
+        (q.g.how === "left early" ? `<br><span class="k">${sur} left early (${q.g.mate_pct}% of snaps)</span>` : `<br><span class="k">${sur} did not play</span>`)))
+      .on("mouseleave", hideTip);
+    d.append("circle").attr("r", 8).attr("fill", "var(--s3)").attr("stroke", "var(--surface)").attr("stroke-width", 1.5);
+    d.append("text").attr("y", 3.5).attr("text-anchor", "middle").style("font-size", "9px").style("fill", "#fff").style("font-weight", 700).text(q => q.g.week);
+  });
+}
+document.getElementById("how").addEventListener("toggle", () => drawCurve(LEGS[cur]));
+
+function draw() {
+  const L = LEGS[cur];
+  tabs.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", i === cur));
+  drawHead(L);
+  document.getElementById("card").innerHTML = L.card_html || `<p class="notready">${L.md || ""}</p>`;
+  if (!L.ready) { ["outcome", "strip", "jobopen", "ratestrip", "mx", "chips", "curve", "o-q", "o-flags"].forEach(id => document.getElementById(id).innerHTML = ""); return; }
+  drawOutcome(L); drawStrip(L); drawJobOpen(L); drawRate(L); drawMatchup(L); drawCurve(L);
+}
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+</script>

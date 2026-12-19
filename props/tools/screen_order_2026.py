@@ -1,5 +1,7 @@
-# Moved here from experiments/ on 2026-11-29 (DECISIONS #254), unchanged apart from its paths: the rerun #244 asks for
-# (week 8 or later, same script, same rule) has not been run yet, so the script outlives the experiments folder.
+# Moved here from experiments/ on 2026-11-29 (DECISIONS #254), unchanged apart from its paths. Amended for the rerun
+# by DECISIONS #259 (2026-12-19, the user's call, written before it ran): weeks 2-14, the live order C as the
+# incumbent, A's percent cushion computed here (the screen's cushion became C's in #247), a weeks 6-14 slice.
+# The docstring below is #244's original design; where it differs, #259 and the constants rule.
 """Which order should the screen use? A pre-registered measurement (DECISIONS #244, the user's terms,
 2026-10-11). Run once; the decision rule below was written before any of it ran.
 
@@ -52,13 +54,15 @@ from props.calc.markets import workload_col  # noqa: E402
 from props.calc.shared import journal  # noqa: E402
 
 SEASON = 2026
-WEEKS = (1, 2, 3, 4, 5)
+WEEKS = tuple(range(1, 15))       # #259: through week 14
 CUTOFF = pd.Timedelta(minutes=60)
 TOP = 3
 MARGIN = 0.05
 BOOT, SEED = 2000, 20261011
-PERIODS = (("weeks 1-2", {1, 2}), ("weeks 3-5", {3, 4, 5}), ("total", set(WEEKS)))
-ORDERS = ("A cushion %", "B fewest x, most check, cushion", "C cushion in his spread", "D consistency first")
+PERIODS = (("week 2", {1, 2}), ("weeks 3-5", {3, 4, 5}), ("weeks 6-14", set(range(6, 15))), ("total", set(WEEKS)))
+INCUMBENT = "C live: cushion in his swing"
+ORDERS = (INCUMBENT, "A cushion % of the bar", "B fewest x, most check, A's cushion", "D consistency first, A's cushion")
+NEW_WEEKS = set(range(6, 15))      # the legs that did not exist at #244's run
 
 
 def filtered_lines(tmp: Path) -> tuple[Path, Path, dict]:
@@ -119,30 +123,35 @@ def legs(b, eng: Path, calc: Path, log) -> tuple[list[dict], dict]:
             counts["built"] += 1
             c, pl = got["c"], got["pl"]
             bars = {sd: card.value(c, f"needed_{sd}") for sd in ("over", "under")}
-            spread = pl.window[workload_col(c["market"])].std(ddof=1) if len(pl.window) >= 2 else float("nan")
             for sd in ("over", "under"):
                 r = S.side_row(pl, c, sd, got["shown"], got["stub"], bars["under" if sd == "over" else "over"])
                 if not r["passes"]:
                     continue
                 P = card._parts(pl, c, sd)
-                units = -P["work_ask"] if sd == "over" else P["work_ask"]          # his cushion in workload units
+                # A's cushion as the pre-#247 screen computed it: the full last-4 gap over the shown bar, in percent
+                sb = card.shown_work(P["bar"]) if P["bar"] is not None else None
+                pct_cush = ((((-P["work_ask"]) if sd == "over" else P["work_ask"]) / sb * 100)
+                            if P["work_ask"] is not None and sb else None)
                 n_season = P["season"]
                 share = n_season[1] / n_season[2] if n_season and n_season[2] else -1.0
                 rows.append({"game_id": g["game_id"], "week": wk, "side": sd, "player": r["player"], "team": r["team"],
                              "market": r["market"], "line": r["line"], "mult": r["mult"], "cushion": r["cushion"],
-                             "x": r["x"], "ok": r["ok"], "share": share,
-                             "z": (math.inf if units > 0 else -math.inf) if not spread else units / spread,
+                             "pct": pct_cush, "x": r["x"], "ok": r["ok"], "share": share,
                              "be": odds.break_even(r["mult"])})
         log(f"week {wk} {g['away_team']}@{g['home_team']}: {len(posted)} lines, {len(rows)} sides at the bar so far")
     return rows, counts
 
 
+_pct = lambda r: -(r["pct"] if r["pct"] is not None else -1e9)         # noqa: E731 -- none sorts last, as pre-#247
+
 SORTS = {
-    "A cushion %": lambda r: (-r["cushion"], r["x"], -r["ok"]),
-    "B fewest x, most check, cushion": lambda r: (r["x"], -r["ok"], -r["cushion"]),
-    "C cushion in his spread": lambda r: (-r["z"] if not math.isnan(r["z"]) else math.inf, -r["cushion"]),
-    "D consistency first": lambda r: (-r["share"], -r["cushion"]),
+    # the live order: screen.rank's own key (DECISIONS #247), so the test measures what the screen lists first
+    INCUMBENT: lambda r: (r["cushion"] is None, -(r["cushion"] or 0.0), r["x"], -r["ok"]),
+    "A cushion % of the bar": lambda r: (_pct(r), r["x"], -r["ok"]),
+    "B fewest x, most check, A's cushion": lambda r: (r["x"], -r["ok"], _pct(r)),
+    "D consistency first, A's cushion": lambda r: (-r["share"], _pct(r)),
 }
+assert tuple(SORTS) == ORDERS
 
 
 def grade(rows: list[dict]) -> None:
@@ -188,7 +197,7 @@ def edge(rows, idx) -> tuple:
 
 
 def boot(rows, sel: dict, keep, rng) -> dict:
-    """Game-clustered bootstrap: {order: (lo, hi) of the edge, (lo, hi) of edge minus A's}."""
+    """Game-clustered bootstrap: {order: (lo, hi) of the edge, (lo, hi) of edge minus the incumbent's}."""
     games = sorted({rows[i]["game_id"] for i in range(len(rows)) if keep(rows[i])})
     pos = {g: [] for g in games}
     for name, idx in sel.items():
@@ -209,7 +218,7 @@ def boot(rows, sel: dict, keep, rng) -> dict:
         e = {name: (t[0] - t[1]) / t[2] if t[2] else float("nan") for name, t in tot.items()}
         for name in sel:
             draws[name].append(e[name])
-            diffs[name].append(e[name] - e["A cushion %"])
+            diffs[name].append(e[name] - e[INCUMBENT])
     q = lambda xs: (pd.Series(xs).quantile(0.025), pd.Series(xs).quantile(0.975))      # noqa: E731
     return {name: (q(draws[name]), q(diffs[name])) for name in sel}
 
@@ -220,13 +229,20 @@ def pct(x) -> str:
 
 def report(rows, sel, counts, kept) -> list[str]:
     rng = random.Random(SEED)
-    L = ["# Screen order measurement (DECISIONS #244)", ""]
+    L = ["# Screen order measurement: the rerun (DECISIONS #244, amended by #259)", ""]
     tot_keep = lambda r: True                             # noqa: E731
-    e_a, _, _, n_a = edge(rows, sel["A cushion %"])
-    (lo, hi), _ = boot(rows, sel, tot_keep, rng)["A cushion %"]
+    e_a, _, _, n_a = edge(rows, sel[INCUMBENT])
+    (lo, hi), _ = boot(rows, sel, tot_keep, rng)[INCUMBENT]
     verdict = "yes" if lo > 0 else ("no" if hi < 0 else "not shown")
-    L += [f"**Did the top 3 per side (cushion order) beat their average break-even? {verdict}: "
-          f"{pct(e_a)} points (range {pct(lo)} to {pct(hi)}), {n_a} graded legs, weeks 2-5.**", ""]
+    L += [f"**Did the top 3 per side (the live order, cushion in his swing) beat their average break-even? {verdict}: "
+          f"{pct(e_a)} points (range {pct(lo)} to {pct(hi)}), {n_a} graded legs, weeks 2-14.**", ""]
+    new_keep = lambda r: r["week"] in NEW_WEEKS           # noqa: E731
+    new_sel = {k: [i for i in v if new_keep(rows[i])] for k, v in sel.items()}
+    e_n, _, _, n_n = edge(rows, new_sel[INCUMBENT])
+    (nlo, nhi), _ = boot(rows, new_sel, new_keep, random.Random(SEED))[INCUMBENT]
+    nverdict = "yes" if nlo > 0 else ("no" if nhi < 0 else "not shown")
+    L += [f"Weeks 6-14 alone (legs that did not exist at #244's run): {nverdict}, {pct(e_n)} points "
+          f"(range {pct(nlo)} to {pct(nhi)}), {n_n} graded legs.", ""]
     L += [f"Quotes kept (saved at least 60 minutes before kickoff): engine {kept['engine'][1]} of {kept['engine'][0]} rows, "
           f"calc {kept['calc'][1]} of {kept['calc'][0]}. Lines: {counts}.", ""]
     dropped = sum(r["won"] is None for r in rows)
@@ -238,15 +254,15 @@ def report(rows, sel, counts, kept) -> list[str]:
             sub_sel = {k: [i for i in v if keep(rows[i])] for k, v in sel.items()}
             ci = boot(rows, sub_sel, keep, random.Random(SEED))
             L += [f"## {period} · {side.title()}s", "",
-                  "| Order | Graded legs | Hit rate | Avg break-even | Edge (pts) | Range | Minus A (pts) | Range |",
+                  "| Order | Graded legs | Hit rate | Avg break-even | Edge (pts) | Range | Minus C (pts) | Range |",
                   "|---|---|---|---|---|---|---|---|"]
             for name in sel:
                 e, hit, be, n = edge(rows, sub_sel[name])
                 (lo, hi), (dlo, dhi) = ci[name]
-                da = e - edge(rows, sub_sel["A cushion %"])[0]
+                da = e - edge(rows, sub_sel[INCUMBENT])[0]
                 L.append(f"| {name} | {n} | {pct(hit)[1:] if hit == hit else '--'}% | "
                          f"{be * 100:.1f}% | {pct(e)} | {pct(lo)} to {pct(hi)} | "
-                         + ("--" if name == "A cushion %" else f"{pct(da)} | {pct(dlo)} to {pct(dhi)}") + " |"
+                         + ("-- | --" if name == INCUMBENT else f"{pct(da)} | {pct(dlo)} to {pct(dhi)}") + " |"
                          if n else f"| {name} | 0 | -- | -- | -- | -- | -- | -- |")
             L.append("")
     # the decision, on the total with both sides pooled
@@ -256,20 +272,19 @@ def report(rows, sel, counts, kept) -> list[str]:
         d = edge(rows, sel[name])[0] - e_a
         if d >= MARGIN and ci[name][1][0] > 0:
             winners.append((d, name))
-    L += ["## Decision (pre-registered rule, total, Overs and Unders pooled)", ""]
+    L += ["## Decision (pre-registered rule #259, total, Overs and Unders pooled)", ""]
     if winners:
         d, name = max(winners)
-        L.append(f"{name} beats cushion by {pct(d)} points with its whole range above zero: the screen's sort "
-                 "order changes to it (sort order only).")
+        L.append(f"{name} beats the live order by {pct(d)} points with its whole range above zero: under #259 the "
+                 "screen's sort order changes to it (sort order only), with the user.")
     else:
-        L.append("No order beats cushion by 5 points with its range above zero: cushion stays, and the test reruns "
-                 "only when at least three more weeks of legs exist.")
+        L.append("No order beats the live order by 5 points with its range above zero: the live order stays.")
     return L
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "screen_order_2026.md")
+    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "screen_order_2026_rerun.md")
     a = ap.parse_args(argv)
     fixed = settings.load()["fixed"]
     b, warn = M._bundle(SEASON, fixed)
