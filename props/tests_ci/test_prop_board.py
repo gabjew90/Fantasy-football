@@ -1,5 +1,5 @@
 """props/board/ (the visual prop board, copied from the boards' source page on 2026-12-19): its own
-known-answer tests run here, the way the release directory runs them, so `pytest props/tests` covers it."""
+known-answer tests run here, the way the release directory runs them, so `pytest props/tests_ci` (pull requests only) covers it."""
 
 from __future__ import annotations
 

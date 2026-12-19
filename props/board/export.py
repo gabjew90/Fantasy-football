@@ -7,6 +7,7 @@ Run from the release directory:  python export.py --out legs.json --leg "Bijan R
 import argparse, json, math, re, sys, time
 sys.path.insert(0, ".")
 from props.calc import __main__ as M, settings, player, calc, card
+from props.calc.checks import DataError
 import jobopen
 
 STAT = {"rush_yds": "rush_yds", "receptions": "receptions", "rec_yds": "rec_yds", "pass_yds": "pass_yds"}
@@ -34,7 +35,7 @@ def export(b, name, market, side, s, n_curve=28):
     games = []
     for _, r in pl.window.iterrows():
         w, y = int(r[WORK[market]]), float(r[STAT[market]])
-        rate = (y / w * (10 if market == "receptions" else 1)) if w else None
+        rate = (y / w * k) if w else None              # the card's own scale: k = 100 for a catch rate (#250)
         why = []
         if r.get("backup_qb", False):
             why.append(f"{r['qb_started']} started at QB" if isinstance(r.get("qb_started"), str) else "backup QB started")
@@ -90,7 +91,7 @@ if __name__ == "__main__":
         t = time.time()
         try:
             legs.append(export(b, name, market, side, s))
-        except SystemExit as e:
+        except (player.NotFound, DataError, SystemExit) as e:     # one bad leg never stops the board
             legs.append({"name": name, "market": market, "side": side, "ready": False, "source": str(e), "md": str(e)})
         print(spec, "ready" if legs[-1].get("ready") else "NOT READY: " + str(legs[-1].get("source"))[:120], f"{time.time() - t:.0f}s")
     json.dump({"warn": warn, "legs": legs, "generated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())},

@@ -4,7 +4,11 @@ HERE = sys.argv[1] if len(sys.argv) > 1 else "."
 d = json.load(open(f"{HERE}/legs.json"))
 for L in d["legs"]:
     L["card_html"] = markdown.markdown(L.get("md") or "", extensions=["tables"])
-h = open(f"{HERE}/prop_template.html").read().replace("__DATA__", json.dumps(d).replace("</", "<\\/"))
+tpl = f"{HERE}/prop_template.html"
+import os
+if not os.path.exists(tpl):          # the source page ships the template as .txt
+    tpl = f"{HERE}/prop_template.txt"
+h = open(tpl).read().replace("__DATA__", json.dumps(d).replace("</", "<\\/"))
 open(f"{HERE}/prop_board.html", "w").write(h)
 if len(sys.argv) > 2:
     d3 = open(sys.argv[2]).read()

@@ -307,7 +307,7 @@ function drawRate(L) {
   if (L.opp_row?.value != null) marks.push([`${L.opp} allows`, L.opp_row.value, "var(--s5)"]);
   const vals = [...G.map(g => g.rate), ...marks.map(m => m[1]), need].filter(v => v != null);
   const RU = L.rate_unit, ru = RU[0].toUpperCase() + RU.slice(1);
-  const short = {"yards a carry": "yds/carry", "yards a target": "yds/target", "catches per 10 targets": "catches per 10", "yards a completion": "yds/completion"}[RU] || RU;
+  const short = {"yards a carry": "yds/carry", "yards a target": "yds/target", "catches per 10 targets": "catches per 10", "% catch rate": "catch %", "yards a completion": "yds/completion"}[RU] || RU;
   document.getElementById("r-q").textContent = `${ru} in each game, i.e. his ${L.bet} divided by his ${L.unit[1]}. Dots are his games, numbered by week.`;
   const W = Math.max(300, el.clientWidth), H = 164, m = {t: 34, r: 20, b: 60, l: 16};
   const x = d3.scaleLinear().domain([0, d3.max(vals) * 1.1]).nice().range([m.l, W - m.r]);
