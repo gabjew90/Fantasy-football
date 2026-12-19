@@ -9637,3 +9637,14 @@ looked at before this entry; the script change and its code review come after it
 - **Headline:** did the live order's (C) top 3 per side beat their average break-even on the total: "yes"
   when the whole range is above zero, "no" when it is entirely below, otherwise "not shown", with the range.
   The same line for weeks 6-14 alone is reported beside it.
+- **Result (run 2026-12-19 on commit 92fa98e; numbers re-derived from the raw legs by a separate verification
+  pass, no mismatches).** Did the live order's top 3 per side beat their average break-even on weeks 2-14?
+  **No: -8.5 points (range -12.0 to -4.6), 1,006 graded legs.** Weeks 6-14 alone: no, -7.5 (range -12.3 to
+  -3.0), 695 graded legs. Pooled total edges (points against break-even): C -8.5, A -10.3, B -8.5, D -9.2;
+  every leg at the bar -8.0 (2,577 graded). Against C: A -1.8, B 0.0, D -0.8, none with its range above
+  zero. **Decision: the live order stays.** Coverage: 5,668 lines; 2,624 sides at the bar; 47 dropped
+  (all void). Ties at the top-3 cutoff fall to build order (13-24 games per order); breaking them the
+  other way moves no pooled edge by more than 0.2 points. Full tables: reports/screen_order_2026_rerun.md.
+  What it says: over thirteen weeks, legs the screen lists lose about 8 points against Sleeper's break-even
+  whichever order picks them, and the top of the list does no better than the whole list. The screen's
+  test line (#245) still quotes weeks 2-5; changing it is a separate step with the user.
