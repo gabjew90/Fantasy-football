@@ -74,3 +74,8 @@ props/calc/.cache/
 boards/src/data/
 boards/src/out/
 boards/backtest/data/
+# props/board/ (2026-12-19): its built data and pages are outputs, never committed
+props/board/legs.json
+props/board/prop_board.html
+props/board/prop_preview.html
+props/board/prop_template.html

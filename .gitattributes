@@ -1,3 +1,5 @@
 # boards/ is stored byte for byte: its files must stay identical to the copies on the boards source page
 # (DECISIONS #256), so git converts no line endings there, on commit or on checkout.
 boards/** -text
+# props/board/ is the same kind of copy (the prop board's files on the same source page, 2026-12-19)
+props/board/** -text
