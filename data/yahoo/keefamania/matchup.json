@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 122.21,
-  "win_probability": 0.62
+  "projected_points": 119.52,
+  "win_probability": 0.55
  },
  "opponent": {
   "team_key": "470.l.49649.t.10",
   "name": "Beastmode",
   "points": 11.8,
-  "projected_points": 107.97,
-  "win_probability": 0.38,
+  "projected_points": 113.84,
+  "win_probability": 0.45,
   "players": [
    {
     "player_key": "470.p.9265",
@@ -68,9 +68,9 @@
     "starting": true
    },
    {
-    "player_key": "470.p.41293",
-    "name": "Jalen Coker",
-    "team": "Car",
+    "player_key": "470.p.33989",
+    "name": "Christian Watson",
+    "team": "GB",
     "position": "WR",
     "eligible_positions": [
      "WR",
@@ -79,14 +79,14 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 5,
+    "bye_week": 11,
     "slot": "WR",
     "starting": true
    },
    {
-    "player_key": "470.p.33989",
-    "name": "Christian Watson",
-    "team": "GB",
+    "player_key": "470.p.40041",
+    "name": "Jaxon Smith-Njigba",
+    "team": "Sea",
     "position": "WR",
     "eligible_positions": [
      "WR",
@@ -116,9 +116,9 @@
     "starting": true
    },
    {
-    "player_key": "470.p.40041",
-    "name": "Jaxon Smith-Njigba",
-    "team": "Sea",
+    "player_key": "470.p.41293",
+    "name": "Jalen Coker",
+    "team": "Car",
     "position": "WR",
     "eligible_positions": [
      "WR",
@@ -127,7 +127,7 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 11,
+    "bye_week": 5,
     "slot": "W/R/T",
     "starting": true
    },
@@ -164,23 +164,6 @@
     "starting": false
    },
    {
-    "player_key": "470.p.42654",
-    "name": "Jadarian Price",
-    "team": "Sea",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T",
-     "IR"
-    ],
-    "status": "IR",
-    "status_full": "Injured Reserve",
-    "injury_note": "Knee - ACL",
-    "bye_week": 11,
-    "slot": "BN",
-    "starting": false
-   },
-   {
     "player_key": "470.p.33965",
     "name": "Garrett Wilson",
     "team": "NYJ",
@@ -208,6 +191,23 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
+    "bye_week": 11,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41821",
+    "name": "Quinshon Judkins",
+    "team": "Cle",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T",
+     "IR"
+    ],
+    "status": "O",
+    "status_full": "Out",
+    "injury_note": "Concussion",
     "bye_week": 11,
     "slot": "BN",
     "starting": false

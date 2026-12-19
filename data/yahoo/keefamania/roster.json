@@ -4,9 +4,9 @@
  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
  "players": [
   {
-   "player_key": "470.p.30123",
-   "name": "Patrick Mahomes",
-   "team": "KC",
+   "player_key": "470.p.30973",
+   "name": "Sam Darnold",
+   "team": "Sea",
    "position": "QB",
    "eligible_positions": [
     "QB"
@@ -14,7 +14,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 5,
+   "bye_week": 11,
    "slot": "QB",
    "starting": true
   },
@@ -91,9 +91,9 @@
     "TE",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Groin",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "TE",
    "starting": true
@@ -113,6 +113,21 @@
    "bye_week": 5,
    "slot": "W/R/T",
    "starting": true
+  },
+  {
+   "player_key": "470.p.30123",
+   "name": "Patrick Mahomes",
+   "team": "KC",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.33413",
@@ -159,21 +174,6 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.30973",
-   "name": "Sam Darnold",
-   "team": "Sea",
-   "position": "QB",
-   "eligible_positions": [
-    "QB"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
    "slot": "BN",
    "starting": false
   },
