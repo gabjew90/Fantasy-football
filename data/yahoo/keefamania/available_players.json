@@ -329,23 +329,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100021",
-   "name": "Eagles",
-   "team": "Phi",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 10,
-   "percent_owned": 45,
-   "percent_owned_change": -18,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.32676",
    "name": "Justin Herbert",
    "team": "LAC",
@@ -376,6 +359,23 @@
    "bye_week": 13,
    "percent_owned": 44,
    "percent_owned_change": 28,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.100021",
+   "name": "Eagles",
+   "team": "Phi",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "percent_owned": 44,
+   "percent_owned_change": -19,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1143,8 +1143,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
-   "percent_owned": 25,
-   "percent_owned_change": 9,
+   "percent_owned": 26,
+   "percent_owned_change": 10,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1581,24 +1581,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.32695",
-   "name": "Brandon Aiyuk",
-   "team": "Was",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "NA",
-   "status_full": "Inactive: Coach's Decision or Not on Roster",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 17,
-   "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40971",
    "name": "MarShawn Lloyd",
    "team": "GB",
@@ -1613,6 +1595,24 @@
    "bye_week": 11,
    "percent_owned": 17,
    "percent_owned_change": 0,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.32695",
+   "name": "Brandon Aiyuk",
+   "team": "Was",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "NA",
+   "status_full": "Inactive: Coach's Decision or Not on Roster",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 16,
+   "percent_owned_change": -4,
    "availability": "free agent",
    "waiver_date": ""
   },
