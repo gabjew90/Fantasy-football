@@ -23,6 +23,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "props" / "engine" / "scripts"
 FIXTURE = ROOT / "props" / "tests" / "fixtures" / "report_dal_hou"
+# The fixture holds an empty sleeper_players.json ({}): without it the engine pulls Sleeper's live
+# player feed (injury fill-in and QB depth order), so this "offline" run changed with the real
+# season. It did on 2026-12-19: the scenario test failed on any machine that could reach Sleeper.
+# The NWS weather call still goes out, but for a past kickoff it can only read "not covered" or
+# "failed", and nothing here asserts on it.
 
 # words that would mean bet labels came back (DECISIONS #142)
 FORBIDDEN = ["STRONG", "MODERATE", "Kelly", "EV/$100", "EV per $100", "eligible to bet", "Take UNDER",
