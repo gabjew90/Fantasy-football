@@ -4,10 +4,11 @@ HERE = sys.argv[1] if len(sys.argv) > 1 else "."
 d = json.load(open(f"{HERE}/legs.json"))
 for L in d["legs"]:
     L["card_html"] = markdown.markdown(L.get("md") or "", extensions=["tables"])
-tpl = f"{HERE}/prop_template.html"
 import os
-if not os.path.exists(tpl):          # the source page ships the template as .txt
-    tpl = f"{HERE}/prop_template.txt"
+tpl = f"{HERE}/prop_template.txt"   # the copy under version control, as the page and the repo ship it
+if not os.path.exists(tpl):           # an older release directory that renamed it
+    tpl = f"{HERE}/prop_template.html"
+print("template", tpl)
 h = open(tpl).read().replace("__DATA__", json.dumps(d).replace("</", "<\\/"))
 open(f"{HERE}/prop_board.html", "w").write(h)
 if len(sys.argv) > 2:

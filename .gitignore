@@ -78,4 +78,3 @@ boards/backtest/data/
 props/board/legs.json
 props/board/prop_board.html
 props/board/prop_preview.html
-props/board/prop_template.html
