@@ -9604,3 +9604,36 @@ one set of games.
 - **Length.** Long lists open on their first rows with a Show all button, and the running-back test tables
   and method are folded. Nothing was removed. Phone length, week 13: running backs 14,651 to 7,684 px,
   receivers and tight ends 10,117 to 8,512 px.
+
+## 2026-12-19 (259) -- pre-registered: the screen-order rerun, amended (written before anything ran; the user's call)
+
+#244 asked for a rerun at week 8 or later with "the same script, same rule, no new orders". That script cannot
+run unchanged: #247 made order C the live order and changed the field the script sorted A on (the screen's
+cushion is now the gap over his swing and can be empty), and its weeks are fixed at 1-5. The user chose
+(2026-12-19, in the QA audit thread) to rerun under an amendment written here first. Nothing below was
+looked at before this entry; the script change and its code review come after it, the run after both.
+
+- **Legs.** 2026 weeks 2-14 (week 1 has no saved quotes; week 15 was in play when this was written).
+  Same quote rule (the latest Sleeper quote saved at least 60 minutes before kickoff), same grader in a
+  throwaway journal, same drops (void, push, did not play, ungraded). A side counts when today's screen
+  would list it: workload meets the bar on both averages (the #247 lineup check included), not ruled Out.
+  This applies to weeks 2-5 as well, so those weeks' numbers may differ from #244's.
+- **Orders, top 3 per side per game, as in #244 with two definitions restated:**
+  A cushion as a percent of the bar, computed in the script as the pre-#247 screen did (the full last-4
+  gap over the shown bar; none sorts last); B fewest ✗, then most ✓, then A's cushion; C the live order,
+  the screen's own sort (`screen.rank`: cushion in his swing with the 1-unit floor, none after every row
+  with one, ties fewest ✗ then most ✓) -- #244 tested an earlier form of C without the floor; D share of
+  season games at or past the bar, then A's cushion. Baseline: every leg at the bar, unordered.
+- **Measure.** Unchanged: edge = hit rate minus the average break-even (1 / Sleeper multiplier) of the same
+  legs; 95% ranges from 2000 bootstrap resamples of games, seed 20261011.
+- **Decision rule.** The incumbent is C, the live order. C stays unless another order's edge on the total
+  (weeks 2-14, Overs and Unders pooled) beats C's by at least 5 points AND the bootstrap range of that paired
+  difference is entirely above zero; if more than one does, the largest. Sort order only: no new setting,
+  weight or score. The screen's test line (#245) is not changed by this run; if the result calls for new
+  wording, that is a separate change with the user.
+- **Slices, and no others:** week 2, weeks 3-5, weeks 6-14 (the legs that did not exist at the first run:
+  the out-of-sample part), total; Overs and Unders separately. The #246 "later idea" (QB or teammate changes
+  inside the last 4) was never defined before the data, so it is not tested here.
+- **Headline:** did the live order's (C) top 3 per side beat their average break-even on the total: "yes"
+  when the whole range is above zero, "no" when it is entirely below, otherwise "not shown", with the range.
+  The same line for weeks 6-14 alone is reported beside it.
