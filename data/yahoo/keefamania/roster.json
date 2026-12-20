@@ -4,9 +4,9 @@
  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
  "players": [
   {
-   "player_key": "470.p.30973",
-   "name": "Sam Darnold",
-   "team": "Sea",
+   "player_key": "470.p.30971",
+   "name": "Baker Mayfield",
+   "team": "TB",
    "position": "QB",
    "eligible_positions": [
     "QB"
@@ -14,24 +14,8 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 11,
+   "bye_week": 10,
    "slot": "QB",
-   "starting": true
-  },
-  {
-   "player_key": "470.p.33996",
-   "name": "Kenneth Walker III",
-   "team": "KC",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "slot": "RB",
    "starting": true
   },
   {
@@ -47,6 +31,22 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
+   "slot": "RB",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.33413",
+   "name": "Travis Etienne Jr.",
+   "team": "NO",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
    "slot": "RB",
    "starting": true
   },
@@ -99,12 +99,12 @@
    "starting": true
   },
   {
-   "player_key": "470.p.40084",
-   "name": "Rashee Rice",
+   "player_key": "470.p.33996",
+   "name": "Kenneth Walker III",
    "team": "KC",
-   "position": "WR",
+   "position": "RB",
    "eligible_positions": [
-    "WR",
+    "RB",
     "W/R/T"
    ],
    "status": "",
@@ -130,18 +130,18 @@
    "starting": false
   },
   {
-   "player_key": "470.p.33413",
-   "name": "Travis Etienne Jr.",
-   "team": "NO",
-   "position": "RB",
+   "player_key": "470.p.40084",
+   "name": "Rashee Rice",
+   "team": "KC",
+   "position": "WR",
    "eligible_positions": [
-    "RB",
+    "WR",
     "W/R/T"
    ],
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
+   "bye_week": 5,
    "slot": "BN",
    "starting": false
   },
@@ -224,9 +224,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.100003",
-   "name": "Bears",
-   "team": "Chi",
+   "player_key": "470.p.100020",
+   "name": "Jets",
+   "team": "NYJ",
    "position": "DEF",
    "eligible_positions": [
     "DEF"
@@ -234,7 +234,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 10,
+   "bye_week": 13,
    "slot": "BN",
    "starting": false
   }
