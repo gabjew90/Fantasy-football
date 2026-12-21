@@ -11,16 +11,16 @@
     {
      "team_key": "470.l.49649.t.3",
      "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-     "points": 0.0,
-     "projected_points": 123.81,
-     "win_probability": 0.57
+     "points": 80.48,
+     "projected_points": 125.04,
+     "win_probability": 0.42
     },
     {
      "team_key": "470.l.49649.t.10",
      "name": "Beastmode",
-     "points": 41.8,
-     "projected_points": 114.22,
-     "win_probability": 0.43
+     "points": 104.3,
+     "projected_points": 114.66,
+     "win_probability": 0.58
     }
    ]
   },
@@ -34,16 +34,16 @@
     {
      "team_key": "470.l.49649.t.6",
      "name": "Chubby Chubas",
-     "points": 14.5,
-     "projected_points": 111.85,
-     "win_probability": 0.4
+     "points": 145.1,
+     "projected_points": 112.14,
+     "win_probability": 0.0
     },
     {
      "team_key": "470.l.49649.t.8",
      "name": "Kelvin's Frontline Penetration",
-     "points": 53.84,
-     "projected_points": 122.26,
-     "win_probability": 0.6
+     "points": 160.34,
+     "projected_points": 122.6,
+     "win_probability": 1.0
     }
    ]
   }
