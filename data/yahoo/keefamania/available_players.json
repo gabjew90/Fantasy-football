@@ -242,11 +242,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Shoulder",
    "bye_week": 10,
    "percent_owned": 51,
@@ -1154,11 +1153,10 @@
    "position": "RB",
    "eligible_positions": [
     "RB",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Concussion",
    "bye_week": 6,
    "percent_owned": 25,
@@ -1355,11 +1353,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee - MCL",
    "bye_week": 14,
    "percent_owned": 21,
@@ -1445,11 +1442,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 5,
    "percent_owned": 19,
