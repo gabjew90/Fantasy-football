@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 108.43,
-  "win_probability": 0.47
+  "projected_points": 114.99,
+  "win_probability": 0.51
  },
  "opponent": {
   "team_key": "470.l.49649.t.7",
   "name": "WHISTLE/KEIBLER (STAN)",
   "points": 0.0,
-  "projected_points": 111.49,
-  "win_probability": 0.53,
+  "projected_points": 113.3,
+  "win_probability": 0.49,
   "players": [
    {
     "player_key": "470.p.34218",
@@ -132,22 +132,6 @@
     "starting": true
    },
    {
-    "player_key": "470.p.30227",
-    "name": "Samaje Perine",
-    "team": "Cin",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 6,
-    "slot": "BN",
-    "starting": false
-   },
-   {
     "player_key": "470.p.42626",
     "name": "Carnell Tate",
     "team": "Ten",
@@ -164,22 +148,6 @@
     "starting": false
    },
    {
-    "player_key": "470.p.29269",
-    "name": "Hunter Henry",
-    "team": "NE",
-    "position": "TE",
-    "eligible_positions": [
-     "TE",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 11,
-    "slot": "BN",
-    "starting": false
-   },
-   {
     "player_key": "470.p.42623",
     "name": "Fernando Mendoza",
     "team": "LV",
@@ -191,6 +159,38 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 13,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.34054",
+    "name": "Brian Robinson Jr.",
+    "team": "Atl",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 11,
+    "slot": "BN",
+    "starting": false
+   },
+   {
+    "player_key": "470.p.41019",
+    "name": "Audric Estime",
+    "team": "NO",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 8,
     "slot": "BN",
     "starting": false
    },
