@@ -1182,6 +1182,24 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.40095",
+   "name": "Tank Bigsby",
+   "team": "Phi",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "percent_owned": 24,
+   "percent_owned_change": 16,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.40118",
    "name": "De'Von Achane",
    "team": "Mia",
@@ -1234,24 +1252,6 @@
    "bye_week": 7,
    "percent_owned": 23,
    "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.40095",
-   "name": "Tank Bigsby",
-   "team": "Phi",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 10,
-   "percent_owned": 23,
-   "percent_owned_change": 15,
    "availability": "free agent",
    "waiver_date": ""
   },
