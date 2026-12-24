@@ -4,9 +4,9 @@
  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
  "players": [
   {
-   "player_key": "470.p.30123",
-   "name": "Patrick Mahomes",
-   "team": "KC",
+   "player_key": "470.p.40040",
+   "name": "Anthony Richardson Sr.",
+   "team": "Ind",
    "position": "QB",
    "eligible_positions": [
     "QB"
@@ -14,7 +14,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 5,
+   "bye_week": 13,
    "slot": "QB",
    "starting": true
   },
@@ -115,6 +115,21 @@
    "starting": true
   },
   {
+   "player_key": "470.p.30123",
+   "name": "Patrick Mahomes",
+   "team": "KC",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "slot": "BN",
+   "starting": false
+  },
+  {
    "player_key": "470.p.40084",
    "name": "Rashee Rice",
    "team": "KC",
@@ -179,9 +194,9 @@
    "starting": false
   },
   {
-   "player_key": "470.p.41043",
-   "name": "Spencer Rattler",
-   "team": "NO",
+   "player_key": "470.p.40875",
+   "name": "Bo Nix",
+   "team": "Den",
    "position": "QB",
    "eligible_positions": [
     "QB"
@@ -189,7 +204,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
+   "bye_week": 10,
    "slot": "BN",
    "starting": false
   },
@@ -222,21 +237,6 @@
    "bye_week": 13,
    "slot": "DEF",
    "starting": true
-  },
-  {
-   "player_key": "470.p.100009",
-   "name": "Packers",
-   "team": "GB",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "slot": "BN",
-   "starting": false
   }
  ]
 }
