@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 116.61,
-  "win_probability": 0.53
+  "projected_points": 116.39,
+  "win_probability": 0.52
  },
  "opponent": {
   "team_key": "470.l.49649.t.7",
   "name": "WHISTLE/KEIBLER (STAN)",
-  "points": 0.0,
-  "projected_points": 113.57,
-  "win_probability": 0.47,
+  "points": 8.9,
+  "projected_points": 117.9,
+  "win_probability": 0.48,
   "players": [
    {
     "player_key": "470.p.34218",
@@ -108,11 +108,27 @@
      "TE",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Ankle",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 13,
     "slot": "TE",
+    "starting": true
+   },
+   {
+    "player_key": "470.p.31896",
+    "name": "DK Metcalf",
+    "team": "Pit",
+    "position": "WR",
+    "eligible_positions": [
+     "WR",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 9,
+    "slot": "W/R/T",
     "starting": true
    },
    {
@@ -128,8 +144,8 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 7,
-    "slot": "W/R/T",
-    "starting": true
+    "slot": "BN",
+    "starting": false
    },
    {
     "player_key": "470.p.42626",
@@ -195,22 +211,6 @@
     "starting": false
    },
    {
-    "player_key": "470.p.31896",
-    "name": "DK Metcalf",
-    "team": "Pit",
-    "position": "WR",
-    "eligible_positions": [
-     "WR",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 9,
-    "slot": "BN",
-    "starting": false
-   },
-   {
     "player_key": "470.p.33113",
     "name": "Juwan Johnson",
     "team": "NO",
@@ -242,9 +242,9 @@
     "starting": true
    },
    {
-    "player_key": "470.p.100025",
-    "name": "49ers",
-    "team": "SF",
+    "player_key": "470.p.100024",
+    "name": "Chargers",
+    "team": "LAC",
     "position": "DEF",
     "eligible_positions": [
      "DEF"
@@ -252,7 +252,7 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 8,
+    "bye_week": 7,
     "slot": "DEF",
     "starting": true
    }
