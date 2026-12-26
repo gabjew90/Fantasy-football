@@ -11,16 +11,16 @@
     {
      "team_key": "470.l.49649.t.1",
      "name": "QuAck Attack (Simon)",
-     "points": 5.9,
-     "projected_points": 119.31,
-     "win_probability": 0.64
+     "points": 26.4,
+     "projected_points": 119.43,
+     "win_probability": 0.72
     },
     {
      "team_key": "470.l.49649.t.5",
      "name": "Off in Chapel",
-     "points": 2.8,
-     "projected_points": 107.73,
-     "win_probability": 0.36
+     "points": 14.4,
+     "projected_points": 107.57,
+     "win_probability": 0.28
     }
    ]
   },
@@ -34,16 +34,16 @@
     {
      "team_key": "470.l.49649.t.2",
      "name": "Mumpfield & Sons",
-     "points": 0.0,
-     "projected_points": 106.96,
-     "win_probability": 0.5
+     "points": 25.8,
+     "projected_points": 100.12,
+     "win_probability": 0.49
     },
     {
      "team_key": "470.l.49649.t.4",
      "name": "Angle Lockers (10-0-0)",
-     "points": 0.0,
-     "projected_points": 107.41,
-     "win_probability": 0.5
+     "points": 38.6,
+     "projected_points": 106.44,
+     "win_probability": 0.51
     }
    ]
   },
@@ -57,16 +57,16 @@
     {
      "team_key": "470.l.49649.t.3",
      "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-     "points": 0.0,
-     "projected_points": 116.39,
-     "win_probability": 0.52
+     "points": 28.5,
+     "projected_points": 114.78,
+     "win_probability": 0.47
     },
     {
      "team_key": "470.l.49649.t.7",
      "name": "WHISTLE/KEIBLER (STAN)",
-     "points": 8.9,
-     "projected_points": 117.85,
-     "win_probability": 0.48
+     "points": 15.9,
+     "projected_points": 123.35,
+     "win_probability": 0.53
     }
    ]
   },
@@ -80,16 +80,16 @@
     {
      "team_key": "470.l.49649.t.6",
      "name": "Chubby Chubas",
-     "points": 6.0,
-     "projected_points": 111.63,
-     "win_probability": 0.66
+     "points": 52.8,
+     "projected_points": 112.58,
+     "win_probability": 0.91
     },
     {
      "team_key": "470.l.49649.t.10",
      "name": "Beastmode",
-     "points": 0.0,
-     "projected_points": 91.53,
-     "win_probability": 0.34
+     "points": 62.0,
+     "projected_points": 88.38,
+     "win_probability": 0.09
     }
    ]
   },
@@ -103,16 +103,16 @@
     {
      "team_key": "470.l.49649.t.8",
      "name": "Kelvin's Frontline Penetration",
-     "points": 9.0,
-     "projected_points": 126.59,
-     "win_probability": 0.58
+     "points": 37.14,
+     "projected_points": 128.02,
+     "win_probability": 0.66
     },
     {
      "team_key": "470.l.49649.t.9",
      "name": "Endzone Zack",
      "points": 12.7,
-     "projected_points": 116.37,
-     "win_probability": 0.42
+     "projected_points": 114.27,
+     "win_probability": 0.34
     }
    ]
   }

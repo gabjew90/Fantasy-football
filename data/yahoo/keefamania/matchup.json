@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 0.0,
-  "projected_points": 116.39,
-  "win_probability": 0.52
+  "points": 28.5,
+  "projected_points": 114.78,
+  "win_probability": 0.47
  },
  "opponent": {
   "team_key": "470.l.49649.t.7",
   "name": "WHISTLE/KEIBLER (STAN)",
-  "points": 8.9,
-  "projected_points": 117.85,
-  "win_probability": 0.48,
+  "points": 15.9,
+  "projected_points": 123.35,
+  "win_probability": 0.53,
   "players": [
    {
     "player_key": "470.p.34218",
@@ -116,6 +116,22 @@
     "starting": true
    },
    {
+    "player_key": "470.p.34054",
+    "name": "Brian Robinson Jr.",
+    "team": "Atl",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 11,
+    "slot": "W/R/T",
+    "starting": true
+   },
+   {
     "player_key": "470.p.31896",
     "name": "DK Metcalf",
     "team": "Pit",
@@ -128,8 +144,8 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 9,
-    "slot": "W/R/T",
-    "starting": true
+    "slot": "BN",
+    "starting": false
    },
    {
     "player_key": "470.p.42010",
@@ -154,10 +170,11 @@
     "position": "WR",
     "eligible_positions": [
      "WR",
-     "W/R/T"
+     "W/R/T",
+     "IR"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
+    "status": "O",
+    "status_full": "Out",
     "injury_note": "Ankle",
     "bye_week": 9,
     "slot": "BN",
@@ -175,22 +192,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 13,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.34054",
-    "name": "Brian Robinson Jr.",
-    "team": "Atl",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 11,
     "slot": "BN",
     "starting": false
    },

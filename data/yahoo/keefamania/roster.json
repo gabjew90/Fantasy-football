@@ -67,18 +67,18 @@
    "starting": true
   },
   {
-   "player_key": "470.p.33963",
-   "name": "Drake London",
-   "team": "Atl",
+   "player_key": "470.p.42979",
+   "name": "Harrison Wallace III",
+   "team": "Ari",
    "position": "WR",
    "eligible_positions": [
     "WR",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Concussion",
-   "bye_week": 11,
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 14,
    "slot": "WR",
    "starting": true
   },
@@ -113,6 +113,23 @@
    "bye_week": 5,
    "slot": "W/R/T",
    "starting": true
+  },
+  {
+   "player_key": "470.p.33963",
+   "name": "Drake London",
+   "team": "Atl",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Concussion",
+   "bye_week": 11,
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.30123",
@@ -174,22 +191,6 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.42979",
-   "name": "Harrison Wallace III",
-   "team": "Ari",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 14,
    "slot": "BN",
    "starting": false
   },
