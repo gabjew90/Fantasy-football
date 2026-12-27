@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 28.5,
-  "projected_points": 114.76,
-  "win_probability": 0.47
+  "points": 61.92,
+  "projected_points": 114.67,
+  "win_probability": 0.5
  },
  "opponent": {
   "team_key": "470.l.49649.t.7",
   "name": "WHISTLE/KEIBLER (STAN)",
   "points": 15.9,
-  "projected_points": 123.3,
-  "win_probability": 0.53,
+  "projected_points": 123.32,
+  "win_probability": 0.5,
   "players": [
    {
     "player_key": "470.p.34218",
@@ -132,6 +132,21 @@
     "starting": true
    },
    {
+    "player_key": "470.p.42623",
+    "name": "Fernando Mendoza",
+    "team": "LV",
+    "position": "QB",
+    "eligible_positions": [
+     "QB"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 13,
+    "slot": "BN",
+    "starting": false
+   },
+   {
     "player_key": "470.p.31896",
     "name": "DK Metcalf",
     "team": "Pit",
@@ -177,21 +192,6 @@
     "status_full": "Out",
     "injury_note": "Ankle",
     "bye_week": 9,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.42623",
-    "name": "Fernando Mendoza",
-    "team": "LV",
-    "position": "QB",
-    "eligible_positions": [
-     "QB"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 13,
     "slot": "BN",
     "starting": false
    },
