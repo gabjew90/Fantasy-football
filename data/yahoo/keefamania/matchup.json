@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 61.92,
-  "projected_points": 114.67,
-  "win_probability": 0.5
+  "points": 114.12,
+  "projected_points": 115.51,
+  "win_probability": 1.0
  },
  "opponent": {
   "team_key": "470.l.49649.t.7",
   "name": "WHISTLE/KEIBLER (STAN)",
-  "points": 15.9,
-  "projected_points": 123.32,
-  "win_probability": 0.5,
+  "points": 72.34,
+  "projected_points": 124.1,
+  "win_probability": 0.0,
   "players": [
    {
     "player_key": "470.p.34218",
@@ -76,9 +76,9 @@
      "WR",
      "W/R/T"
     ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Concussion",
     "bye_week": 14,
     "slot": "WR",
     "starting": true
