@@ -1,9 +1,9 @@
 {
- "week": 16,
+ "week": 17,
  "matchups": [
   {
-   "week_start": "2026-12-22",
-   "week_end": "2026-12-28",
+   "week_start": "2026-12-29",
+   "week_end": "2027-01-04",
    "status": "midevent",
    "is_playoffs": true,
    "is_consolation": true,
@@ -11,45 +11,22 @@
     {
      "team_key": "470.l.49649.t.1",
      "name": "QuAck Attack (Simon)",
-     "points": 103.08,
-     "projected_points": 119.65,
-     "win_probability": 0.99
+     "points": 0.0,
+     "projected_points": 111.63,
+     "win_probability": 0.57
     },
-    {
-     "team_key": "470.l.49649.t.5",
-     "name": "Off in Chapel",
-     "points": 58.94,
-     "projected_points": 97.16,
-     "win_probability": 0.01
-    }
-   ]
-  },
-  {
-   "week_start": "2026-12-22",
-   "week_end": "2026-12-28",
-   "status": "midevent",
-   "is_playoffs": true,
-   "is_consolation": true,
-   "teams": [
     {
      "team_key": "470.l.49649.t.2",
      "name": "Mumpfield & Sons",
-     "points": 79.1,
-     "projected_points": 107.36,
-     "win_probability": 0.46
-    },
-    {
-     "team_key": "470.l.49649.t.4",
-     "name": "Angle Lockers (10-0-0)",
-     "points": 60.0,
-     "projected_points": 106.6,
-     "win_probability": 0.54
+     "points": 0.0,
+     "projected_points": 104.12,
+     "win_probability": 0.43
     }
    ]
   },
   {
-   "week_start": "2026-12-22",
-   "week_end": "2026-12-28",
+   "week_start": "2026-12-29",
+   "week_end": "2027-01-04",
    "status": "midevent",
    "is_playoffs": true,
    "is_consolation": false,
@@ -57,62 +34,62 @@
     {
      "team_key": "470.l.49649.t.3",
      "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-     "points": 114.12,
-     "projected_points": 115.51,
-     "win_probability": 1.0
+     "points": 0.0,
+     "projected_points": 108.28,
+     "win_probability": 0.42
     },
-    {
-     "team_key": "470.l.49649.t.7",
-     "name": "WHISTLE/KEIBLER (STAN)",
-     "points": 72.34,
-     "projected_points": 124.1,
-     "win_probability": 0.0
-    }
-   ]
-  },
-  {
-   "week_start": "2026-12-22",
-   "week_end": "2026-12-28",
-   "status": "midevent",
-   "is_playoffs": true,
-   "is_consolation": false,
-   "teams": [
-    {
-     "team_key": "470.l.49649.t.6",
-     "name": "Chubby Chubas",
-     "points": 119.68,
-     "projected_points": 113.14,
-     "win_probability": 1.0
-    },
-    {
-     "team_key": "470.l.49649.t.10",
-     "name": "Beastmode",
-     "points": 78.9,
-     "projected_points": 91.39,
-     "win_probability": 0.0
-    }
-   ]
-  },
-  {
-   "week_start": "2026-12-22",
-   "week_end": "2026-12-28",
-   "status": "midevent",
-   "is_playoffs": true,
-   "is_consolation": false,
-   "teams": [
     {
      "team_key": "470.l.49649.t.8",
      "name": "Kelvin's Frontline Penetration",
-     "points": 104.94,
-     "projected_points": 127.21,
-     "win_probability": 0.76
+     "points": 0.0,
+     "projected_points": 117.35,
+     "win_probability": 0.58
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-29",
+   "week_end": "2027-01-04",
+   "status": "midevent",
+   "is_playoffs": true,
+   "is_consolation": true,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.4",
+     "name": "Angle Lockers (10-0-0)",
+     "points": 0.0,
+     "projected_points": 102.89,
+     "win_probability": 0.5
+    },
+    {
+     "team_key": "470.l.49649.t.5",
+     "name": "Off in Chapel",
+     "points": 0.0,
+     "projected_points": 103.06,
+     "win_probability": 0.5
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-29",
+   "week_end": "2027-01-04",
+   "status": "midevent",
+   "is_playoffs": true,
+   "is_consolation": false,
+   "teams": [
+    {
+     "team_key": "470.l.49649.t.7",
+     "name": "WHISTLE/KEIBLER (STAN)",
+     "points": 0.0,
+     "projected_points": 110.69,
+     "win_probability": 0.62
     },
     {
      "team_key": "470.l.49649.t.9",
      "name": "Endzone Zack",
-     "points": 91.0,
-     "projected_points": 115.67,
-     "win_probability": 0.24
+     "points": 0.0,
+     "projected_points": 97.47,
+     "win_probability": 0.38
     }
    ]
   }
