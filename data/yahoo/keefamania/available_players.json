@@ -124,8 +124,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 6,
-   "percent_owned": 68,
-   "percent_owned_change": 1,
+   "percent_owned": 67,
+   "percent_owned_change": 0,
    "availability": "waivers",
    "waiver_date": "2026-12-30"
   },
@@ -184,6 +184,23 @@
    "waiver_date": "2026-12-30"
   },
   {
+   "player_key": "470.p.31482",
+   "name": "Eddy Pineiro",
+   "team": "SF",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "percent_owned": 55,
+   "percent_owned_change": 1,
+   "availability": "waivers",
+   "waiver_date": "2026-12-30"
+  },
+  {
    "player_key": "470.p.100003",
    "name": "Bears",
    "team": "Chi",
@@ -232,23 +249,6 @@
    "bye_week": 7,
    "percent_owned": 54,
    "percent_owned_change": 1,
-   "availability": "waivers",
-   "waiver_date": "2026-12-30"
-  },
-  {
-   "player_key": "470.p.31482",
-   "name": "Eddy Pineiro",
-   "team": "SF",
-   "position": "K",
-   "eligible_positions": [
-    "K"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 8,
-   "percent_owned": 54,
-   "percent_owned_change": 0,
    "availability": "waivers",
    "waiver_date": "2026-12-30"
   },
@@ -389,8 +389,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 13,
-   "percent_owned": 51,
-   "percent_owned_change": 2,
+   "percent_owned": 50,
+   "percent_owned_change": 1,
    "availability": "waivers",
    "waiver_date": "2026-12-30"
   },
@@ -649,11 +649,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 9,
    "percent_owned": 38,
@@ -1205,11 +1204,10 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Abdomen",
    "bye_week": 8,
    "percent_owned": 25,
@@ -1584,11 +1582,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 5,
    "percent_owned": 17,
@@ -1603,11 +1600,10 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Knee",
    "bye_week": 13,
    "percent_owned": 17,

@@ -121,11 +121,10 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T",
-    "IR"
+    "W/R/T"
    ],
-   "status": "O",
-   "status_full": "Out",
+   "status": "Q",
+   "status_full": "Questionable",
    "injury_note": "Concussion",
    "bye_week": 11,
    "slot": "BN",

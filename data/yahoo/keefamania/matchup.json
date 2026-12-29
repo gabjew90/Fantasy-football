@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 108.28,
-  "win_probability": 0.42
+  "projected_points": 106.66,
+  "win_probability": 0.41
  },
  "opponent": {
   "team_key": "470.l.49649.t.8",
   "name": "Kelvin's Frontline Penetration",
   "points": 0.0,
-  "projected_points": 117.35,
-  "win_probability": 0.58,
+  "projected_points": 116.87,
+  "win_probability": 0.59,
   "players": [
    {
     "player_key": "470.p.30977",
@@ -169,11 +169,10 @@
     "position": "WR",
     "eligible_positions": [
      "WR",
-     "W/R/T",
-     "IR"
+     "W/R/T"
     ],
-    "status": "O",
-    "status_full": "Out",
+    "status": "Q",
+    "status_full": "Questionable",
     "injury_note": "Achilles",
     "bye_week": 8,
     "slot": "BN",
@@ -186,11 +185,10 @@
     "position": "RB",
     "eligible_positions": [
      "RB",
-     "W/R/T",
-     "IR"
+     "W/R/T"
     ],
-    "status": "O",
-    "status_full": "Out",
+    "status": "Q",
+    "status_full": "Questionable",
     "injury_note": "Concussion",
     "bye_week": 11,
     "slot": "BN",
