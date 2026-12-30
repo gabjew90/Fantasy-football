@@ -4,9 +4,9 @@
  "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
  "players": [
   {
-   "player_key": "470.p.40040",
-   "name": "Anthony Richardson Sr.",
-   "team": "Ind",
+   "player_key": "470.p.30123",
+   "name": "Patrick Mahomes",
+   "team": "KC",
    "position": "QB",
    "eligible_positions": [
     "QB"
@@ -14,7 +14,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 13,
+   "bye_week": 5,
    "slot": "QB",
    "starting": true
   },
@@ -35,9 +35,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.33413",
-   "name": "Travis Etienne Jr.",
-   "team": "NO",
+   "player_key": "470.p.33996",
+   "name": "Kenneth Walker III",
+   "team": "KC",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -46,30 +46,30 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
+   "bye_week": 5,
    "slot": "RB",
    "starting": true
   },
   {
-   "player_key": "470.p.41808",
-   "name": "Matthew Golden",
-   "team": "GB",
+   "player_key": "470.p.33963",
+   "name": "Drake London",
+   "team": "Atl",
    "position": "WR",
    "eligible_positions": [
     "WR",
     "W/R/T"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Concussion",
    "bye_week": 11,
    "slot": "WR",
    "starting": true
   },
   {
-   "player_key": "470.p.42979",
-   "name": "Harrison Wallace III",
-   "team": "Ari",
+   "player_key": "470.p.42697",
+   "name": "Caleb Douglas",
+   "team": "Mia",
    "position": "WR",
    "eligible_positions": [
     "WR",
@@ -78,7 +78,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 14,
+   "bye_week": 6,
    "slot": "WR",
    "starting": true
   },
@@ -99,9 +99,56 @@
    "starting": true
   },
   {
-   "player_key": "470.p.33996",
-   "name": "Kenneth Walker III",
-   "team": "KC",
+   "player_key": "470.p.41808",
+   "name": "Matthew Golden",
+   "team": "GB",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "slot": "W/R/T",
+   "starting": true
+  },
+  {
+   "player_key": "470.p.42979",
+   "name": "Harrison Wallace III",
+   "team": "Ari",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 14,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.40040",
+   "name": "Anthony Richardson Sr.",
+   "team": "Ind",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.33413",
+   "name": "Travis Etienne Jr.",
+   "team": "NO",
    "position": "RB",
    "eligible_positions": [
     "RB",
@@ -110,54 +157,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 5,
-   "slot": "W/R/T",
-   "starting": true
-  },
-  {
-   "player_key": "470.p.33963",
-   "name": "Drake London",
-   "team": "Atl",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Concussion",
-   "bye_week": 11,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.30123",
-   "name": "Patrick Mahomes",
-   "team": "KC",
-   "position": "QB",
-   "eligible_positions": [
-    "QB"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.40084",
-   "name": "Rashee Rice",
-   "team": "KC",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
+   "bye_week": 8,
    "slot": "BN",
    "starting": false
   },
@@ -194,17 +194,18 @@
    "starting": false
   },
   {
-   "player_key": "470.p.40875",
-   "name": "Bo Nix",
-   "team": "Den",
-   "position": "QB",
+   "player_key": "470.p.42693",
+   "name": "Antonio Williams",
+   "team": "Was",
+   "position": "WR",
    "eligible_positions": [
-    "QB"
+    "WR",
+    "W/R/T"
    ],
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 10,
+   "bye_week": 7,
    "slot": "BN",
    "starting": false
   },
@@ -224,9 +225,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.100020",
-   "name": "Jets",
-   "team": "NYJ",
+   "player_key": "470.p.100012",
+   "name": "Chiefs",
+   "team": "KC",
    "position": "DEF",
    "eligible_positions": [
     "DEF"
@@ -234,7 +235,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 13,
+   "bye_week": 5,
    "slot": "DEF",
    "starting": true
   }

@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 106.66,
-  "win_probability": 0.41
+  "projected_points": 119.49,
+  "win_probability": 0.48
  },
  "opponent": {
   "team_key": "470.l.49649.t.8",
   "name": "Kelvin's Frontline Penetration",
   "points": 0.0,
-  "projected_points": 116.87,
-  "win_probability": 0.59,
+  "projected_points": 122.27,
+  "win_probability": 0.52,
   "players": [
    {
     "player_key": "470.p.30977",
@@ -100,9 +100,9 @@
     "starting": true
    },
    {
-    "player_key": "470.p.33471",
-    "name": "Tommy Tremble",
-    "team": "Car",
+    "player_key": "470.p.40078",
+    "name": "Brenton Strange",
+    "team": "Jax",
     "position": "TE",
     "eligible_positions": [
      "TE",
@@ -111,7 +111,7 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 5,
+    "bye_week": 7,
     "slot": "TE",
     "starting": true
    },
@@ -195,6 +195,22 @@
     "starting": false
    },
    {
+    "player_key": "470.p.41371",
+    "name": "Brevyn Spann-Ford",
+    "team": "Dal",
+    "position": "TE",
+    "eligible_positions": [
+     "TE",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 14,
+    "slot": "BN",
+    "starting": false
+   },
+   {
     "player_key": "470.p.41062",
     "name": "Cam Little",
     "team": "Jax",
@@ -223,6 +239,21 @@
     "bye_week": 8,
     "slot": "DEF",
     "starting": true
+   },
+   {
+    "player_key": "470.p.100014",
+    "name": "Rams",
+    "team": "LAR",
+    "position": "DEF",
+    "eligible_positions": [
+     "DEF"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 11,
+    "slot": "BN",
+    "starting": false
    }
   ]
  }
