@@ -468,23 +468,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100033",
-   "name": "Ravens",
-   "team": "Bal",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "percent_owned": 41,
-   "percent_owned_change": -9,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.32725",
    "name": "J.K. Dobbins",
    "team": "Jax",
@@ -501,6 +484,23 @@
    "percent_owned_change": -1,
    "availability": "waivers",
    "waiver_date": "2027-01-02"
+  },
+  {
+   "player_key": "470.p.100033",
+   "name": "Ravens",
+   "team": "Bal",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "percent_owned": 40,
+   "percent_owned_change": -10,
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.42642",
@@ -1164,6 +1164,23 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.41043",
+   "name": "Spencer Rattler",
+   "team": "NO",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "percent_owned": 24,
+   "percent_owned_change": 11,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.40097",
    "name": "Tank Dell",
    "team": "Hou",
@@ -1252,23 +1269,6 @@
    "bye_week": 11,
    "percent_owned": 23,
    "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.41043",
-   "name": "Spencer Rattler",
-   "team": "NO",
-   "position": "QB",
-   "eligible_positions": [
-    "QB"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 8,
-   "percent_owned": 23,
-   "percent_owned_change": 10,
    "availability": "free agent",
    "waiver_date": ""
   },
