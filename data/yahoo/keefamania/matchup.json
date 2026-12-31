@@ -10,15 +10,15 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 0.0,
-  "projected_points": 119.47,
-  "win_probability": 0.48
+  "projected_points": 119.86,
+  "win_probability": 0.46
  },
  "opponent": {
   "team_key": "470.l.49649.t.8",
   "name": "Kelvin's Frontline Penetration",
   "points": 0.0,
-  "projected_points": 122.25,
-  "win_probability": 0.52,
+  "projected_points": 124.51,
+  "win_probability": 0.54,
   "players": [
    {
     "player_key": "470.p.30977",
@@ -44,26 +44,26 @@
      "RB",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Hip",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 6,
     "slot": "RB",
     "starting": true
    },
    {
-    "player_key": "470.p.41900",
-    "name": "Bhayshul Tuten",
-    "team": "Jax",
+    "player_key": "470.p.40075",
+    "name": "Zach Charbonnet",
+    "team": "Sea",
     "position": "RB",
     "eligible_positions": [
      "RB",
      "W/R/T"
     ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 7,
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Concussion",
+    "bye_week": 11,
     "slot": "RB",
     "starting": true
    },
@@ -132,6 +132,22 @@
     "starting": true
    },
    {
+    "player_key": "470.p.41900",
+    "name": "Bhayshul Tuten",
+    "team": "Jax",
+    "position": "RB",
+    "eligible_positions": [
+     "RB",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
+    "slot": "BN",
+    "starting": false
+   },
+   {
     "player_key": "470.p.42730",
     "name": "Jonah Coleman",
     "team": "Den",
@@ -175,22 +191,6 @@
     "status_full": "Questionable",
     "injury_note": "Achilles",
     "bye_week": 8,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.40075",
-    "name": "Zach Charbonnet",
-    "team": "Sea",
-    "position": "RB",
-    "eligible_positions": [
-     "RB",
-     "W/R/T"
-    ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Concussion",
-    "bye_week": 11,
     "slot": "BN",
     "starting": false
    },
