@@ -9,16 +9,16 @@
  "me": {
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-  "points": 0.0,
-  "projected_points": 119.97,
-  "win_probability": 0.46
+  "points": 18.0,
+  "projected_points": 119.64,
+  "win_probability": 0.54
  },
  "opponent": {
   "team_key": "470.l.49649.t.8",
   "name": "Kelvin's Frontline Penetration",
   "points": 0.0,
-  "projected_points": 124.51,
-  "win_probability": 0.54,
+  "projected_points": 123.76,
+  "win_probability": 0.46,
   "players": [
    {
     "player_key": "470.p.30977",
@@ -44,9 +44,9 @@
      "RB",
      "W/R/T"
     ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
+    "status": "Q",
+    "status_full": "Questionable",
+    "injury_note": "Ankle",
     "bye_week": 6,
     "slot": "RB",
     "starting": true
@@ -100,9 +100,9 @@
     "starting": true
    },
    {
-    "player_key": "470.p.40078",
-    "name": "Brenton Strange",
-    "team": "Jax",
+    "player_key": "470.p.41371",
+    "name": "Brevyn Spann-Ford",
+    "team": "Dal",
     "position": "TE",
     "eligible_positions": [
      "TE",
@@ -111,7 +111,7 @@
     "status": "",
     "status_full": "",
     "injury_note": "",
-    "bye_week": 7,
+    "bye_week": 14,
     "slot": "TE",
     "starting": true
    },
@@ -130,6 +130,22 @@
     "bye_week": 10,
     "slot": "W/R/T",
     "starting": true
+   },
+   {
+    "player_key": "470.p.40078",
+    "name": "Brenton Strange",
+    "team": "Jax",
+    "position": "TE",
+    "eligible_positions": [
+     "TE",
+     "W/R/T"
+    ],
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
+    "bye_week": 7,
+    "slot": "BN",
+    "starting": false
    },
    {
     "player_key": "470.p.41900",
@@ -191,22 +207,6 @@
     "status_full": "Questionable",
     "injury_note": "Achilles",
     "bye_week": 8,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.41371",
-    "name": "Brevyn Spann-Ford",
-    "team": "Dal",
-    "position": "TE",
-    "eligible_positions": [
-     "TE",
-     "W/R/T"
-    ],
-    "status": "",
-    "status_full": "",
-    "injury_note": "",
-    "bye_week": 14,
     "slot": "BN",
     "starting": false
    },

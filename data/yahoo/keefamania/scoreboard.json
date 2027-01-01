@@ -11,16 +11,16 @@
     {
      "team_key": "470.l.49649.t.1",
      "name": "QuAck Attack (Simon)",
-     "points": 0.0,
-     "projected_points": 108.59,
-     "win_probability": 0.55
+     "points": 56.8,
+     "projected_points": 108.31,
+     "win_probability": 0.77
     },
     {
      "team_key": "470.l.49649.t.2",
      "name": "Mumpfield & Sons",
      "points": 0.0,
-     "projected_points": 103.17,
-     "win_probability": 0.45
+     "projected_points": 102.71,
+     "win_probability": 0.23
     }
    ]
   },
@@ -34,16 +34,16 @@
     {
      "team_key": "470.l.49649.t.3",
      "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
-     "points": 0.0,
-     "projected_points": 119.97,
-     "win_probability": 0.46
+     "points": 18.0,
+     "projected_points": 119.64,
+     "win_probability": 0.54
     },
     {
      "team_key": "470.l.49649.t.8",
      "name": "Kelvin's Frontline Penetration",
      "points": 0.0,
-     "projected_points": 124.51,
-     "win_probability": 0.54
+     "projected_points": 123.76,
+     "win_probability": 0.46
     }
    ]
   },
@@ -58,15 +58,15 @@
      "team_key": "470.l.49649.t.4",
      "name": "Angle Lockers (10-0-0)",
      "points": 0.0,
-     "projected_points": 103.15,
-     "win_probability": 0.52
+     "projected_points": 102.8,
+     "win_probability": 0.51
     },
     {
      "team_key": "470.l.49649.t.5",
      "name": "Off in Chapel",
-     "points": 0.0,
-     "projected_points": 101.45,
-     "win_probability": 0.48
+     "points": 26.1,
+     "projected_points": 101.59,
+     "win_probability": 0.49
     }
    ]
   },
@@ -81,15 +81,15 @@
      "team_key": "470.l.49649.t.7",
      "name": "WHISTLE/KEIBLER (STAN)",
      "points": 0.0,
-     "projected_points": 122.06,
-     "win_probability": 0.54
+     "projected_points": 108.34,
+     "win_probability": 0.4
     },
     {
      "team_key": "470.l.49649.t.9",
      "name": "Endzone Zack",
-     "points": 0.0,
-     "projected_points": 116.88,
-     "win_probability": 0.46
+     "points": 14.1,
+     "projected_points": 119.39,
+     "win_probability": 0.6
     }
    ]
   }

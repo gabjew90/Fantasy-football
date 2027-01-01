@@ -67,9 +67,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.42697",
-   "name": "Caleb Douglas",
-   "team": "Mia",
+   "player_key": "470.p.42979",
+   "name": "Harrison Wallace III",
+   "team": "Ari",
    "position": "WR",
    "eligible_positions": [
     "WR",
@@ -78,7 +78,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 6,
+   "bye_week": 14,
    "slot": "WR",
    "starting": true
   },
@@ -115,9 +115,9 @@
    "starting": true
   },
   {
-   "player_key": "470.p.42979",
-   "name": "Harrison Wallace III",
-   "team": "Ari",
+   "player_key": "470.p.42697",
+   "name": "Caleb Douglas",
+   "team": "Mia",
    "position": "WR",
    "eligible_positions": [
     "WR",
@@ -126,22 +126,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 14,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.40040",
-   "name": "Anthony Richardson Sr.",
-   "team": "Ind",
-   "position": "QB",
-   "eligible_positions": [
-    "QB"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
+   "bye_week": 6,
    "slot": "BN",
    "starting": false
   },
@@ -206,6 +191,22 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 7,
+   "slot": "BN",
+   "starting": false
+  },
+  {
+   "player_key": "470.p.41006",
+   "name": "Sione Vaki",
+   "team": "Det",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "Q",
+   "status_full": "Questionable",
+   "injury_note": "Ribs",
+   "bye_week": 6,
    "slot": "BN",
    "starting": false
   },
