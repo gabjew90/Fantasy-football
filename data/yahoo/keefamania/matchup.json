@@ -10,14 +10,14 @@
   "team_key": "470.l.49649.t.3",
   "name": "JUUWWANNNNNNN JOHNNNNNNSONN",
   "points": 18.0,
-  "projected_points": 119.75,
+  "projected_points": 119.16,
   "win_probability": 0.54
  },
  "opponent": {
   "team_key": "470.l.49649.t.8",
   "name": "Kelvin's Frontline Penetration",
   "points": 0.0,
-  "projected_points": 123.76,
+  "projected_points": 123.29,
   "win_probability": 0.46,
   "players": [
    {
@@ -60,9 +60,9 @@
      "RB",
      "W/R/T"
     ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Concussion",
+    "status": "",
+    "status_full": "",
+    "injury_note": "",
     "bye_week": 11,
     "slot": "RB",
     "starting": true
@@ -191,22 +191,6 @@
     "status_full": "",
     "injury_note": "",
     "bye_week": 9,
-    "slot": "BN",
-    "starting": false
-   },
-   {
-    "player_key": "470.p.27535",
-    "name": "Mike Evans",
-    "team": "SF",
-    "position": "WR",
-    "eligible_positions": [
-     "WR",
-     "W/R/T"
-    ],
-    "status": "Q",
-    "status_full": "Questionable",
-    "injury_note": "Achilles",
-    "bye_week": 8,
     "slot": "BN",
     "starting": false
    },

@@ -59,17 +59,17 @@
     "WR",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Concussion",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 11,
    "slot": "WR",
    "starting": true
   },
   {
-   "player_key": "470.p.42979",
-   "name": "Harrison Wallace III",
-   "team": "Ari",
+   "player_key": "470.p.42693",
+   "name": "Antonio Williams",
+   "team": "Was",
    "position": "WR",
    "eligible_positions": [
     "WR",
@@ -78,7 +78,7 @@
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 14,
+   "bye_week": 7,
    "slot": "WR",
    "starting": true
   },
@@ -113,6 +113,22 @@
    "bye_week": 11,
    "slot": "W/R/T",
    "starting": true
+  },
+  {
+   "player_key": "470.p.42979",
+   "name": "Harrison Wallace III",
+   "team": "Ari",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 14,
+   "slot": "BN",
+   "starting": false
   },
   {
    "player_key": "470.p.42697",
@@ -175,22 +191,6 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
-   "slot": "BN",
-   "starting": false
-  },
-  {
-   "player_key": "470.p.42693",
-   "name": "Antonio Williams",
-   "team": "Was",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
    "slot": "BN",
    "starting": false
   },

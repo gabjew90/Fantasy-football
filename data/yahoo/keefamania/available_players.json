@@ -2,9 +2,27 @@
  "week": 17,
  "sorted_by": "percent_owned, highest first",
  "shown": 100,
- "available_in_league": 1046,
+ "available_in_league": 1047,
  "complete": true,
  "players": [
+  {
+   "player_key": "470.p.40908",
+   "name": "Ladd McConkey",
+   "team": "LAC",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 92,
+   "percent_owned_change": -1,
+   "availability": "waivers",
+   "waiver_date": "2027-01-04"
+  },
   {
    "player_key": "470.p.42626",
    "name": "Carnell Tate",
@@ -12,16 +30,36 @@
    "position": "WR",
    "eligible_positions": [
     "WR",
-    "W/R/T"
+    "W/R/T",
+    "IR"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
+   "status": "O",
+   "status_full": "Out",
    "injury_note": "Ankle",
    "bye_week": 9,
-   "percent_owned": 93,
-   "percent_owned_change": 0,
+   "percent_owned": 91,
+   "percent_owned_change": -2,
    "availability": "waivers",
    "waiver_date": "2027-01-03"
+  },
+  {
+   "player_key": "470.p.27535",
+   "name": "Mike Evans",
+   "team": "SF",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Achilles",
+   "bye_week": 8,
+   "percent_owned": 91,
+   "percent_owned_change": -3,
+   "availability": "waivers",
+   "waiver_date": "2027-01-04"
   },
   {
    "player_key": "470.p.40084",
@@ -38,8 +76,8 @@
    "bye_week": 5,
    "percent_owned": 91,
    "percent_owned_change": 1,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.40896",
@@ -53,8 +91,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 7,
-   "percent_owned": 88,
-   "percent_owned_change": 0,
+   "percent_owned": 87,
+   "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -89,27 +127,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 8,
-   "percent_owned": 74,
-   "percent_owned_change": -18,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.42025",
-   "name": "Kyle Monangai",
-   "team": "Chi",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Knee - MCL",
-   "bye_week": 10,
    "percent_owned": 73,
-   "percent_owned_change": -10,
+   "percent_owned_change": -19,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -127,23 +146,25 @@
    "bye_week": 10,
    "percent_owned": 72,
    "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
-   "player_key": "470.p.28227",
-   "name": "Cairo Santos",
+   "player_key": "470.p.42025",
+   "name": "Kyle Monangai",
    "team": "Chi",
-   "position": "K",
+   "position": "RB",
    "eligible_positions": [
-    "K"
+    "RB",
+    "W/R/T",
+    "IR"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Knee - MCL",
    "bye_week": 10,
-   "percent_owned": 64,
-   "percent_owned_change": -1,
+   "percent_owned": 72,
+   "percent_owned_change": -11,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -179,6 +200,23 @@
    "bye_week": 6,
    "percent_owned": 64,
    "percent_owned_change": -4,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.28227",
+   "name": "Cairo Santos",
+   "team": "Chi",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "percent_owned": 63,
+   "percent_owned_change": -2,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -274,23 +312,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100003",
-   "name": "Bears",
-   "team": "Chi",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 10,
-   "percent_owned": 50,
-   "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.33113",
    "name": "Juwan Johnson",
    "team": "NO",
@@ -307,6 +328,23 @@
    "percent_owned_change": 3,
    "availability": "waivers",
    "waiver_date": "2027-01-03"
+  },
+  {
+   "player_key": "470.p.100003",
+   "name": "Bears",
+   "team": "Chi",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 10,
+   "percent_owned": 49,
+   "percent_owned_change": -4,
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.31019",
@@ -410,25 +448,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 11,
-   "percent_owned": 45,
-   "percent_owned_change": -2,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.100008",
-   "name": "Lions",
-   "team": "Det",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 6,
-   "percent_owned": 43,
-   "percent_owned_change": -10,
+   "percent_owned": 44,
+   "percent_owned_change": -3,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -468,6 +489,23 @@
    "waiver_date": "2027-01-06"
   },
   {
+   "player_key": "470.p.100008",
+   "name": "Lions",
+   "team": "Det",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 6,
+   "percent_owned": 42,
+   "percent_owned_change": -11,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.40893",
    "name": "Marvin Harrison Jr.",
    "team": "Hou",
@@ -486,24 +524,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.41904",
-   "name": "Elic Ayomanor",
-   "team": "Ten",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 9,
-   "percent_owned": 40,
-   "percent_owned_change": -12,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.32725",
    "name": "J.K. Dobbins",
    "team": "Jax",
@@ -518,8 +538,26 @@
    "bye_week": 7,
    "percent_owned": 40,
    "percent_owned_change": -1,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.41904",
+   "name": "Elic Ayomanor",
+   "team": "Ten",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 9,
+   "percent_owned": 39,
+   "percent_owned_change": -13,
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.42642",
@@ -540,41 +578,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100033",
-   "name": "Ravens",
-   "team": "Bal",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 13,
-   "percent_owned": 39,
-   "percent_owned_change": -11,
-   "availability": "waivers",
-   "waiver_date": "2027-01-06"
-  },
-  {
-   "player_key": "470.p.34054",
-   "name": "Brian Robinson Jr.",
-   "team": "Atl",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "percent_owned": 38,
-   "percent_owned_change": -14,
-   "availability": "waivers",
-   "waiver_date": "2027-01-04"
-  },
-  {
    "player_key": "470.p.31107",
    "name": "Dalton Schultz",
    "team": "Hou",
@@ -593,6 +596,23 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.100033",
+   "name": "Ravens",
+   "team": "Bal",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 13,
+   "percent_owned": 38,
+   "percent_owned_change": -12,
+   "availability": "waivers",
+   "waiver_date": "2027-01-06"
+  },
+  {
    "player_key": "470.p.100021",
    "name": "Eagles",
    "team": "Phi",
@@ -604,8 +624,8 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 10,
-   "percent_owned": 38,
-   "percent_owned_change": -1,
+   "percent_owned": 37,
+   "percent_owned_change": -2,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -621,10 +641,28 @@
    "status_full": "",
    "injury_note": "",
    "bye_week": 13,
-   "percent_owned": 37,
-   "percent_owned_change": -5,
+   "percent_owned": 36,
+   "percent_owned_change": -6,
    "availability": "waivers",
    "waiver_date": "2027-01-03"
+  },
+  {
+   "player_key": "470.p.34054",
+   "name": "Brian Robinson Jr.",
+   "team": "Atl",
+   "position": "RB",
+   "eligible_positions": [
+    "RB",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "percent_owned": 36,
+   "percent_owned_change": -16,
+   "availability": "waivers",
+   "waiver_date": "2027-01-04"
   },
   {
    "player_key": "470.p.31010",
@@ -653,32 +691,14 @@
     "TE",
     "W/R/T"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
-   "injury_note": "Knee",
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
    "bye_week": 9,
    "percent_owned": 36,
    "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.33471",
-   "name": "Tommy Tremble",
-   "team": "Car",
-   "position": "TE",
-   "eligible_positions": [
-    "TE",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "percent_owned": 36,
-   "percent_owned_change": -10,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
   },
   {
    "player_key": "470.p.41823",
@@ -696,6 +716,24 @@
    "bye_week": 11,
    "percent_owned": 36,
    "percent_owned_change": 0,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.33471",
+   "name": "Tommy Tremble",
+   "team": "Car",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 35,
+   "percent_owned_change": -11,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -754,24 +792,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.41087",
-   "name": "Ryan Flournoy",
-   "team": "Dal",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 14,
-   "percent_owned": 33,
-   "percent_owned_change": 3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40877",
    "name": "Xavier Worthy",
    "team": "KC",
@@ -809,24 +829,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.34047",
-   "name": "Rachaad White",
-   "team": "Was",
-   "position": "RB",
-   "eligible_positions": [
-    "RB",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 31,
-   "percent_owned_change": 0,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.40095",
    "name": "Tank Bigsby",
    "team": "Phi",
@@ -841,8 +843,8 @@
    "bye_week": 10,
    "percent_owned": 31,
    "percent_owned_change": -3,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.29754",
@@ -897,22 +899,22 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.31012",
-   "name": "Mike Gesicki",
-   "team": "Cin",
-   "position": "TE",
+   "player_key": "470.p.34047",
+   "name": "Rachaad White",
+   "team": "Was",
+   "position": "RB",
    "eligible_positions": [
-    "TE",
+    "RB",
     "W/R/T"
    ],
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 6,
+   "bye_week": 7,
    "percent_owned": 30,
-   "percent_owned_change": 0,
-   "availability": "waivers",
-   "waiver_date": "2027-01-06"
+   "percent_owned_change": -1,
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.34344",
@@ -930,6 +932,24 @@
    "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.31012",
+   "name": "Mike Gesicki",
+   "team": "Cin",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 6,
+   "percent_owned": 29,
+   "percent_owned_change": -1,
+   "availability": "waivers",
+   "waiver_date": "2027-01-06"
   },
   {
    "player_key": "470.p.31199",
@@ -962,8 +982,8 @@
    "bye_week": 13,
    "percent_owned": 28,
    "percent_owned_change": -4,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
+   "availability": "free agent",
+   "waiver_date": ""
   },
   {
    "player_key": "470.p.40121",
@@ -1019,24 +1039,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.29344",
-   "name": "Tyler Higbee",
-   "team": "LAR",
-   "position": "TE",
-   "eligible_positions": [
-    "TE",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 11,
-   "percent_owned": 28,
-   "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.41825",
    "name": "Tyler Shough",
    "team": "NO",
@@ -1073,6 +1075,24 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.29344",
+   "name": "Tyler Higbee",
+   "team": "LAR",
+   "position": "TE",
+   "eligible_positions": [
+    "TE",
+    "W/R/T"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 11,
+   "percent_owned": 27,
+   "percent_owned_change": -2,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.30180",
    "name": "Alvin Kamara",
    "team": "NO",
@@ -1087,43 +1107,6 @@
    "bye_week": 8,
    "percent_owned": 26,
    "percent_owned_change": -1,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.40883",
-   "name": "Brian Thomas Jr.",
-   "team": "Jax",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Hamstring",
-   "bye_week": 7,
-   "percent_owned": 26,
-   "percent_owned_change": 0,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.42669",
-   "name": "Germie Bernard",
-   "team": "Pit",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 9,
-   "percent_owned": 26,
-   "percent_owned_change": 0,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1165,6 +1148,23 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.41043",
+   "name": "Spencer Rattler",
+   "team": "NO",
+   "position": "QB",
+   "eligible_positions": [
+    "QB"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 8,
+   "percent_owned": 26,
+   "percent_owned_change": 13,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.34008",
    "name": "Alec Pierce",
    "team": "Ind",
@@ -1184,19 +1184,39 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.41043",
-   "name": "Spencer Rattler",
-   "team": "NO",
-   "position": "QB",
+   "player_key": "470.p.40883",
+   "name": "Brian Thomas Jr.",
+   "team": "Jax",
+   "position": "WR",
    "eligible_positions": [
-    "QB"
+    "WR",
+    "W/R/T",
+    "IR"
+   ],
+   "status": "O",
+   "status_full": "Out",
+   "injury_note": "Hamstring",
+   "bye_week": 7,
+   "percent_owned": 25,
+   "percent_owned_change": -1,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.42669",
+   "name": "Germie Bernard",
+   "team": "Pit",
+   "position": "WR",
+   "eligible_positions": [
+    "WR",
+    "W/R/T"
    ],
    "status": "",
    "status_full": "",
    "injury_note": "",
-   "bye_week": 8,
+   "bye_week": 9,
    "percent_owned": 25,
-   "percent_owned_change": 12,
+   "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1232,25 +1252,6 @@
    "status_full": "Injured Reserve",
    "injury_note": "Knee - ACL",
    "bye_week": 6,
-   "percent_owned": 23,
-   "percent_owned_change": 0,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.42655",
-   "name": "De'Zhaun Stribling",
-   "team": "SF",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T",
-    "IR"
-   ],
-   "status": "IR-R",
-   "status_full": "Injured Reserve - Designated for Return",
-   "injury_note": "Ankle",
-   "bye_week": 8,
    "percent_owned": 23,
    "percent_owned_change": 0,
    "availability": "free agent",
@@ -1311,19 +1312,21 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100029",
-   "name": "Panthers",
-   "team": "Car",
-   "position": "DEF",
+   "player_key": "470.p.42655",
+   "name": "De'Zhaun Stribling",
+   "team": "SF",
+   "position": "WR",
    "eligible_positions": [
-    "DEF"
+    "WR",
+    "W/R/T",
+    "IR"
    ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
+   "status": "IR-R",
+   "status_full": "Injured Reserve - Designated for Return",
+   "injury_note": "Ankle",
+   "bye_week": 8,
    "percent_owned": 22,
-   "percent_owned_change": -9,
+   "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1343,6 +1346,23 @@
    "bye_week": 7,
    "percent_owned": 22,
    "percent_owned_change": 0,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.100029",
+   "name": "Panthers",
+   "team": "Car",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 21,
+   "percent_owned_change": -10,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1455,23 +1475,6 @@
    "waiver_date": ""
   },
   {
-   "player_key": "470.p.100024",
-   "name": "Chargers",
-   "team": "LAC",
-   "position": "DEF",
-   "eligible_positions": [
-    "DEF"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 7,
-   "percent_owned": 19,
-   "percent_owned_change": -8,
-   "availability": "waivers",
-   "waiver_date": "2027-01-02"
-  },
-  {
    "player_key": "470.p.31906",
    "name": "Devin Singletary",
    "team": "NYG",
@@ -1542,6 +1545,40 @@
    "waiver_date": ""
   },
   {
+   "player_key": "470.p.100024",
+   "name": "Chargers",
+   "team": "LAC",
+   "position": "DEF",
+   "eligible_positions": [
+    "DEF"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 7,
+   "percent_owned": 18,
+   "percent_owned_change": -9,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.26534",
+   "name": "Justin Tucker",
+   "team": "KC",
+   "position": "K",
+   "eligible_positions": [
+    "K"
+   ],
+   "status": "",
+   "status_full": "",
+   "injury_note": "",
+   "bye_week": 5,
+   "percent_owned": 18,
+   "percent_owned_change": 5,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
    "player_key": "470.p.41988",
    "name": "Tyler Loop",
    "team": "Bal",
@@ -1559,51 +1596,17 @@
    "waiver_date": "2027-01-06"
   },
   {
-   "player_key": "470.p.40905",
-   "name": "J.J. McCarthy",
-   "team": "NYG",
-   "position": "QB",
-   "eligible_positions": [
-    "QB",
-    "IR"
-   ],
-   "status": "O",
-   "status_full": "Out",
-   "injury_note": "Thumb",
-   "bye_week": 8,
-   "percent_owned": 17,
-   "percent_owned_change": -3,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.26534",
-   "name": "Justin Tucker",
-   "team": "KC",
-   "position": "K",
-   "eligible_positions": [
-    "K"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 5,
-   "percent_owned": 17,
-   "percent_owned_change": 4,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
    "player_key": "470.p.42744",
    "name": "Mike Washington Jr.",
    "team": "LV",
    "position": "RB",
    "eligible_positions": [
     "RB",
-    "W/R/T"
+    "W/R/T",
+    "IR"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
+   "status": "O",
+   "status_full": "Out",
    "injury_note": "Concussion",
    "bye_week": 13,
    "percent_owned": 17,
@@ -1636,14 +1639,33 @@
    "position": "TE",
    "eligible_positions": [
     "TE",
-    "W/R/T"
+    "W/R/T",
+    "IR"
    ],
-   "status": "Q",
-   "status_full": "Questionable",
+   "status": "O",
+   "status_full": "Out",
    "injury_note": "Knee",
    "bye_week": 5,
    "percent_owned": 16,
    "percent_owned_change": -1,
+   "availability": "free agent",
+   "waiver_date": ""
+  },
+  {
+   "player_key": "470.p.40905",
+   "name": "J.J. McCarthy",
+   "team": "NYG",
+   "position": "QB",
+   "eligible_positions": [
+    "QB",
+    "IR"
+   ],
+   "status": "IR",
+   "status_full": "Injured Reserve",
+   "injury_note": "Thumb",
+   "bye_week": 8,
+   "percent_owned": 16,
+   "percent_owned_change": -4,
    "availability": "free agent",
    "waiver_date": ""
   },
@@ -1771,24 +1793,6 @@
    "bye_week": 13,
    "percent_owned": 15,
    "percent_owned_change": -2,
-   "availability": "free agent",
-   "waiver_date": ""
-  },
-  {
-   "player_key": "470.p.40232",
-   "name": "Xavier Hutchinson",
-   "team": "Hou",
-   "position": "WR",
-   "eligible_positions": [
-    "WR",
-    "W/R/T"
-   ],
-   "status": "",
-   "status_full": "",
-   "injury_note": "",
-   "bye_week": 8,
-   "percent_owned": 15,
-   "percent_owned_change": -1,
    "availability": "free agent",
    "waiver_date": ""
   }
